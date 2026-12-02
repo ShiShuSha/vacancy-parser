@@ -4,33 +4,27 @@ import com.example.Parser.dto.ParseJobView;
 import com.example.Parser.model.Vacancy;
 
 import java.time.Instant;
+import java.util.OptionalInt;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.UnaryOperator;
 
 /**
- * Задача разбора одной вакансии. Состояние меняется из разных потоков,
- * поэтому используются AtomicReference/AtomicInteger, а готовый результат
- * публикуется через CompletableFuture.
+ * Задача разбора одной вакансии. Все изменяемые поля состояния хранятся
+ * в одном {@link AtomicReference} с неизменяемым снимком {@link ParseJobState},
+ * поэтому переходы состояния атомарны и согласованы.
  */
 public class ParseJob {
 
     private final String id;
     private final String url;
-    private final AtomicReference<ParseJobStatus> status =
-            new AtomicReference<>(ParseJobStatus.PENDING);
-    private final AtomicInteger attempts = new AtomicInteger(0);
+    private final AtomicReference<ParseJobState> state;
     private final CompletableFuture<Vacancy> completion = new CompletableFuture<>();
-    private final Instant createdAt = Instant.now();
-
-    private volatile Vacancy result;
-    private volatile String error;
-    private volatile Instant updatedAt = createdAt;
-    private volatile Instant nextRetryAt;
 
     public ParseJob(String id, String url) {
         this.id = id;
         this.url = url;
+        this.state = new AtomicReference<>(ParseJobState.pending(Instant.now()));
     }
 
     public String getId() {
@@ -41,88 +35,147 @@ public class ParseJob {
         return url;
     }
 
+    public ParseJobState snapshot() {
+        return state.get();
+    }
+
     public ParseJobStatus getStatus() {
-        return status.get();
+        return snapshot().status();
     }
 
     public int getAttempts() {
-        return attempts.get();
+        return snapshot().attempts();
     }
 
     public Vacancy getResult() {
-        return result;
+        return snapshot().result();
     }
 
     public String getError() {
-        return error;
+        return snapshot().error();
     }
 
     public Instant getCreatedAt() {
-        return createdAt;
+        return snapshot().createdAt();
     }
 
     public Instant getUpdatedAt() {
-        return updatedAt;
+        return snapshot().updatedAt();
     }
 
     public Instant getNextRetryAt() {
-        return nextRetryAt;
+        return snapshot().nextRetryAt();
     }
 
     public CompletableFuture<Vacancy> getCompletion() {
         return completion;
     }
 
-    public boolean canRetry(int maxAttempts, Instant now) {
-        return getStatus() == ParseJobStatus.FAILED
-                && getAttempts() < maxAttempts
-                && nextRetryAt != null
-                && !nextRetryAt.isAfter(now);
+    public boolean isFinished() {
+        return snapshot().isFinished();
     }
 
-    public boolean markRunning() {
-        boolean started = status.compareAndSet(ParseJobStatus.PENDING, ParseJobStatus.RUNNING)
-                || status.compareAndSet(ParseJobStatus.FAILED, ParseJobStatus.RUNNING);
+    public boolean isFinishedBefore(Instant cutoff) {
+        return snapshot().isFinishedBefore(cutoff);
+    }
 
-        if (started) {
-            attempts.incrementAndGet();
-            error = null;
-            nextRetryAt = null;
-            updatedAt = Instant.now();
+    public boolean canRetry(int maxAttempts, Instant now) {
+        ParseJobState current = snapshot();
+
+        return current.status() == ParseJobStatus.FAILED
+                && current.attempts() < maxAttempts
+                && current.nextRetryAt() != null
+                && !current.nextRetryAt().isAfter(now);
+    }
+
+    /**
+     * Переводит задачу в RUNNING и возвращает номер попытки.
+     * Пустой результат означает, что задачу уже нельзя запустить.
+     */
+    public OptionalInt markRunning() {
+        while (true) {
+            ParseJobState current = snapshot();
+
+            if (current.status() != ParseJobStatus.PENDING
+                    && current.status() != ParseJobStatus.FAILED) {
+                return OptionalInt.empty();
+            }
+
+            ParseJobState next = current.running(Instant.now());
+
+            if (state.compareAndSet(current, next)) {
+                return OptionalInt.of(next.attempts());
+            }
+        }
+    }
+
+    /**
+     * Завершает только ту попытку, которая всё ещё выполняется.
+     * Результат устаревшей попытки не сможет перезаписать более новое состояние.
+     */
+    public boolean markDone(int attempt, Vacancy vacancy) {
+        if (!transitionFromRunning(attempt, current -> current.done(vacancy, Instant.now()))) {
+            return false;
         }
 
-        return started;
-    }
-
-    public void markDone(Vacancy vacancy) {
-        result = vacancy;
-        error = null;
-        nextRetryAt = null;
-        updatedAt = Instant.now();
-        status.set(ParseJobStatus.DONE);
         completion.complete(vacancy);
+        return true;
     }
 
-    public void markFailed(String failureMessage, Instant retryAt) {
-        result = null;
-        error = failureMessage;
-        nextRetryAt = retryAt;
-        updatedAt = Instant.now();
-        status.set(ParseJobStatus.FAILED);
-        completion.completeExceptionally(new IllegalStateException(failureMessage));
+    public boolean markFailed(
+            int attempt,
+            String failureMessage,
+            Instant retryAt,
+            Throwable completionCause
+    ) {
+        if (!transitionFromRunning(
+                attempt,
+                current -> current.failed(failureMessage, retryAt, Instant.now())
+        )) {
+            return false;
+        }
+
+        completion.completeExceptionally(
+                completionCause != null
+                        ? completionCause
+                        : new IllegalStateException(failureMessage)
+        );
+        return true;
+    }
+
+    private boolean transitionFromRunning(
+            int attempt,
+            UnaryOperator<ParseJobState> transition
+    ) {
+        while (true) {
+            ParseJobState current = snapshot();
+
+            if (current.status() != ParseJobStatus.RUNNING
+                    || current.attempts() != attempt) {
+                return false;
+            }
+
+            ParseJobState next = transition.apply(current);
+
+            if (state.compareAndSet(current, next)) {
+                return true;
+            }
+        }
     }
 
     public ParseJobView toView() {
+        ParseJobState current = snapshot();
+
         return new ParseJobView(
                 id,
                 url,
-                status.get().name(),
-                attempts.get(),
-                error,
-                result,
-                createdAt,
-                updatedAt,
-                nextRetryAt
+                current.status().name(),
+                current.attempts(),
+                current.error(),
+                current.result(),
+                current.createdAt(),
+                current.updatedAt(),
+                current.nextRetryAt()
         );
     }
 }

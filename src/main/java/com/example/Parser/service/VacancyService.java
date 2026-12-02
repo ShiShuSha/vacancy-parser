@@ -76,7 +76,29 @@ public class VacancyService {
         String cityFilter = normalizeFilter(city);
         String companyFilter = normalizeFilter(company);
         String titleFilter = normalizeFilter(title);
+        Map<String, String> filters = buildFilters(cityFilter, companyFilter, titleFilter);
 
+        Comparator<Vacancy> comparator = comparatorFor(safeSortBy);
+
+        if (descending) {
+            comparator = comparator.reversed();
+        }
+
+        List<Vacancy> filtered = filterAndSort(
+                cityFilter,
+                companyFilter,
+                titleFilter,
+                comparator
+        );
+
+        return buildPage(filtered, safePage, safeSize, safeSortBy, descending, filters);
+    }
+
+    private Map<String, String> buildFilters(
+            String cityFilter,
+            String companyFilter,
+            String titleFilter
+    ) {
         Map<String, String> filters = new LinkedHashMap<>();
 
         if (cityFilter != null) {
@@ -91,22 +113,34 @@ public class VacancyService {
             filters.put("title", titleFilter);
         }
 
-        Comparator<Vacancy> comparator = comparatorFor(safeSortBy);
+        return filters;
+    }
 
-        if (descending) {
-            comparator = comparator.reversed();
-        }
-
+    private List<Vacancy> filterAndSort(
+            String cityFilter,
+            String companyFilter,
+            String titleFilter,
+            Comparator<Vacancy> comparator
+    ) {
         Predicate<Vacancy> filter = vacancy -> matches(vacancy.getCity(), cityFilter)
                 && matches(vacancy.getCompany(), companyFilter)
                 && matches(vacancy.getTitle(), titleFilter);
 
-        List<Vacancy> filtered = vacancyRepository.findAll()
+        return vacancyRepository.findAll()
                 .parallelStream()
                 .filter(filter)
                 .sorted(comparator)
                 .toList();
+    }
 
+    private PageResponse<Vacancy> buildPage(
+            List<Vacancy> filtered,
+            int safePage,
+            int safeSize,
+            String safeSortBy,
+            boolean descending,
+            Map<String, String> filters
+    ) {
         long totalElements = filtered.size();
         int totalPages = (int) Math.ceil(totalElements / (double) safeSize);
         long fromLong = (long) safePage * safeSize;

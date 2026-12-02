@@ -33,75 +33,89 @@ public class HabrVacancyParser implements VacancyParser {
         Document document = Jsoup.parse(html);
         JsonNode jobPosting = findJobPosting(document);
 
-        String title = "";
-        String company = "";
-        String salary = "";
-        String requirements = "";
-        String city = "";
-        String publicationDate = "";
+        return new Vacancy(
+                resolveTitle(document, jobPosting),
+                resolveCompany(document, jobPosting),
+                resolveSalary(document, jobPosting),
+                resolveRequirements(document, jobPosting),
+                resolveCity(document, jobPosting),
+                resolvePublicationDate(document, jobPosting),
+                url
+        );
+    }
 
+    private String resolveTitle(Document document, JsonNode jobPosting) {
+        String title = jobPosting == null
+                ? ""
+                : jobPosting.path("title").asText("");
+
+        return title.isBlank()
+                ? firstText(document, "h1.section-title", "h1")
+                : title;
+    }
+
+    private String resolveCompany(Document document, JsonNode jobPosting) {
+        String company = jobPosting == null
+                ? ""
+                : jobPosting.path("hiringOrganization").path("name").asText("");
+
+        return company.isBlank()
+                ? firstText(document, ".vacancy-company__title a", ".company_name")
+                : company;
+    }
+
+    private String resolveSalary(Document document, JsonNode jobPosting) {
+        String salary = jobPosting == null
+                ? ""
+                : formatSalary(jobPosting.path("baseSalary"));
+
+        return salary.isBlank()
+                ? firstText(document, ".vacancy-salary", ".basic-salary")
+                : salary;
+    }
+
+    private String resolveRequirements(Document document, JsonNode jobPosting) {
         if (jobPosting != null) {
-            title = jobPosting.path("title").asText("");
-
-            company = jobPosting
-                    .path("hiringOrganization")
-                    .path("name")
-                    .asText("");
-
-            salary = formatSalary(jobPosting.path("baseSalary"));
-            city = extractCity(jobPosting.path("jobLocation"));
-
-            requirements = DescriptionSectionExtractor.extractRequirements(
+            String requirements = DescriptionSectionExtractor.extractRequirements(
                     jobPosting.path("description").asText("")
             );
 
-            publicationDate = normalizeDate(
-                    jobPosting.path("datePosted").asText("")
-            );
+            if (!requirements.isBlank()) {
+                return requirements;
+            }
         }
 
-        if (title.isBlank()) {
-            title = firstText(document, "h1.section-title", "h1");
+        String headerRequirements = extractRequirementsFromHeader(document);
+
+        if (!headerRequirements.isBlank()) {
+            return headerRequirements;
         }
 
-        if (company.isBlank()) {
-            company = firstText(document, ".vacancy-company__title a", ".company_name");
-        }
-
-        if (salary.isBlank()) {
-            salary = firstText(document, ".vacancy-salary", ".basic-salary");
-        }
-
-        if (requirements.isBlank()) {
-            requirements = extractRequirementsFromHeader(document);
-        }
-
-        if (requirements.isBlank()) {
-            requirements = DescriptionSectionExtractor.extractRequirements(
-                    firstHtml(document, ".vacancy-description__text", ".vacancy-description")
-            );
-        }
-
-        if (city.isBlank()) {
-            city = firstText(document,
-                    ".vacancy-header__location",
-                    ".vacancy-company__location"
-            );
-        }
-
-        if (publicationDate.isBlank()) {
-            publicationDate = findDate(document);
-        }
-
-        return new Vacancy(
-                title,
-                company,
-                salary,
-                requirements,
-                city,
-                publicationDate,
-                url
+        return DescriptionSectionExtractor.extractRequirements(
+                firstHtml(document, ".vacancy-description__text", ".vacancy-description")
         );
+    }
+
+    private String resolveCity(Document document, JsonNode jobPosting) {
+        String city = jobPosting == null
+                ? ""
+                : extractCity(jobPosting.path("jobLocation"));
+
+        return city.isBlank()
+                ? firstText(document,
+                        ".vacancy-header__location",
+                        ".vacancy-company__location")
+                : city;
+    }
+
+    private String resolvePublicationDate(Document document, JsonNode jobPosting) {
+        String publicationDate = jobPosting == null
+                ? ""
+                : normalizeDate(jobPosting.path("datePosted").asText(""));
+
+        return publicationDate.isBlank()
+                ? findDate(document)
+                : publicationDate;
     }
 
     /**
@@ -115,21 +129,13 @@ public class HabrVacancyParser implements VacancyParser {
                 continue;
             }
 
-            Element section = heading.closest(".content-section");
+            Element section = findRequirementsSection(heading);
 
             if (section == null) {
-                section = heading.parent();
-
-                if (section == null) {
-                    continue;
-                }
+                continue;
             }
 
-            List<String> values = new ArrayList<>();
-
-            for (Element chip : section.select(".chip-with-icon__text, .chip-without-icon__text")) {
-                addUnique(values, chip.text());
-            }
+            List<String> values = extractChipValues(section);
 
             if (!values.isEmpty()) {
                 return String.join("; ", values);
@@ -137,6 +143,22 @@ public class HabrVacancyParser implements VacancyParser {
         }
 
         return "";
+    }
+
+    private Element findRequirementsSection(Element heading) {
+        Element section = heading.closest(".content-section");
+
+        return section != null ? section : heading.parent();
+    }
+
+    private List<String> extractChipValues(Element section) {
+        List<String> values = new ArrayList<>();
+
+        for (Element chip : section.select(".chip-with-icon__text, .chip-without-icon__text")) {
+            addUnique(values, chip.text());
+        }
+
+        return values;
     }
 
     private void addUnique(List<String> values, String rawValue) {

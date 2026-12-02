@@ -41,44 +41,49 @@ public class VacancyParsingService {
 
         log.info("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
 
-        String html;
+        String html = fetchHtml(normalizedUrl);
+        Vacancy vacancy = parseHtml(parser, html, normalizedUrl);
+        validateVacancy(vacancy, normalizedUrl);
+        Vacancy saved = vacancyService.upsert(vacancy);
 
+        log.info("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
+        return saved;
+    }
+
+    private String fetchHtml(String url) {
         try {
-            html = htmlFetchService.fetchHtmlBlocking(normalizedUrl);
+            return htmlFetchService.fetchHtmlBlocking(url);
         } catch (Exception exception) {
             throw new VacancyParseException(
-                    "Не удалось загрузить страницу " + normalizedUrl + ": "
+                    "Не удалось загрузить страницу " + url + ": "
                             + rootMessage(exception),
                     exception
             );
         }
+    }
 
+    private Vacancy parseHtml(VacancyParser parser, String html, String url) {
         if (html == null || html.isBlank()) {
-            throw new VacancyParseException("Сайт вернул пустую страницу: " + normalizedUrl);
+            throw new VacancyParseException("Сайт вернул пустую страницу: " + url);
         }
 
-        Vacancy vacancy;
-
         try {
-            vacancy = parser.parse(html, normalizedUrl);
+            return parser.parse(html, url);
         } catch (Exception exception) {
             throw new VacancyParseException(
                     "Не удалось разобрать HTML вакансии: " + rootMessage(exception),
                     exception
             );
         }
+    }
 
+    private void validateVacancy(Vacancy vacancy, String url) {
         if (vacancy.getTitle() == null || vacancy.getTitle().isBlank()) {
             throw new VacancyParseException(
                     "На странице не найдено название вакансии. "
-                            + "Возможно, сайт вернул капчу или изменил разметку: " + normalizedUrl
+                            + "Возможно, сайт вернул капчу или изменил разметку: " + url
             );
         }
-
-        Vacancy saved = vacancyService.upsert(vacancy);
-        log.info("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
-
-        return saved;
     }
 
     private VacancyParser findParser(String url) {

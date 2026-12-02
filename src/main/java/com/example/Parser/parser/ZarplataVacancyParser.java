@@ -34,58 +34,74 @@ public class ZarplataVacancyParser implements VacancyParser {
         Document document = Jsoup.parse(html);
         JsonNode jobPosting = findJobPosting(document);
 
+        return new Vacancy(
+                normalizeText(resolveTitle(document, jobPosting)),
+                normalizeText(resolveCompany(document, jobPosting)),
+                normalizeText(resolveSalary(document, jobPosting)),
+                resolveRequirements(document, jobPosting),
+                normalizeCity(resolveCity(document, jobPosting)),
+                resolvePublicationDate(document, jobPosting),
+                url
+        );
+    }
+
+    private String resolveTitle(Document document, JsonNode jobPosting) {
         String title = firstText(document,
                 "[data-qa=vacancy-title]",
                 "h1"
         );
 
+        if (title.isBlank() && jobPosting != null) {
+            title = jobPosting.path("title").asText("");
+        }
+
+        return title;
+    }
+
+    private String resolveCompany(Document document, JsonNode jobPosting) {
         String company = firstText(document,
                 "[data-qa=vacancy-company__details]",
                 "[data-qa=vacancy-company-name]",
                 ".vacancy-company-details"
         );
 
+        if (company.isBlank() && jobPosting != null) {
+            company = jobPosting
+                    .path("hiringOrganization")
+                    .path("name")
+                    .asText("");
+        }
+
+        return company;
+    }
+
+    private String resolveSalary(Document document, JsonNode jobPosting) {
         String salary = firstText(document,
                 "[data-qa=vacancy-salary]",
                 ".compensation-labels"
         );
 
+        if (salary.isBlank() && jobPosting != null) {
+            salary = formatSalary(jobPosting.path("baseSalary"));
+        }
+
+        return salary;
+    }
+
+    private String resolveCity(Document document, JsonNode jobPosting) {
         String city = firstText(document,
                 "[data-qa=vacancy-view-location]",
                 "[data-qa=vacancy-view-raw-address]"
         );
 
-        String publicationDate = "";
-
-        if (jobPosting != null) {
-            if (title.isBlank()) {
-                title = jobPosting.path("title").asText("");
-            }
-
-            if (company.isBlank()) {
-                company = jobPosting
-                        .path("hiringOrganization")
-                        .path("name")
-                        .asText("");
-            }
-
-            if (salary.isBlank()) {
-                salary = formatSalary(jobPosting.path("baseSalary"));
-            }
-
-            if (city.isBlank()) {
-                city = extractCity(jobPosting.path("jobLocation"));
-            }
-
-            publicationDate = normalizeDate(
-                    jobPosting.path("datePosted").asText("")
-            );
+        if (city.isBlank() && jobPosting != null) {
+            city = extractCity(jobPosting.path("jobLocation"));
         }
 
-        if (publicationDate.isBlank()) {
-            publicationDate = findDate(document);
-        }
+        return city;
+    }
 
+    private String resolveRequirements(Document document, JsonNode jobPosting) {
         String descriptionHtml = firstHtml(document,
                 "[data-qa=vacancy-description]",
                 ".vacancy-description"
@@ -95,18 +111,17 @@ public class ZarplataVacancyParser implements VacancyParser {
             descriptionHtml = jobPosting.path("description").asText("");
         }
 
-        String requirements = DescriptionSectionExtractor
-                .extractRequirements(descriptionHtml);
+        return DescriptionSectionExtractor.extractRequirements(descriptionHtml);
+    }
 
-        return new Vacancy(
-                normalizeText(title),
-                normalizeText(company),
-                normalizeText(salary),
-                requirements,
-                normalizeCity(city),
-                publicationDate,
-                url
-        );
+    private String resolvePublicationDate(Document document, JsonNode jobPosting) {
+        String publicationDate = jobPosting == null
+                ? ""
+                : normalizeDate(jobPosting.path("datePosted").asText(""));
+
+        return publicationDate.isBlank()
+                ? findDate(document)
+                : publicationDate;
     }
 
     private JsonNode findJobPosting(Document document) {
