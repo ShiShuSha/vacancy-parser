@@ -1,8 +1,10 @@
 package com.example.Parser.service;
 
 import com.example.Parser.dto.PageResponse;
+import com.example.Parser.metrics.ParserMetrics;
 import com.example.Parser.model.Vacancy;
 import com.example.Parser.repository.VacancyRepository;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +28,10 @@ class VacancyServiceTest {
 
     @BeforeEach
     void setUp() {
-        vacancyService = new VacancyService(vacancyRepository);
+        vacancyService = new VacancyService(
+                vacancyRepository,
+                new ParserMetrics(new SimpleMeterRegistry())
+        );
     }
 
     @Test

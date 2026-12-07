@@ -1,6 +1,7 @@
 package com.example.Parser.service;
 
 import com.example.Parser.exception.VacancyParseException;
+import com.example.Parser.metrics.ParserMetrics;
 import com.example.Parser.model.Vacancy;
 import com.example.Parser.parser.VacancyParser;
 import org.slf4j.Logger;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.net.URI;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 
 @Service
 public class VacancyParsingService {
@@ -19,15 +21,18 @@ public class VacancyParsingService {
     private final List<VacancyParser> parsers;
     private final HtmlFetchService htmlFetchService;
     private final VacancyService vacancyService;
+    private final ParserMetrics parserMetrics;
 
     public VacancyParsingService(
             List<VacancyParser> parsers,
             HtmlFetchService htmlFetchService,
-            VacancyService vacancyService
+            VacancyService vacancyService,
+            ParserMetrics parserMetrics
     ) {
         this.parsers = parsers;
         this.htmlFetchService = htmlFetchService;
         this.vacancyService = vacancyService;
+        this.parserMetrics = parserMetrics;
     }
 
     /**
@@ -36,18 +41,48 @@ public class VacancyParsingService {
      * Метод выполняется в потоке кастомного ExecutorService.
      */
     public Vacancy parseAndSave(String url) {
-        String normalizedUrl = validateUrl(url);
-        VacancyParser parser = findParser(normalizedUrl);
+        long startedAt = System.nanoTime();
+        String parserTag = "unknown";
+        String result = "error";
+        parserMetrics.parseStarted();
 
-        log.info("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
+        try {
+            String normalizedUrl = validateUrl(url);
+            VacancyParser parser = findParser(normalizedUrl);
+            parserTag = parserName(parser);
 
-        String html = fetchHtml(normalizedUrl);
-        Vacancy vacancy = parseHtml(parser, html, normalizedUrl);
-        validateVacancy(vacancy, normalizedUrl);
-        Vacancy saved = vacancyService.upsert(vacancy);
+            log.info("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
 
-        log.info("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
-        return saved;
+            String html = timeStage("fetch", () -> fetchHtml(normalizedUrl));
+            Vacancy vacancy = timeStage("html", () -> parseHtml(parser, html, normalizedUrl));
+            validateVacancy(vacancy, normalizedUrl);
+            Vacancy saved = timeStage("persist", () -> vacancyService.upsert(vacancy));
+
+            result = "success";
+            log.info("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
+            return saved;
+        } finally {
+            parserMetrics.parseFinished(parserTag, result, System.nanoTime() - startedAt);
+        }
+    }
+
+    private <T> T timeStage(String stage, Supplier<T> action) {
+        long startedAt = System.nanoTime();
+
+        try {
+            return action.get();
+        } finally {
+            parserMetrics.stageFinished(stage, System.nanoTime() - startedAt);
+        }
+    }
+
+    private String parserName(VacancyParser parser) {
+        String simpleName = parser.getClass().getSimpleName();
+        String suffix = "VacancyParser";
+
+        return simpleName.endsWith(suffix)
+                ? simpleName.substring(0, simpleName.length() - suffix.length()).toLowerCase(Locale.ROOT)
+                : simpleName.toLowerCase(Locale.ROOT);
     }
 
     private String fetchHtml(String url) {

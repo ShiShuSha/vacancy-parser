@@ -1,5 +1,7 @@
 package com.example.Parser.config;
 
+import io.micrometer.core.instrument.Gauge;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,7 +29,8 @@ public class ExecutorConfig {
     public ExecutorService vacancyExecutor(
             @Value("${parser.executor.core-size:4}") int coreSize,
             @Value("${parser.executor.max-size:8}") int maxSize,
-            @Value("${parser.executor.queue-capacity:100}") int queueCapacity
+            @Value("${parser.executor.queue-capacity:100}") int queueCapacity,
+            MeterRegistry meterRegistry
     ) {
         int safeCoreSize = Math.max(coreSize, 1);
         int safeMaxSize = Math.max(maxSize, safeCoreSize);
@@ -43,11 +46,30 @@ public class ExecutorConfig {
                 new ThreadPoolExecutor.CallerRunsPolicy()
         );
         executor.allowCoreThreadTimeOut(true);
+        registerExecutorMetrics(executor, meterRegistry);
 
         log.info("Создан пул потоков: core={}, max={}, queue={}",
                 safeCoreSize, safeMaxSize, safeQueueCapacity);
 
         return executor;
+    }
+
+    private void registerExecutorMetrics(ThreadPoolExecutor executor, MeterRegistry meterRegistry) {
+        Gauge.builder("vacancy.executor.pool.size", executor, ThreadPoolExecutor::getPoolSize)
+                .description("Текущее количество потоков пула")
+                .register(meterRegistry);
+
+        Gauge.builder("vacancy.executor.active", executor, ThreadPoolExecutor::getActiveCount)
+                .description("Потоки пула, которые выполняют задачи")
+                .register(meterRegistry);
+
+        Gauge.builder("vacancy.executor.queued", executor, pool -> pool.getQueue().size())
+                .description("Задачи, ожидающие в очереди пула")
+                .register(meterRegistry);
+
+        Gauge.builder("vacancy.executor.max", executor, ThreadPoolExecutor::getMaximumPoolSize)
+                .description("Максимальный размер пула потоков")
+                .register(meterRegistry);
     }
 
     private static final class ParserThreadFactory implements ThreadFactory {

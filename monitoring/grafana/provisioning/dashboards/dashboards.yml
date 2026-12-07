@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Vacancy Parser
+    orgId: 1
+    folder: Vacancy Parser
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

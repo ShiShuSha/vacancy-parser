@@ -1,6 +1,7 @@
 package com.example.Parser.service;
 
 import com.example.Parser.dto.PageResponse;
+import com.example.Parser.metrics.ParserMetrics;
 import com.example.Parser.model.Vacancy;
 import com.example.Parser.repository.VacancyRepository;
 import org.springframework.stereotype.Service;
@@ -23,14 +24,17 @@ public class VacancyService {
     private static final int MAX_PAGE_SIZE = 100;
 
     private final VacancyRepository vacancyRepository;
+    private final ParserMetrics parserMetrics;
 
-    public VacancyService(VacancyRepository vacancyRepository) {
+    public VacancyService(VacancyRepository vacancyRepository, ParserMetrics parserMetrics) {
         this.vacancyRepository = vacancyRepository;
+        this.parserMetrics = parserMetrics;
     }
 
     @Transactional
     public Vacancy save(Vacancy vacancy) {
-        return vacancyRepository.save(vacancy);
+        String operation = vacancy.getId() == null ? "insert" : "update";
+        return persist(vacancy, operation);
     }
 
     @Transactional
@@ -38,9 +42,15 @@ public class VacancyService {
         return vacancyRepository.findByUrl(parsedVacancy.getUrl())
                 .map(existing -> {
                     parsedVacancy.setId(existing.getId());
-                    return vacancyRepository.save(parsedVacancy);
+                    return persist(parsedVacancy, "update");
                 })
-                .orElseGet(() -> vacancyRepository.save(parsedVacancy));
+                .orElseGet(() -> persist(parsedVacancy, "insert"));
+    }
+
+    private Vacancy persist(Vacancy vacancy, String operation) {
+        Vacancy saved = vacancyRepository.save(vacancy);
+        parserMetrics.vacancySaved(operation);
+        return saved;
     }
 
     @Transactional(readOnly = true)

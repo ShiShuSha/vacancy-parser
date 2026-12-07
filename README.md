@@ -53,11 +53,166 @@ Linux / macOS:
 - Сохранённые `.html`-файлы в проекте не используются: в корне проекта их нет.
 - На диск попадает только журнал разборов `data/parse-history.log`.
 
+## Шаг 1. Метрики Micrometer, Prometheus и Grafana
+
+### Что добавлено
+
+- В `pom.xml` подключены `spring-boot-starter-actuator` и
+  `micrometer-registry-prometheus`.
+- `ParserMetrics` измеряет полное время разбора, время этапов `fetch`, `html`,
+  `persist`, считает успешные и ошибочные попытки и записи, сохранённые в H2.
+- `VacancyParsingService` оборачивает этапы разбора в таймеры, а
+  `VacancyService.upsert()` увеличивает счётчик `insert`/`update` только после
+  успешного `repository.save()`.
+- `ExecutorConfig` публикует размер пула, число активных потоков и очередь
+  задач — это позволяет видеть, упирается ли приложение в пул при нагрузке.
+- В `application.properties` открыты Actuator-эндпоинты и включены гистограммы
+  HTTP-запросов для расчёта p95/p99.
+- В `monitoring/` добавлен `docker-compose.yml` с Prometheus и Grafana.
+  Datasource и дашборд подключаются автоматически при старте контейнеров.
+
+### Actuator
+
+| Эндпоинт | Назначение |
+|----------|------------|
+| `GET /actuator/health` | состояние приложения, БД, диска и liveness/readiness |
+| `GET /actuator/info` | имя, описание и версия приложения |
+| `GET /actuator/metrics` | список доступных метрик Micrometer |
+| `GET /actuator/metrics/{name}` | значение конкретной метрики и её теги |
+| `GET /actuator/prometheus` | все метрики в формате Prometheus |
+| `GET /actuator/threaddump` | снимок всех потоков JVM в JSON |
+| `GET /actuator/heapdump` | снимок heap в формате HPROF |
+
+### Кастомные метрики
+
+| Метрика Micrometer | Имя в Prometheus | Тип | Теги | Что показывает |
+|--------------------|------------------|-----|------|----------------|
+| `vacancy.parse.duration` | `vacancy_parse_duration_seconds` | Timer + histogram | `parser`, `result` | полное время разбора от проверки URL до сохранения в H2 |
+| `vacancy.parse.stage.duration` | `vacancy_parse_stage_duration_seconds` | Timer + histogram | `stage` = `fetch` / `html` / `persist` | время загрузки страницы, разбора HTML и записи в БД |
+| `vacancy.parses` | `vacancy_parses_total` | Counter | `parser`, `result` = `success` / `error` | количество успешных и ошибочных разборов |
+| `vacancy.db.saved` | `vacancy_db_saved_total` | Counter | `operation` = `insert` / `update` | сколько записей реально попало в H2 |
+| `vacancy.parse.active` | `vacancy_parse_active` | Gauge | — | сколько разборов выполняется прямо сейчас |
+| `vacancy.executor.pool.size` | `vacancy_executor_pool_size` | Gauge | — | текущее число потоков пула |
+| `vacancy.executor.active` | `vacancy_executor_active` | Gauge | — | занятые потоки пула |
+| `vacancy.executor.queued` | `vacancy_executor_queued` | Gauge | — | задачи, ожидающие в очереди |
+| `vacancy.executor.max` | `vacancy_executor_max` | Gauge | — | максимальный размер пула |
+| `http.server.requests` | `http_server_requests_seconds` | Timer + histogram | `method`, `uri`, `status`, `outcome` | throughput и latency HTTP-эндпоинтов |
+| `jvm.gc.pause` | `jvm_gc_pause_seconds` | Timer | `gc`, `cause`, `action` | частота и длительность пауз GC |
+| `jvm.memory.used` | `jvm_memory_used_bytes` | Gauge | `area`, `id` | использование heap и non-heap |
+
+Метрики с точками Micrometer экспортирует в snake_case, а к счётчикам
+добавляет суффикс `_total`. Например, `vacancy.parses` превращается в
+`vacancy_parses_total`.
+
+### Запуск и проверка
+
+Запустите приложение:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+В другом терминале проверьте Actuator:
+
+```powershell
+curl.exe http://localhost:8080/actuator/health
+curl.exe http://localhost:8080/actuator/info
+curl.exe http://localhost:8080/actuator/metrics
+curl.exe http://localhost:8080/actuator/metrics/vacancy.parses
+curl.exe http://localhost:8080/actuator/metrics/vacancy.parse.duration
+curl.exe http://localhost:8080/actuator/metrics/vacancy.db.saved
+```
+
+Разберите вакансию и посмотрите метрики в формате Prometheus:
+
+```powershell
+curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
+  -H "Content-Type: application/json" `
+  --data-binary "@parse-request.json"
+
+curl.exe -s http://localhost:8080/actuator/prometheus | Select-String "vacancy_"
+```
+
+После первого HTTP-запроса появляется `http_server_requests_seconds`, после
+первого разбора — `vacancy_parse_duration_seconds` и
+`vacancy_parses_total{result="success"}`. Ошибочный разбор увеличивает
+`vacancy_parses_total{result="error"}`, а успешное сохранение — 
+`vacancy_db_saved_total{operation="insert"}` или `{operation="update"}`.
+
+### Prometheus и Grafana
+
+Запустите мониторинг (нужен Docker Desktop):
+
+```powershell
+docker compose -f monitoring/docker-compose.yml up -d
+```
+
+| Сервис | URL | Что смотреть |
+|--------|-----|--------------|
+| Prometheus | `http://localhost:9090` | `Status -> Targets`: цель `vacancy-parser` должна быть `UP` |
+| Grafana | `http://localhost:3000` | логин `admin`, пароль `admin`; папка `Vacancy Parser`, дашборд `Vacancy Parser — производительность` |
+
+Prometheus обращается к приложению по адресу
+`host.docker.internal:8080`, поэтому приложение должно быть запущено на хосте.
+Остановить мониторинг:
+
+```powershell
+docker compose -f monitoring/docker-compose.yml down
+```
+
+Дашборд содержит панели: HTTP throughput и latency p50/p95/p99, ошибки
+4xx/5xx, количество разборов по результату, время разбора по парсеру, время
+этапов `fetch` / `html` / `persist`, записи в H2, активные разборы и пул
+потоков, heap, паузы и частоту GC, CPU и потоки JVM.
+
+Скриншоты проверки дашборда:
+
+![Grafana: HTTP throughput и latency](docs/screenshots/step1-grafana-overview.jpg)
+
+![Grafana: этапы разбора и записи в H2](docs/screenshots/step1-grafana-details.jpg)
+
+Основные PromQL-запросы дашборда:
+
+```promql
+# throughput HTTP
+sum(rate(http_server_requests_seconds_count[1m]))
+
+# p95 HTTP latency
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+
+# успешные и ошибочные разборы
+sum by (parser, result) (rate(vacancy_parses_total[1m]))
+
+# p95 времени разбора
+histogram_quantile(0.95, sum by (le, parser) (rate(vacancy_parse_duration_seconds_bucket[5m])))
+
+# записи, попавшие в H2
+sum by (operation) (rate(vacancy_db_saved_total[1m]))
+
+# пауза GC
+rate(jvm_gc_pause_seconds_sum[1m]) / clamp_min(rate(jvm_gc_pause_seconds_count[1m]), 0.000001)
+```
+
+### Что проверено
+
+- `.\mvnw.cmd test` — 19 тестов, включая `ParserMetricsTest`.
+- `/actuator/health` возвращает `UP`, `/actuator/info` — данные приложения.
+- `/actuator/prometheus` содержит кастомные метрики после успешного и
+  ошибочного разбора.
+- `/actuator/threaddump` возвращает снимок потоков (48 потоков в проверке).
+- Prometheus поднялся, цель `vacancy-parser` в состоянии `UP`, запросы
+  `up{job="vacancy-parser"}` и панели дашборда возвращают данные.
+- Grafana автоматически загрузила datasource и дашборд
+  `Vacancy Parser — производительность`; скриншоты лежат в
+  `docs/screenshots/`.
+- `docker compose -f monitoring/docker-compose.yml config` и JSON дашборда
+  проходят синтаксическую проверку.
+
 ## Соответствие критериям оценивания
 
 | № | Критерий | Где реализовано | Как проверить                                                                     |
 |---|----------|-----------------|-----------------------------------------------------------------------------------|
-| 1 | Минимально рабочий сервис на Spring Boot с unit-тестами (6) | `ParserApplication`, контроллеры, сервисы; тесты `VacancyParserTest`, `VacancyServiceTest`, `ParserApplicationTests` | `.\mvnw.cmd test` - 10 тестов                                                     |
+| 1 | Минимально рабочий сервис на Spring Boot с unit-тестами (6) | `ParserApplication`, контроллеры, сервисы; тесты `VacancyParserTest`, `VacancyServiceTest`, `ParseJobTest`, `ParserMetricsTest`, `ParserApplicationTests` | `.\mvnw.cmd test` - 19 тестов                                                    |
 | 2 | Простые потоки (`Thread`, `Runnable`) (10) | `ParseHistoryService`: `new Thread(this::writeLoop, "parse-history-writer")`, поток запускается как daemon | строка в логе о запуске демон-потока; файл `data/parse-history.log` после разбора |
 | 3 | `ExecutorService` + Scheduler, блокирующие структуры, примитивы синхронизации, собственное файловое хранилище, демон-потоки с логированием (10) | `ExecutorConfig` (`ThreadPoolExecutor`, `ArrayBlockingQueue`, `CallerRunsPolicy`, daemon `ThreadFactory`); `ParseJobService` (`@Scheduled` retry); `ParseHistoryService` (`BlockingQueue`, `ReentrantLock`, файл, `Thread`) | логи приложения, `GET /api/vacancies/jobs`, `data/parse-history.log`              |
 | 4 | `ExecutorService` + Scheduler, блокирующие структуры, H2 и фильтрация через `Parallel Stream` (14) | H2 + Spring Data JPA; `VacancyService.getAnswer()` фильтрует и сортирует через `parallelStream`; `@Scheduled` в `ParseJobService` | `GET /answer?city=...&company=...&title=...&sortBy=...&direction=...`             |
@@ -236,11 +391,15 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 .\mvnw.cmd test
 ```
 
-Ожидается `BUILD SUCCESS` и 10 тестов:
+Ожидается `BUILD SUCCESS` и 19 тестов:
 
-- `VacancyParserTest` — разбор HTML-структур Habr и Zarplata, включая извлечение требований из блока «Требования» и из строки «Навыки/Квалификация/Специализации»;
-- `VacancyServiceTest` — фильтрация, сортировка и пагинация;
-- `ParserApplicationTests` — поднимается контекст Spring Boot.
+- `VacancyParserTest` — 5 тестов разбора HTML-структур Habr и Zarplata, включая извлечение требований из блока «Требования» и из строки «Навыки/Квалификация/Специализации»;
+- `VacancyServiceTest` — 4 теста фильтрации, сортировки и пагинации;
+- `ParseJobTest` — 4 теста переходов состояния фоновой задачи;
+- `ParseJobServiceTest` — 2 теста таймаута и очистки задач;
+- `ParseHistoryServiceTest` — 1 тест файловой истории;
+- `ParserMetricsTest` — 2 теста счётчиков, таймеров и gauge активных разборов;
+- `ParserApplicationTests` — 1 тест загрузки контекста Spring Boot.
 
 ## Эндпоинты
 
@@ -252,6 +411,12 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 | `GET`  | `/api/vacancies/jobs` | список задач разбора |
 | `GET`  | `/api/vacancies/jobs/{id}` | состояние задачи и результат |
 | `GET`  | `/answer` | результаты из H2: фильтры, сортировка, пагинация |
+| `GET`  | `/actuator/health` | состояние приложения и БД |
+| `GET`  | `/actuator/info` | информация о приложении |
+| `GET`  | `/actuator/metrics` | метрики Micrometer |
+| `GET`  | `/actuator/prometheus` | метрики в формате Prometheus |
+| `GET`  | `/actuator/threaddump` | снимок потоков JVM |
+| `GET`  | `/actuator/heapdump` | снимок heap в формате HPROF |
 | `GET`  | `/h2-console` | веб-консоль H2 |
 
 Ошибки возвращаются в формате `ProblemDetail`:
@@ -290,12 +455,18 @@ src/main/java/com/example/Parser
 ├── dto/          — запросы/ответы API
 ├── exception/    — исключения парсера
 ├── job/          — состояние фоновой задачи
+├── metrics/      — кастомные метрики Micrometer
 ├── model/        — JPA-сущность Vacancy
 ├── parser/       — парсеры Habr и Zarplata
 ├── repository/   — Spring Data JPA
 └── service/      — загрузка страницы, разбор, сохранение, история, выдача
 
 src/main/resources/static/index.html — демо-страница проверки
+
+monitoring/
+├── docker-compose.yml — Prometheus + Grafana
+├── prometheus/        — конфигурация scrape
+└── grafana/           — datasource и дашборд
 ```
 
 ## Примечания
@@ -307,3 +478,18 @@ src/main/resources/static/index.html — демо-страница провер�
 - Сайты могут ограничивать автоматические запросы (капча, 403). В этом случае
   используйте другую ссылку на вакансию или повторите запрос позже.
 - Requirements(требования) может быть пустым, так как у вакансий разные названия требований.
+- Для Grafana нужен запущенный Docker Desktop; приложение при этом продолжает
+  работать на хосте на порту `8080`.
+
+## Прогресс по шагам задания
+
+- [x] **Шаг 1.** Сбор метрик Micrometer + Prometheus: Actuator, время разбора,
+  успешные и ошибочные разборы, записи в H2, дашборд Grafana.
+- [ ] **Шаг 2.** VisualVM и JMeter: профилирование, thread/heap dumps, JMH,
+  нагрузочное тестирование эндпоинтов.
+- [ ] **Шаг 3.** Анализ памяти и GC: частота сборок, самые тяжёлые объекты,
+  влияние парсинга на heap.
+- [ ] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние
+  аллокации, синхронизация потоков.
+- [ ] **Шаг 5.** OpenTelemetry и Jaeger: трейсинг этапов парсинга и диаграммы
+  выполнения запросов.
