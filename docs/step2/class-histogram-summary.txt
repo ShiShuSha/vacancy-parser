@@ -1,0 +1,35 @@
+﻿16596:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        127991        8884136  [B (java.base@21.0.2)
+   2:        123715        2969160  java.lang.String (java.base@21.0.2)
+   3:         23256        2735568  java.lang.Class (java.base@21.0.2)
+   4:         78308        2505856  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.2)
+   5:         27050        2037640  [Ljava.lang.Object; (java.base@21.0.2)
+   6:         20812        1831456  java.lang.reflect.Method (java.base@21.0.2)
+   7:           837        1038448  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@21.0.2)
+   8:         26906         860992  java.util.HashMap$Node (java.base@21.0.2)
+   9:          5062         840784  [I (java.base@21.0.2)
+  10:         20977         839080  java.util.LinkedHashMap$Entry (java.base@21.0.2)
+  11:         49815         797040  java.lang.Object (java.base@21.0.2)
+  12:          9086         791376  [Ljava.util.HashMap$Node; (java.base@21.0.2)
+  13:           377         609728  [C (java.base@21.0.2)
+  14:          9193         588352  java.util.LinkedHashMap (java.base@21.0.2)
+  15:         19341         498776  [Ljava.lang.Class; (java.base@21.0.2)
+  16:          9964         478272  java.lang.invoke.MemberName (java.base@21.0.2)
+  17:          1989         405616  Ljdk.internal.vm.FillerArray; (java.base@21.0.2)
+  18:           316         330400  [J (java.base@21.0.2)
+  19:         12200         292800  java.util.ArrayList (java.base@21.0.2)
+  20:          7043         281720  java.lang.invoke.MethodType (java.base@21.0.2)
+  21:          3771         271512  java.lang.reflect.Field (java.base@21.0.2)
+  22:             1         262160  [Lorg.h2.mvstore.MVMap;
+  23:          7048         225536  java.lang.invoke.MethodType$ConcurrentWeakInternSet$WeakEntry (java.base@21.0.2)
+  24:          4023         195488  [Ljava.lang.String; (java.base@21.0.2)
+  25:          4035         193680  java.util.HashMap (java.base@21.0.2)
+  26:          4065         162600  java.lang.ref.SoftReference (java.base@21.0.2)
+  27:          6643         159432  java.lang.invoke.ResolvedMethodName (java.base@21.0.2)
+  28:          2676         149856  org.springframework.core.ResolvableType
+  29:          3180         149784  [Ljava.lang.reflect.Method; (java.base@21.0.2)
+
+Примечание: снимок jcmd GC.class_histogram во время нагрузки (PID 16596, heap 256 MB).
+byte[] и String — буферы HTTP/JSON и строки; ConcurrentHashMap$Node — кэши Spring/Hibernate и карта задач; Vacancy — сущности H2.

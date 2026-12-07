@@ -35,3 +35,14 @@ build/
 ### Parser ###
 data/
 
+### Step 2: инструменты и диагностика ###
+tools/
+diagnostics/
+*.hprof
+*.jfr
+load-tests/results/*.jtl
+load-tests/results/*.log
+load-tests/report/
+__pycache__/
+*.pyc
+

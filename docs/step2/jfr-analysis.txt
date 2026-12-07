@@ -1,0 +1,444 @@
+﻿JFR: diagnostics/app.jfr (75 s, profile settings, JDK 21.0.2)
+
+===== SUMMARY =====
+
+ Version: 2.1
+ Chunks: 1
+ Start: 2026-12-07 11:13:22 (UTC)
+ Duration: 75 s
+
+ Event Type                              Count  Size (bytes) 
+=============================================================
+ jdk.GCPhaseParallel                     31655        724909
+ jdk.ObjectAllocationSample               8192        120567
+ jdk.PromoteObjectInNewPLAB               3655         58937
+ jdk.NativeMethodSample                   3411         35410
+ jdk.ThreadPark                           2928        108112
+ jdk.ModuleExport                         1704         16907
+ jdk.TenuringDistribution                  720          7611
+ jdk.Deoptimization                        509         11874
+ jdk.BooleanFlag                           497         14645
+ jdk.Checkpoint                            395       3333377
+ jdk.ActiveSetting                         376         10503
+ jdk.PromoteObjectOutsidePLAB              326          4853
+ jdk.SystemProcess                         267         13033
+ jdk.ExecutionSample                       223          2282
+ jdk.JavaErrorThrow                        213         30016
+ jdk.MetaspaceChunkFreeListSummary         208          3620
+ jdk.GCReferenceStatistics                 208          2002
+ jdk.GCPhasePauseLevel1                    192          7386
+ jdk.ExecuteVMOperation                    176          2492
+ jdk.ThreadCPULoad                         165          2559
+ jdk.ModuleRequire                         161          1449
+ jdk.LongFlag                              161          5056
+ jdk.Compilation                           157          4165
+ jdk.UnsignedLongFlag                      132          4351
+ jdk.NativeLibrary                         120          7904
+ jdk.ThreadAllocationStatistics            110          1155
+ jdk.SafepointBegin                        107          1295
+ jdk.GCHeapSummary                         104          3890
+ jdk.MetaspaceSummary                      104          5238
+ jdk.G1HeapSummary                         104          2535
+ jdk.ThreadStart                            98          1060
+ jdk.OldObjectSample                        79          2382
+ jdk.ResidentSetSize                        73          1214
+ jdk.ExceptionStatistics                    73           980
+ jdk.CPULoad                                73          1362
+ jdk.JavaThreadStatistics                   73           778
+ jdk.ClassLoadingStatistics                 73           774
+ jdk.CompilerStatistics                     73          2194
+ jdk.GCPhasePauseLevel2                     68          2089
+ jdk.InitialEnvironmentVariable             64          4363
+ jdk.GCCPUTime                              56           787
+ jdk.GCPhasePause                           56          1217
+ jdk.G1MMU                                  54           667
+ jdk.GarbageCollection                      52           975
+ jdk.InitialSecurityProperty                48          3611
+ jdk.YoungGarbageCollection                 46           514
+ jdk.G1GarbageCollection                    46           514
+ jdk.EvacuationInformation                  46          1221
+ jdk.G1EvacuationYoungStatistics            46          1507
+ jdk.G1EvacuationOldStatistics              46          1221
+ jdk.G1BasicIHOP                            46          1747
+ jdk.G1AdaptiveIHOP                         46          1763
+ jdk.ThreadEnd                              31           251
+ jdk.CompilerQueueUtilization               28           556
+ jdk.StringFlag                             28           929
+ jdk.IntFlag                                25           910
+ jdk.GCPhaseConcurrent                      24          1039
+ jdk.InitialSystemProperty                  20          2665
+ jdk.FileWrite                              16           255
+ jdk.ThreadSleep                            16           290
+ jdk.GCPhaseConcurrentLevel1                16           564
+ jdk.CompilationFailure                     16           693
+ jdk.DoubleFlag                             15           590
+ jdk.DirectBufferStatistics                 14           315
+ jdk.NetworkUtilization                     14           175
+ jdk.ClassLoaderStatistics                  14           343
+ jdk.UnsignedIntFlag                        13           426
+ jdk.MetaspaceGCThreshold                   10           151
+ jdk.ThreadContextSwitchRate                 7            75
+ jdk.SymbolTableStatistics                   7           264
+ jdk.StringTableStatistics                   7           264
+ jdk.GCHeapMemoryPoolUsage                   6           216
+ jdk.OldGarbageCollection                    6            62
+ jdk.CodeCacheStatistics                     6           177
+ jdk.MetaspaceAllocationFailure              5            66
+ jdk.Metadata                                2        211594
+ jdk.GCHeapMemoryUsage                       2            41
+ jdk.PhysicalMemory                          2            33
+ jdk.GCConfiguration                         2            49
+ jdk.ActiveRecording                         1           102
+ jdk.JVMInformation                          1           757
+ jdk.OSInformation                           1           116
+ jdk.VirtualizationInformation               1            20
+ jdk.CPUInformation                          1          1514
+ jdk.CPUTimeStampCounter                     1            16
+ jdk.ThreadDump                              1        105422
+ jdk.CompilerConfiguration                   1             9
+ jdk.CodeCacheConfiguration                  1            43
+ jdk.GCSurvivorConfiguration                 1             9
+ jdk.GCTLABConfiguration                     1            11
+ jdk.GCHeapConfiguration                     1            26
+ jdk.YoungGenerationConfiguration            1            15
+ jdk.FinalizerStatistics                     1            17
+ jdk.JavaMonitorEnter                        0             0
+ jdk.JavaMonitorWait                         0             0
+ jdk.JavaMonitorInflate                      0             0
+ jdk.FileForce                               0             0
+ jdk.SyncOnValueBasedClass                   0             0
+ jdk.ContinuationFreeze                      0             0
+ jdk.ContinuationThaw                        0             0
+ jdk.ContinuationFreezeFast                  0             0
+ jdk.FileRead                                0             0
+ jdk.ContinuationFreezeSlow                  0             0
+ jdk.ContinuationThawFast                    0             0
+ jdk.ContinuationThawSlow                    0             0
+ jdk.ReservedStackActivation                 0             0
+ jdk.SocketRead                              0             0
+ jdk.ClassLoad                               0             0
+ jdk.ClassDefine                             0             0
+ jdk.SocketWrite                             0             0
+ jdk.ClassRedefinition                       0             0
+ jdk.RedefineClasses                         0             0
+ jdk.JavaExceptionThrow                      0             0
+ jdk.RetransformClasses                      0             0
+ jdk.ClassUnload                             0             0
+ jdk.IntFlagChanged                          0             0
+ jdk.UnsignedIntFlagChanged                  0             0
+ jdk.LongFlagChanged                         0             0
+ jdk.UnsignedLongFlagChanged                 0             0
+ jdk.DoubleFlagChanged                       0             0
+ jdk.BooleanFlagChanged                      0             0
+ jdk.StringFlagChanged                       0             0
+ jdk.Deserialization                         0             0
+ jdk.ProcessStart                            0             0
+ jdk.ContainerConfiguration                  0             0
+ jdk.SecurityPropertyModification            0             0
+ jdk.MetaspaceOOM                            0             0
+ jdk.SecurityProviderService                 0             0
+ jdk.PSHeapSummary                           0             0
+ jdk.ContainerCPUUsage                       0             0
+ jdk.ContainerCPUThrottling                  0             0
+ jdk.SystemGC                                0             0
+ jdk.TLSHandshake                            0             0
+ jdk.ParallelOldGarbageCollection            0             0
+ jdk.ContainerMemoryUsage                    0             0
+ jdk.VirtualThreadStart                      0             0
+ jdk.ContainerIOUsage                        0             0
+ jdk.VirtualThreadEnd                        0             0
+ jdk.VirtualThreadPinned                     0             0
+ jdk.ObjectCountAfterGC                      0             0
+ jdk.VirtualThreadSubmitFailed               0             0
+ jdk.X509Certificate                         0             0
+ jdk.X509Validation                          0             0
+ jdk.PromotionFailed                         0             0
+ jdk.EvacuationFailed                        0             0
+ jdk.ConcurrentModeFailure                   0             0
+ jdk.GCPhasePauseLevel3                      0             0
+ jdk.GCPhasePauseLevel4                      0             0
+ jdk.GCPhaseConcurrentLevel2                 0             0
+ jdk.AllocationRequiringGC                   0             0
+ jdk.G1HeapRegionTypeChange                  0             0
+ jdk.JITRestart                              0             0
+ jdk.CompilerPhase                           0             0
+ jdk.CompilerInlining                        0             0
+ jdk.CodeCacheFull                           0             0
+ jdk.SafepointStateSynchronization           0             0
+ jdk.SafepointCleanup                        0             0
+ jdk.SafepointCleanupTask                    0             0
+ jdk.SafepointEnd                            0             0
+ jdk.Shutdown                                0             0
+ jdk.ObjectAllocationInNewTLAB               0             0
+ jdk.ObjectAllocationOutsideTLAB             0             0
+ jdk.NativeMemoryUsage                       0             0
+ io.netty.FreeChunk                          0             0
+ jdk.NativeMemoryUsageTotal                  0             0
+ jdk.DumpReason                              0             0
+ jdk.DataLoss                                0             0
+ jdk.ObjectCount                             0             0
+ jdk.G1HeapRegionInformation                 0             0
+ jdk.ZYoungGarbageCollection                 0             0
+ jdk.ZOldGarbageCollection                   0             0
+ jdk.ZAllocationStall                        0             0
+ jdk.ZPageAllocation                         0             0
+ jdk.ZRelocationSet                          0             0
+ jdk.ZRelocationSetGroup                     0             0
+ jdk.ZStatisticsCounter                      0             0
+ jdk.ZStatisticsSampler                      0             0
+ jdk.ZThreadPhase                            0             0
+ jdk.ZUncommit                               0             0
+ jdk.ZUnmap                                  0             0
+ jdk.ShenandoahHeapRegionStateChange         0             0
+ jdk.ShenandoahHeapRegionInformation         0             0
+ jdk.Flush                                   0             0
+ jdk.HeapDump                                0             0
+ jdk.GCLocker                                0             0
+ jdk.JavaAgent                               0             0
+ jdk.NativeAgent                             0             0
+ io.netty.AllocateChunk                      0             0
+ io.netty.AllocateBuffer                     0             0
+ io.netty.ReallocateBuffer                   0             0
+ io.netty.FreeBuffer                         0             0
+
+===== HOT METHODS =====
+
+
+                                                                                  Java Methods that Executes the Most
+
+Method                                                                                                                                                                                  Samples Percent
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------- -------
+tools.jackson.core.json.UTF8JsonGenerator._writeStringSegment2(String, int, int)                                                                                                             14   6,28%
+java.util.concurrent.ConcurrentHashMap.get(Object)                                                                                                                                            5   2,24%
+tools.jackson.core.json.UTF8JsonGenerator._outputMultiByteChar(int, int)                                                                                                                      4   1,79%
+tools.jackson.core.json.UTF8JsonGenerator.writeString(String)                                                                                                                                 3   1,35%
+java.lang.String.hashCode()                                                                                                                                                                   3   1,35%
+org.springframework.boot.loader.zip.ZipString.hash(int, CharSequence, boolean)                                                                                                                3   1,35%
+java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool$WorkQueue)                                                                                                                           3   1,35%
+org.springframework.util.ObjectUtils.nullSafeEquals(Object, Object)                                                                                                                           3   1,35%
+java.util.concurrent.locks.LockSupport.unpark(Thread)                                                                                                                                         3   1,35%
+java.lang.Class.getComponentType()                                                                                                                                                            2   0,90%
+tools.jackson.databind.ser.jdk.IndexedListSerializer.serializeContentsImpl(List, JsonGenerator, SerializationContext)                                                                         2   0,90%
+org.springframework.core.annotation.AnnotationTypeMappings.addAllMappings(Class, Set)                                                                                                         2   0,90%
+org.springframework.util.MimeTypeUtils.tokenize(String)                                                                                                                                       2   0,90%
+org.hibernate.query.sqm.sql.BaseSqmToSqlAstConverter.createFetch(FetchParent, Fetchable, Boolean)                                                                                             2   0,90%
+org.springframework.core.annotation.SynthesizedMergedAnnotationInvocationHandler.getAttributeValue(Method)                                                                                    2   0,90%
+java.util.Properties$LineReader.readLine()                                                                                                                                                    2   0,90%
+java.lang.PublicMethods$Key.matches(Method, String, Class[])                                                                                                                                  2   0,90%
+org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.addMatchingMappings(Collection, List, HttpServletRequest)                                                                2   0,90%
+java.net.URL.<init>(URL, String, URLStreamHandler)                                                                                                                                            2   0,90%
+java.lang.StringLatin1.hashCode(byte[])                                                                                                                                                       2   0,90%
+java.util.stream.AbstractTask.compute()                                                                                                                                                       2   0,90%
+java.lang.ThreadLocal$ThreadLocalMap.set(ThreadLocal, Object)                                                                                                                                 2   0,90%
+java.util.HashMap.getNode(Object)                                                                                                                                                             2   0,90%
+java.lang.Object.<init>()                                                                                                                                                                     2   0,90%
+sun.net.www.ParseUtil.firstEncodeIndex(String)                                                                                                                                                2   0,90%
+
+===== ALLOCATION BY CLASS =====
+
+
+                                                                                          Allocation by Class
+
+Object Type                                                                                                                                                                         Allocation Pressure
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+byte[]                                                                                                                                                                                           17,73%
+java.lang.Object[]                                                                                                                                                                               12,74%
+java.util.stream.Nodes$CollectorTask                                                                                                                                                              7,46%
+java.util.stream.Nodes$ToArrayTask$OfRef                                                                                                                                                          4,20%
+java.lang.String                                                                                                                                                                                  2,96%
+org.hibernate.engine.internal.EntityEntryImpl                                                                                                                                                     2,66%
+java.util.HashMap$Node                                                                                                                                                                            2,43%
+com.example.Parser.model.Vacancy                                                                                                                                                                  2,38%
+java.util.HashMap$Node[]                                                                                                                                                                          2,16%
+org.springframework.boot.loader.net.protocol.jar.JarFileUrlKey                                                                                                                                    2,04%
+java.util.ArrayList$ArrayListSpliterator                                                                                                                                                          1,78%
+org.hibernate.engine.internal.StatefulPersistenceContext$EntityHolderImpl                                                                                                                         1,61%
+java.util.stream.Nodes$SpinedNodeBuilder                                                                                                                                                          1,55%
+java.util.LinkedHashMap                                                                                                                                                                           1,33%
+java.time.Instant                                                                                                                                                                                 1,30%
+java.util.stream.Nodes$ConcNode                                                                                                                                                                   1,28%
+java.util.ArrayList                                                                                                                                                                               1,23%
+org.hibernate.engine.internal.EntityEntryContext$ManagedEntityImpl                                                                                                                                1,22%
+java.net.URL                                                                                                                                                                                      1,18%
+long[]                                                                                                                                                                                            1,14%
+java.util.stream.ReferencePipeline$2$1                                                                                                                                                            0,98%
+java.util.concurrent.ConcurrentHashMap$Node                                                                                                                                                       0,98%
+org.springframework.core.ResolvableType                                                                                                                                                           0,97%
+java.util.HashMap                                                                                                                                                                                 0,96%
+java.util.ArrayList$Itr                                                                                                                                                                           0,80%
+
+===== ALLOCATION BY SITE =====
+
+
+                                                                                           Allocation by Site
+
+Method                                                                                                                                                                              Allocation Pressure
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.util.stream.Nodes$CollectorTask.makeChild(Spliterator)                                                                                                                                       7,46%
+java.util.Arrays.copyOfRangeByte(byte[], int, int)                                                                                                                                                6,86%
+jdk.internal.misc.Unsafe.allocateUninitializedArray(Class, int)                                                                                                                                   4,58%
+java.util.stream.Nodes$ToArrayTask$OfRef.makeChild(int, int)                                                                                                                                      4,15%
+java.lang.invoke.DirectMethodHandle.allocateInstance(Object)                                                                                                                                      3,44%
+java.util.Arrays.copyOf(byte[], int)                                                                                                                                                              3,40%
+java.util.stream.SpinedBuffer.<init>()                                                                                                                                                            3,17%
+org.hibernate.engine.internal.StatefulPersistenceContext.addEntry(Object, Status, Object[], Object, Object, Object, LockMode, boolean, EntityPersister, boolean)                                  2,66%
+java.util.HashMap.newNode(int, Object, Object, HashMap$Node)                                                                                                                                      2,43%
+org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl$EntityInitializerData)                                                 2,26%
+java.util.HashMap.resize()                                                                                                                                                                        2,16%
+java.util.ArrayList$ArrayListSpliterator.trySplit()                                                                                                                                               1,78%
+org.springframework.boot.loader.net.protocol.jar.UrlJarFiles$Cache.get(URL)                                                                                                                       1,69%
+org.hibernate.engine.internal.StatefulPersistenceContext.getOrInitializeNewHolder()                                                                                                               1,61%
+java.util.stream.Nodes.builder()                                                                                                                                                                  1,55%
+java.lang.StringLatin1.newString(byte[], int, int)                                                                                                                                                1,54%
+java.time.Instant.create(long, int)                                                                                                                                                               1,30%
+java.util.Arrays.copyOf(Object[], int)                                                                                                                                                            1,30%
+java.util.stream.Nodes$CollectorTask$OfRef$$Lambda+0x000001963ac92f50.394629879.apply(Object, Object)                                                                                             1,28%
+org.hibernate.engine.internal.EntityEntryContext.addEntityEntry(Object, EntityEntry)                                                                                                              1,22%
+java.util.concurrent.CopyOnWriteArrayList.toArray()                                                                                                                                               1,19%
+java.lang.Throwable.fillInStackTrace(int)                                                                                                                                                         1,17%
+java.util.ArrayList.grow(int)                                                                                                                                                                     1,07%
+java.nio.HeapByteBuffer.<init>(int, int, MemorySegment)                                                                                                                                           0,99%
+java.util.stream.ReferencePipeline$2.opWrapSink(int, Sink)                                                                                                                                        0,98%
+
+===== ALLOCATION BY THREAD =====
+
+
+                                                                                          Allocation by Thread
+
+Thread                                                                                                                                                                              Allocation Pressure
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+main                                                                                                                                                                                             16,80%
+http-nio-8080-exec-1                                                                                                                                                                              7,79%
+http-nio-8080-exec-3                                                                                                                                                                              7,34%
+http-nio-8080-exec-10                                                                                                                                                                             7,06%
+http-nio-8080-exec-8                                                                                                                                                                              7,03%
+http-nio-8080-exec-7                                                                                                                                                                              7,03%
+http-nio-8080-exec-2                                                                                                                                                                              7,02%
+http-nio-8080-exec-5                                                                                                                                                                              7,02%
+http-nio-8080-exec-9                                                                                                                                                                              7,01%
+http-nio-8080-exec-6                                                                                                                                                                              7,00%
+http-nio-8080-exec-4                                                                                                                                                                              7,00%
+vacancy-parser-1                                                                                                                                                                                  2,64%
+background-preinit                                                                                                                                                                                1,70%
+ForkJoinPool.commonPool-worker-14                                                                                                                                                                 0,47%
+ForkJoinPool.commonPool-worker-6                                                                                                                                                                  0,46%
+ForkJoinPool.commonPool-worker-5                                                                                                                                                                  0,46%
+ForkJoinPool.commonPool-worker-13                                                                                                                                                                 0,45%
+ForkJoinPool.commonPool-worker-10                                                                                                                                                                 0,43%
+ForkJoinPool.commonPool-worker-8                                                                                                                                                                  0,42%
+ForkJoinPool.commonPool-worker-1                                                                                                                                                                  0,42%
+ForkJoinPool.commonPool-worker-2                                                                                                                                                                  0,42%
+ForkJoinPool.commonPool-worker-9                                                                                                                                                                  0,42%
+ForkJoinPool.commonPool-worker-12                                                                                                                                                                 0,41%
+ForkJoinPool.commonPool-worker-4                                                                                                                                                                  0,41%
+ForkJoinPool.commonPool-worker-15                                                                                                                                                                 0,41%
+
+===== GC =====
+
+
+                                                                                          Garbage Collections
+
+Start    GC ID Type                                                                                                                                          Heap Before GC Heap After GC Longest Pause
+-------- ----- --------------------------------------------------------------------------------------------------------------------------------------------- -------------- ------------- -------------
+16:13:22     1 Young Garbage Collection                                                                                                                             35,9 MB        6,5 MB       2,94 ms
+16:13:23     2 Young Garbage Collection                                                                                                                             67,5 MB        9,3 MB       3,25 ms
+16:13:23     3 Young Garbage Collection                                                                                                                             51,3 MB       10,2 MB       3,05 ms
+16:13:23     4 Old Garbage Collection                                                                                                                               10,2 MB       11,2 MB       1,62 ms
+16:13:24     5 Young Garbage Collection                                                                                                                            155,2 MB       15,1 MB       4,87 ms
+16:13:24     6 Young Garbage Collection                                                                                                                            103,1 MB       16,9 MB       5,57 ms
+16:13:24     7 Young Garbage Collection                                                                                                                             18,9 MB       16,7 MB       3,12 ms
+16:13:24     8 Old Garbage Collection                                                                                                                               16,7 MB       16,7 MB       3,25 ms
+16:13:25     9 Young Garbage Collection                                                                                                                            158,7 MB       23,2 MB       5,12 ms
+16:13:26    10 Young Garbage Collection                                                                                                                            159,2 MB       24,3 MB       5,22 ms
+16:13:26    11 Young Garbage Collection                                                                                                                            115,3 MB       25,5 MB       3,09 ms
+16:13:26    12 Old Garbage Collection                                                                                                                               25,5 MB       25,5 MB       3,23 ms
+16:13:26    13 Young Garbage Collection                                                                                                                            165,5 MB       27,3 MB       3,11 ms
+16:13:27    14 Young Garbage Collection                                                                                                                            168,3 MB       30,1 MB       4,24 ms
+16:13:29    15 Young Garbage Collection                                                                                                                            169,1 MB       34,1 MB       5,10 ms
+16:13:40    16 Young Garbage Collection                                                                                                                            172,1 MB       37,3 MB       4,68 ms
+16:13:40    17 Young Garbage Collection                                                                                                                             42,3 MB       37,5 MB       3,84 ms
+16:13:40    18 Old Garbage Collection                                                                                                                               37,5 MB       38,5 MB       3,58 ms
+16:13:42    19 Young Garbage Collection                                                                                                                            180,5 MB       40,7 MB       6,69 ms
+16:13:42    20 Young Garbage Collection                                                                                                                            181,7 MB       41,3 MB       8,29 ms
+16:13:42    21 Young Garbage Collection                                                                                                                            186,3 MB       40,9 MB       6,14 ms
+16:13:43    22 Young Garbage Collection                                                                                                                            185,9 MB       40,8 MB       6,20 ms
+16:13:43    23 Young Garbage Collection                                                                                                                            185,8 MB       40,8 MB       6,84 ms
+16:13:44    24 Young Garbage Collection                                                                                                                            185,8 MB       40,9 MB       6,61 ms
+16:13:45    25 Young Garbage Collection                                                                                                                            185,9 MB       40,5 MB       5,96 ms
+16:13:45    26 Young Garbage Collection                                                                                                                            186,5 MB       40,5 MB       6,05 ms
+16:13:46    27 Young Garbage Collection                                                                                                                            186,5 MB       40,8 MB       6,12 ms
+16:13:46    28 Young Garbage Collection                                                                                                                            185,8 MB       40,6 MB       6,88 ms
+16:13:47    29 Young Garbage Collection                                                                                                                            185,6 MB       41,0 MB       7,11 ms
+16:13:47    30 Young Garbage Collection                                                                                                                            186,0 MB       40,6 MB       6,31 ms
+16:13:48    31 Young Garbage Collection                                                                                                                            185,6 MB       40,5 MB       6,71 ms
+16:13:49    32 Young Garbage Collection                                                                                                                            186,5 MB       40,9 MB       6,82 ms
+16:13:49    33 Old Garbage Collection                                                                                                                              152,9 MB       36,7 MB       59,5 ms
+16:13:50    34 Young Garbage Collection                                                                                                                            189,7 MB       37,6 MB       1,15 ms
+16:13:50    35 Young Garbage Collection                                                                                                                            189,6 MB       37,0 MB       1,31 ms
+16:13:51    36 Young Garbage Collection                                                                                                                            189,0 MB       37,0 MB       1,32 ms
+16:13:52    37 Young Garbage Collection                                                                                                                            189,0 MB       37,0 MB       1,31 ms
+16:13:52    38 Young Garbage Collection                                                                                                                            189,0 MB       37,0 MB       1,26 ms
+16:13:53    39 Young Garbage Collection                                                                                                                            189,0 MB       37,1 MB       1,35 ms
+16:13:54    40 Young Garbage Collection                                                                                                                            188,1 MB       37,2 MB       1,36 ms
+16:13:54    41 Young Garbage Collection                                                                                                                            189,2 MB       37,3 MB       1,37 ms
+16:13:55    42 Young Garbage Collection                                                                                                                            189,3 MB       37,3 MB       1,48 ms
+16:13:56    43 Young Garbage Collection                                                                                                                            189,3 MB       37,4 MB       1,63 ms
+16:13:56    44 Young Garbage Collection                                                                                                                            189,4 MB       37,4 MB       1,57 ms
+16:13:57    45 Young Garbage Collection                                                                                                                            189,4 MB       37,5 MB       1,70 ms
+16:13:58    46 Young Garbage Collection                                                                                                                            189,5 MB       37,5 MB       1,79 ms
+16:13:58    47 Young Garbage Collection                                                                                                                            188,5 MB       37,6 MB       1,65 ms
+16:13:59    48 Young Garbage Collection                                                                                                                            189,6 MB       37,7 MB       1,67 ms
+16:13:59    49 Young Garbage Collection                                                                                                                            189,7 MB       37,7 MB       1,72 ms
+16:14:00    50 Young Garbage Collection                                                                                                                            189,7 MB       37,8 MB       1,73 ms
+16:14:01    51 Young Garbage Collection                                                                                                                            189,8 MB       37,9 MB       1,79 ms
+16:14:04    52 Old Garbage Collection                                                                                                                               38,9 MB       36,7 MB       50,7 ms
+
+===== CPU LOAD =====
+
+
+CPU Load Statistics
+-------------------
+
+JVM User (Minimum): 0,00%
+
+JVM User (Average): 4,33%
+
+JVM User (Maximum): 42,58%
+
+JVM System (Minimum): 0,00%
+
+JVM System (Average): 1,29%
+
+JVM System (Maximum): 9,15%
+
+Machine Total (Minimum): 8,89%
+
+Machine Total (Average): 21,62%
+
+Machine Total (Maximum): 100,00%
+
+===== SOCKET READS =====
+
+
+No events found for 'Socket Reads by Host'.
+
+===== SOCKET WRITES =====
+
+
+No events found for 'Socket Writes by Host'.
+
+===== CONTENTION BY SITE =====
+
+
+No events found for 'Contention by Site'.
+
+===== LATENCIES BY TYPE =====
+
+
+                                                                       Latencies by Type
+
+Event Type                                                                                                              Count Average    P 99 Longest     Total
+----------------------------------------------------------------------------------------------------------------------- ----- ------- ------- ------- ---------
+Java Thread Park                                                                                                        2а928  127 ms  11,4 s  40,0 s 20 m 19 s
+Java Thread Sleep                                                                                                          16  4,02 s  10,0 s  10,0 s  1 m 10 s
+File Write                                                                                                                 16 11,4 ms 13,2 ms 13,2 ms    182 ms

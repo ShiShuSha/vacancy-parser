@@ -1,0 +1,10 @@
+Benchmark                                                            (pages)  Mode  Cnt  Score   Error  Units
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                   8  avgt    3  0,239 ± 0,035  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                  32  avgt    3  0,974 ± 0,067  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                 128  avgt    3  3,790 ± 0,411  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream        8  avgt    3  0,100 ± 0,019  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream       32  avgt    3  0,258 ± 0,267  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream      128  avgt    3  0,839 ± 0,203  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream                8  avgt    3  0,242 ± 0,043  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream               32  avgt    3  0,975 ± 0,171  ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream              128  avgt    3  3,859 ± 0,194  ms/op

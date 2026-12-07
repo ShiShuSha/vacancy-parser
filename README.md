@@ -208,6 +208,124 @@ rate(jvm_gc_pause_seconds_sum[1m]) / clamp_min(rate(jvm_gc_pause_seconds_count[1
 - `docker compose -f monitoring/docker-compose.yml config` и JSON дашборда
   проходят синтаксическую проверку.
 
+## Шаг 2. VisualVM, JMeter и JMH
+
+### Что добавлено
+
+- В `pom.xml` подключены `jmh-core` и `jmh-generator-annprocess` 1.37
+  в `test` scope.
+- `ParsingStrategiesBenchmark` сравнивает `for`, `Stream` и `parallelStream`
+  на реалистичной HTML-фикстуре `src/test/resources/benchmark/habr-vacancy.html`.
+- `load-tests/vacancy-parser.jmx` — JMeter-план с прогревом H2, конкурентным
+  чтением `/answer`, синхронным разбором `POST /api/vacancies/parse` и
+  чтением `/api/vacancies/jobs`.
+- `load-tests/stub_server.py` — локальный HTTP-стаб на `8081`, который отдаёт
+  детерминированную страницу вакансии вместо реального Habr.
+- `scripts/` — установка инструментов, запуск приложения с JFR/GC-логом/JMX,
+  запуск JMeter, снятие и анализ thread/heap dumps, запуск JMH.
+- `docs/step2/` — отчёт, таблицы результатов, JFR-анализ, thread dumps,
+  class histogram и скриншоты VisualVM.
+
+### Как запустить
+
+Установить VisualVM и JMeter в `tools/` (каталог исключён из git):
+
+```powershell
+.\scripts\setup-step2-tools.ps1
+```
+
+Собрать приложение и запустить его с JFR, GC-логом и JMX на `9010`:
+
+```powershell
+.\mvnw.cmd -DskipTests package
+.\scripts\run-app-diagnostics.ps1
+```
+
+В другом терминале — нагрузочный тест и JMH:
+
+```powershell
+.\scripts\run-load-test.ps1
+.\scripts\run-benchmarks.ps1
+```
+
+VisualVM: `tools\visualvm\bin\visualvm.exe`, подключение к `localhost:9010`
+или к локальному PID приложения. JMeter GUI: `tools\jmeter\bin\jmeter.bat`,
+план `load-tests/vacancy-parser.jmx`.
+
+### JMH: for / Stream / parallelStream
+
+| Страниц | `for`, мс/оп | `Stream`, мс/оп | `parallelStream`, мс/оп | Ускорение |
+|--------:|-------------:|----------------:|------------------------:|----------:|
+| 8 | 0,239 | 0,242 | 0,100 | 2,4× |
+| 32 | 0,974 | 0,975 | 0,258 | 3,8× |
+| 128 | 3,790 | 3,859 | 0,839 | 4,5× |
+
+`for` и последовательный `Stream` работают одинаково, а `parallelStream` даёт
+кратный выигрыш на CPU-bound разборе HTML. Полный лог:
+`docs/step2/jmh-results.txt`.
+
+### Нагрузочный тест JMeter
+
+Один из стабильных прогонов: 50 250 запросов за 20,2 с, 0 ошибок.
+
+| Запрос | Samples | Avg, мс | p95, мс | p99, мс | Throughput, req/s |
+|--------|--------:|--------:|--------:|--------:|------------------:|
+| `GET /answer` | 50 000 | 0,25 | 1 | 1 | 2508,91 |
+| `POST /api/vacancies/parse` | 100 | 5,60 | 17 | 17 | 21,97 |
+| `GET /api/vacancies/jobs` | 100 | 1,64 | 3 | 3 | 24,81 |
+
+Read-сценарий держит ~2,5 тыс. req/s с p95 = 1 мс; синхронный разбор ограничен
+пулом и записью в H2. Полная таблица: `docs/step2/jmeter-summary.md`.
+
+![JMeter Dashboard](docs/step2/jmeter-report.png)
+
+### VisualVM, JFR и дампы
+
+Монитор VisualVM под нагрузкой:
+
+![VisualVM Monitor](docs/step2/visualvm-monitor.png)
+
+Heap dump, открытый в VisualVM:
+
+![VisualVM Heap Dump](docs/step2/visualvm-heapdump.png)
+
+Что показал профиль:
+
+- CPU не является узким местом: JVM User в среднем 4,33 %, максимум 42,58 %;
+  в hot methods доминирует сериализация Jackson, а не код парсера.
+- Живой heap — 35,5 МБ; верхние классы: `byte[]`, `String`,
+  `ConcurrentHashMap$Node`, `Object[]`. Утечки нет, после 50 тыс. запросов
+  live set остаётся в районе 35–40 МБ при `-Xmx256m`.
+- За 741 с: 130 young GC (avg 2,80 мс, max 11,92 мс) и 3 Full GC, вызванные
+  снятием class histogram/heap dump, а не нагрузкой. Частые young GC —
+  следствие аллокаций, а не длинных пауз.
+- Thread dumps: 110/109 потоков, 0 `BLOCKED`, deadlock не обнаружен;
+  4 потока `vacancy-parser-*`, 12 `http-nio-8080-exec-*`,
+  15 `ForkJoinPool.commonPool-*`.
+- Главные источники аллокаций: инфраструктура `parallelStream` (~20 %),
+  буферы `byte[]`/`String` (HTTP + Jackson) и объекты Hibernate.
+
+Найденные риски:
+
+| Риск | Проявление | Что делать |
+|------|------------|------------|
+| `parallelStream` на маленькой выборке | ~20 % allocation pressure, частые young GC | последовательный stream для маленьких N или порог |
+| `findAll()` + сортировка в памяти на каждый `/answer` | O(N log N) на запрос, Hibernate-аллокации | фильтры/пагинация/индексы в БД, DTO-проекции |
+| Блокирующий `fetchHtmlBlocking()` в пуле | core=4, max=8, queue=100, `CallerRunsPolicy` | реактивная цепочка или отдельный bounded-пул |
+| Общий `ForkJoinPool.commonPool` | 15 воркеров делят все `parallelStream` | отдельный пул или ограничение параллелизма |
+
+Подробный отчёт с методикой, таблицами JFR, GC и heap: `docs/step2/report.md`.
+
+### Что проверено
+
+- `.\mvnw.cmd test` — 19 тестов, `BUILD SUCCESS`.
+- JMH — 9 конфигураций (3 стратегии × 3 размера).
+- JMeter — 50 250 запросов, 0 ошибок; повторный прогон воспроизводит
+  ~2,5 тыс. req/s.
+- JFR — 75 с профиля, hot methods и allocation sites сохранены.
+- Thread dumps — 2 снимка, 0 `BLOCKED`.
+- Heap dump — 79,7 МБ HPROF, 35,5 МБ live, открывается в VisualVM.
+
 ## Соответствие критериям оценивания
 
 | № | Критерий | Где реализовано | Как проверить                                                                     |
@@ -467,6 +585,13 @@ monitoring/
 ├── docker-compose.yml — Prometheus + Grafana
 ├── prometheus/        — конфигурация scrape
 └── grafana/           — datasource и дашборд
+
+load-tests/
+├── vacancy-parser.jmx — JMeter-план
+└── stub_server.py     — локальный HTML-стаб
+
+scripts/               — запуск, диагностика, JMH и нагрузочные тесты
+docs/step2/            — отчёт, JFR, дампы и скриншоты Шага 2
 ```
 
 ## Примечания
@@ -485,8 +610,8 @@ monitoring/
 
 - [x] **Шаг 1.** Сбор метрик Micrometer + Prometheus: Actuator, время разбора,
   успешные и ошибочные разборы, записи в H2, дашборд Grafana.
-- [ ] **Шаг 2.** VisualVM и JMeter: профилирование, thread/heap dumps, JMH,
-  нагрузочное тестирование эндпоинтов.
+- [x] **Шаг 2.** VisualVM и JMeter: профилирование, thread/heap dumps, JMH,
+  нагрузочное тестирование эндпоинтов. Подробности: `docs/step2/report.md`.
 - [ ] **Шаг 3.** Анализ памяти и GC: частота сборок, самые тяжёлые объекты,
   влияние парсинга на heap.
 - [ ] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние

@@ -1,0 +1,18 @@
+﻿Thread dump: docs\step2\thread-dump-load-1.txt
+Всего потоков: 110
+
+Состояния потоков:
+  RUNNABLE: 32
+  TIMED_WAITING: 31
+  WAITING: 26
+
+Потоки пула разбора: 4
+  vacancy-parser-1
+  vacancy-parser-2
+  vacancy-parser-3
+  vacancy-parser-4
+
+HTTP-потоки Tomcat: 12
+Потоки ForkJoinPool.commonPool: 15
+
+Заблокированные потоки: 0
