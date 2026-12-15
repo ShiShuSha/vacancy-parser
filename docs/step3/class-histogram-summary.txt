@@ -1,0 +1,37 @@
+6036:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        317066       27027624  [B (java.base@21.0.2)
+   2:        282156       13542720  [Lorg.h2.value.Value;
+   3:        313492        7523808  java.lang.String (java.base@21.0.2)
+   4:        101232        3239424  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.2)
+   5:         25337        3194024  [Ljava.lang.Object; (java.base@21.0.2)
+   6:         23834        2798720  java.lang.Class (java.base@21.0.2)
+   7:           735        1280080  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@21.0.2)
+   8:         51068        1225632  java.lang.Long (java.base@21.0.2)
+   9:         50215        1205160  java.time.Instant (java.base@21.0.2)
+  10:         25097        1204656  com.example.Parser.dto.ParseJobView
+  11:         25097        1204656  com.example.Parser.model.Vacancy
+  12:         25097        1003880  com.example.Parser.job.ParseJobState
+  13:           422         989232  [C (java.base@21.0.2)
+  14:         25674         821568  org.h2.result.DefaultRow
+  15:         25647         820704  org.h2.result.SimpleRowValue
+  16:         25097         803104  com.example.Parser.job.ParseJob
+  17:         50023         800368  java.lang.Object (java.base@21.0.2)
+  18:         24563         786016  java.util.HashMap$Node (java.base@21.0.2)
+  19:          3465         781104  [I (java.base@21.0.2)
+  20:         17582         703280  java.util.LinkedHashMap$Entry (java.base@21.0.2)
+  21:          8021         684384  [Ljava.util.HashMap$Node; (java.base@21.0.2)
+  22:          7581         667128  java.lang.reflect.Method (java.base@21.0.2)
+  23:         26228         629472  org.h2.value.ValueVarchar
+  24:         25650         615600  org.h2.value.ValueBigint
+  25:         25099         602376  java.util.concurrent.CompletableFuture (java.base@21.0.2)
+  26:          8440         540160  java.util.LinkedHashMap (java.base@21.0.2)
+  27:          8747         419856  java.lang.invoke.MemberName (java.base@21.0.2)
+  28:         25248         403968  java.util.concurrent.atomic.AtomicReference (java.base@21.0.2)
+  29:           318         327808  [J (java.base@21.0.2)
+  30:          1450         296608  Ljdk.internal.vm.FillerArray; (java.base@21.0.2)
+  31:         11997         287928  java.util.ArrayList (java.base@21.0.2)
+  32:          6901         276040  java.lang.invoke.MethodType (java.base@21.0.2)
+
+Примечание: снимок jcmd GC.class_histogram после нагрузочных сценариев Шага 3 (parse-burst + parse-load, heap 256 MB).

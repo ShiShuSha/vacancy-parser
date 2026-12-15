@@ -1,5 +1,6 @@
 ﻿param(
-    [string]$Output = ""
+    [string]$Output = "",
+    [string]$Profiler = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -27,17 +28,24 @@ try {
     $classpath = (Get-Content "target\jmh-classpath.txt" -Raw).Trim() +
         ";target\test-classes;target\classes"
 
+    $arguments = @(
+        "com.example.Parser.benchmark.ParsingStrategiesBenchmark",
+        "-rf", "text",
+        "-rff", $Output,
+        "-wi", "2",
+        "-i", "3",
+        "-f", "1",
+        "-w", "1s",
+        "-r", "1s",
+        "-jvmArgs", "-Xms512m -Xmx512m"
+    )
+
+    if ($Profiler) {
+        $arguments += @("-prof", $Profiler)
+    }
+
     Write-Output "Запускаю JMH..."
-    java -cp $classpath org.openjdk.jmh.Main `
-        "com.example.Parser.benchmark.ParsingStrategiesBenchmark" `
-        -rf text `
-        -rff $Output `
-        -wi 2 `
-        -i 3 `
-        -f 1 `
-        -w 1s `
-        -r 1s `
-        -jvmArgs "-Xms512m -Xmx512m"
+    java -cp $classpath org.openjdk.jmh.Main @arguments
 
     if ($LASTEXITCODE -ne 0) {
         throw "JMH завершился с кодом $LASTEXITCODE"

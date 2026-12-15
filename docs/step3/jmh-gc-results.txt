@@ -1,0 +1,46 @@
+Benchmark                                                                               (pages)  Mode  Cnt        Score       Error   Units
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                                      8  avgt    3        0,277 ±     0,083   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate                        8  avgt    3     1907,694 ±   573,399  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate.norm                   8  avgt    3   553929,931 ±     0,376    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.count                             8  avgt    3       19,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.time                              8  avgt    3       20,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                                     32  avgt    3        1,030 ±     0,648   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate                       32  avgt    3     2048,500 ±  1296,661  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate.norm                  32  avgt    3  2211247,227 ±     2,405    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.count                            32  avgt    3       20,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.time                             32  avgt    3       17,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor                                    128  avgt    3        4,360 ±     6,239   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate                      128  avgt    3     1947,112 ±  2791,228  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.alloc.rate.norm                 128  avgt    3  8867399,383 ±    23,232    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.count                           128  avgt    3       19,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithFor:gc.time                            128  avgt    3       17,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream                           8  avgt    3        0,120 ±     0,257   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate             8  avgt    3     4512,186 ± 10373,042  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate.norm        8  avgt    3   560344,290 ±     0,372    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.count                  8  avgt    3       44,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.time                   8  avgt    3       24,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream                          32  avgt    3        0,251 ±     0,265   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate            32  avgt    3     8435,334 ±  8648,253  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate.norm       32  avgt    3  2216206,900 ±     7,447    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.count                 32  avgt    3       84,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.time                  32  avgt    3       49,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream                         128  avgt    3        0,773 ±     0,065   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate           128  avgt    3    11022,108 ±   931,439  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.alloc.rate.norm      128  avgt    3  8935059,111 ±     7,834    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.count                128  avgt    3      110,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithParallelStream:gc.time                 128  avgt    3       65,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream                                   8  avgt    3        0,262 ±     0,179   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate                     8  avgt    3     2012,862 ±  1393,455  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate.norm                8  avgt    3   552401,929 ±     2,238    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.count                          8  avgt    3       20,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.time                           8  avgt    3       18,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream                                  32  avgt    3        1,049 ±     0,705   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate                    32  avgt    3     2018,222 ±  1385,748  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate.norm               32  avgt    3  2218615,273 ±     4,900    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.count                         32  avgt    3       19,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.time                          32  avgt    3       17,000                  ms
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream                                 128  avgt    3        4,254 ±     3,988   ms/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate                   128  avgt    3     1986,902 ±  1919,586  MB/sec
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.alloc.rate.norm              128  avgt    3  8849165,437 ±    27,995    B/op
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.count                        128  avgt    3       19,000              counts
+Parser.benchmark.ParsingStrategiesBenchmark.parseWithStream:gc.time                         128  avgt    3       19,000                  ms

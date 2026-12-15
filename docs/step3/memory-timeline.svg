@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Heap usage timeline for the vacancy parser">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text { font-family: "Segoe UI", Arial, sans-serif; fill: #263238; }.small { font-size: 11px; fill: #546e7a; }.label { font-size: 12px; font-weight: 600; }.axis { stroke: #90a4ae; stroke-width: 1; }.grid { stroke: #e0e0e0; stroke-width: 1; }</style>
+<text x="72" y="26" font-size="17" font-weight="600">Heap и сценарии Шага 3 (G1, -Xms256m -Xmx256m)</text>
+<text x="72" y="44" class="small">синяя линия — used heap по jstat (1 с); красные точки — live set после jcmd GC.run</text>
+<rect x="175.2" y="56.0" width="110.4" height="372.0" fill="#e8eaed" opacity="0.85"/>
+<line x1="175.2" y1="56.0" x2="175.2" y2="428.0" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="313.3" y="56.0" width="91.6" height="372.0" fill="#ffe0b2" opacity="0.85"/>
+<line x1="313.3" y1="56.0" x2="313.3" y2="428.0" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="432.6" y="56.0" width="240.8" height="372.0" fill="#bbdefb" opacity="0.85"/>
+<line x1="432.6" y1="56.0" x2="432.6" y2="428.0" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="701.3" y="56.0" width="127.8" height="372.0" fill="#ffccbc" opacity="0.85"/>
+<line x1="701.3" y1="56.0" x2="701.3" y2="428.0" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="857.4" y="56.0" width="237.8" height="372.0" fill="#d1c4e9" opacity="0.85"/>
+<line x1="857.4" y1="56.0" x2="857.4" y2="428.0" stroke="#b0bec5" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="72" y1="428.0" x2="1168" y2="428.0" class="grid"/>
+<text x="62" y="432.0" text-anchor="end" class="small">0</text>
+<line x1="72" y1="381.5" x2="1168" y2="381.5" class="grid"/>
+<text x="62" y="385.5" text-anchor="end" class="small">32</text>
+<line x1="72" y1="335.0" x2="1168" y2="335.0" class="grid"/>
+<text x="62" y="339.0" text-anchor="end" class="small">64</text>
+<line x1="72" y1="288.5" x2="1168" y2="288.5" class="grid"/>
+<text x="62" y="292.5" text-anchor="end" class="small">96</text>
+<line x1="72" y1="242.0" x2="1168" y2="242.0" class="grid"/>
+<text x="62" y="246.0" text-anchor="end" class="small">128</text>
+<line x1="72" y1="195.5" x2="1168" y2="195.5" class="grid"/>
+<text x="62" y="199.5" text-anchor="end" class="small">160</text>
+<line x1="72" y1="149.0" x2="1168" y2="149.0" class="grid"/>
+<text x="62" y="153.0" text-anchor="end" class="small">192</text>
+<line x1="72" y1="102.5" x2="1168" y2="102.5" class="grid"/>
+<text x="62" y="106.5" text-anchor="end" class="small">224</text>
+<line x1="72" y1="56.0" x2="1168" y2="56.0" class="grid"/>
+<text x="62" y="60.0" text-anchor="end" class="small">256</text>
+<line x1="72.0" y1="56.0" x2="72.0" y2="428.0" class="grid"/>
+<text x="72.0" y="446.0" text-anchor="middle" class="small">0</text>
+<line x1="291.2" y1="56.0" x2="291.2" y2="428.0" class="grid"/>
+<text x="291.2" y="446.0" text-anchor="middle" class="small">30</text>
+<line x1="510.4" y1="56.0" x2="510.4" y2="428.0" class="grid"/>
+<text x="510.4" y="446.0" text-anchor="middle" class="small">60</text>
+<line x1="729.6" y1="56.0" x2="729.6" y2="428.0" class="grid"/>
+<text x="729.6" y="446.0" text-anchor="middle" class="small">90</text>
+<line x1="948.8" y1="56.0" x2="948.8" y2="428.0" class="grid"/>
+<text x="948.8" y="446.0" text-anchor="middle" class="small">120</text>
+<line x1="1168.0" y1="56.0" x2="1168.0" y2="428.0" class="grid"/>
+<text x="1168.0" y="446.0" text-anchor="middle" class="small">150</text>
+<line x1="72" y1="428.0" x2="1168" y2="428.0" class="axis"/>
+<line x1="72" y1="56.0" x2="72" y2="428.0" class="axis"/>
+<text x="20" y="242" transform="rotate(-90 20 242)" text-anchor="middle" class="small">used heap, МБ</text>
+<text x="620" y="496" text-anchor="middle" class="small">uptime JVM, с</text>
+<polyline points="115.8,197.3 123.1,197.3 130.5,197.3 137.8,277.3 145.1,223.5 152.4,223.5 159.7,376.2 167.0,354.4 174.3,354.4 181.6,354.4 188.9,354.4 196.2,354.4 203.5,354.4 210.8,354.4 218.1,354.4 225.4,354.4 232.7,354.4 240.1,354.4 247.4,354.4 255.4,354.4 262.0,354.4 269.3,354.4 277.3,354.4 284.6,354.4 291.9,353.0 298.5,374.9 305.8,373.5 313.9,373.5 320.4,374.2 327.7,374.2 335.8,373.6 342.3,373.6 349.7,286.4 357.7,373.1 365.0,283.0 371.6,372.5 379.6,282.4 386.2,370.6 394.2,283.4 401.5,371.5 408.8,371.5 416.1,371.5 423.5,371.5 430.8,370.0 438.1,370.0 445.4,348.6 452.7,159.3 460.0,221.8 467.3,225.3 474.6,226.1 481.9,220.8 489.2,243.7 496.5,259.0 503.8,273.8 511.1,329.1 518.4,211.2 525.7,336.4 533.1,215.4 540.4,146.4 547.7,171.1 555.0,296.0 562.3,323.5 569.6,224.4 576.9,163.8 584.2,239.0 591.5,326.8 598.8,317.9 606.1,314.2 613.4,216.8 620.7,236.8 628.0,146.4 635.3,145.6 642.7,183.6 650.0,292.3 657.3,276.3 664.6,319.5 671.9,319.5 679.2,319.5 686.5,369.4 694.5,369.4 701.1,369.4 709.1,365.1 715.7,183.4 723.0,356.9 730.3,266.6 738.4,327.2 744.9,177.6 753.0,214.2 759.6,166.7 766.9,182.6 774.9,186.2 781.5,171.1 789.5,178.1 796.8,194.1 804.1,249.0 811.4,280.6 818.7,161.1 826.0,161.1 833.4,161.1 840.7,320.9 848.0,320.9 855.3,320.9 862.6,320.9 869.9,137.8 877.2,89.3 884.5,61.7 891.8,88.6 899.1,131.7 906.4,209.6 913.7,62.2 921.0,61.9 928.3,77.7 935.6,73.9 943.0,155.8 950.3,64.5 957.6,118.2 964.9,61.8 972.2,97.9 979.5,186.5 986.8,62.2 994.1,63.7 1001.4,114.3 1008.7,63.2 1016.0,65.1 1023.3,79.0 1030.6,66.8 1037.9,156.6 1045.2,133.5 1052.6,82.8 1059.9,60.3 1067.2,59.9 1074.5,61.4 1081.8,139.7 1089.1,89.4 1096.4,86.5 1103.7,91.4 1111.0,308.2 1118.3,309.7" fill="none" stroke="#1565c0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="164.1" cy="374.8" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>baseline: 36.6 МБ, вакансий 50</title></circle>
+<circle cx="303.7" cy="373.7" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-idle: 37.4 МБ, вакансий 50</title></circle>
+<circle cx="328.6" cy="372.8" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-300: 38.0 МБ, вакансий 300</title></circle>
+<circle cx="344.2" cy="372.3" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-550: 38.3 МБ, вакансий 550</title></circle>
+<circle cx="359.3" cy="371.7" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-800: 38.7 МБ, вакансий 800</title></circle>
+<circle cx="374.1" cy="371.2" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-1050: 39.1 МБ, вакансий 1050</title></circle>
+<circle cx="388.9" cy="370.5" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-1300: 39.5 МБ, вакансий 1300</title></circle>
+<circle cx="403.5" cy="370.2" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-1550: 39.8 МБ, вакансий 1550</title></circle>
+<circle cx="423.1" cy="370.3" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-burst: 39.7 МБ, вакансий 1550</title></circle>
+<circle cx="691.7" cy="369.2" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-read-before-growth: 40.5 МБ, вакансий 1550</title></circle>
+<circle cx="847.8" cy="320.8" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-parse-load: 73.8 МБ, вакансий 25647</title></circle>
+<circle cx="1114.6" cy="306.5" r="4.5" fill="#d32f2f" stroke="#ffffff" stroke-width="1.5"><title>after-read-after-growth: 83.6 МБ, вакансий 25647</title></circle>
+<rect x="72" y="452" width="12" height="12" fill="#e8eaed" stroke="#b0bec5"/>
+<text x="90" y="462" class="small">idle</text>
+<rect x="242" y="452" width="12" height="12" fill="#ffe0b2" stroke="#b0bec5"/>
+<text x="260" y="462" class="small">parse-burst</text>
+<rect x="412" y="452" width="12" height="12" fill="#bbdefb" stroke="#b0bec5"/>
+<text x="430" y="462" class="small">read-before-growth</text>
+<rect x="582" y="452" width="12" height="12" fill="#ffccbc" stroke="#b0bec5"/>
+<text x="600" y="462" class="small">parse-load</text>
+<rect x="752" y="452" width="12" height="12" fill="#d1c4e9" stroke="#b0bec5"/>
+<text x="770" y="462" class="small">read-after-growth</text>
+</svg>

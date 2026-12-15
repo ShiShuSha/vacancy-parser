@@ -326,6 +326,66 @@ Heap dump, открытый в VisualVM:
 - Thread dumps — 2 снимка, 0 `BLOCKED`.
 - Heap dump — 79,7 МБ HPROF, 35,5 МБ live, открывается в VisualVM.
 
+## Шаг 3. Анализ памяти и GC
+
+### Что добавлено
+
+- `scripts/step3_memory_analysis.py` — полный прогон: сборка, HTML-стаб,
+  приложение с GC-логом/JFR/JMX, пять сценариев, чекпоинты live heap,
+  heap dump и отчёты Eclipse MAT.
+- `scripts/parse_vacancies.py` — конкурентный клиент для `parse-burst`.
+- `scripts/plot_step3_memory.py` — SVG-график used heap, сценариев и live set.
+- `scripts/jfr_alloc_stacks.py` — аллокации JFR по классам и стекам; акцент на
+  количестве сэмплов, а не на весах TLAB.
+- `scripts/summarize_mat_report.py` — разбор HTML-отчётов MAT в Markdown.
+- `scripts/summarize_jmh_gc.py` — сводка JMH `-prof gc` в Markdown.
+- `load-tests/step3-read.jmx`, `load-tests/step3-parse.jmx` — JMeter-планы
+  для конкурентного чтения и длительного разбора.
+- `docs/step3/` — отчёт, GC/heap/JFR/MAT/JMH-сводки, CSV и график.
+- `docs/step3/criteria-check.md` — проверка проекта по критериям оценивания.
+
+### Как запустить
+
+Приложение должно быть собрано; JMeter, VisualVM и Eclipse MAT — установлены
+в `tools/` (каталог исключён из git):
+
+```powershell
+# Полный прогон Шага 3: ~2,5 минуты
+python scripts\step3_memory_analysis.py --skip-build
+
+# Пересобрать график и сводки из сохранённых артефактов
+python scripts\plot_step3_memory.py
+python scripts\jfr_alloc_stacks.py
+python scripts\summarize_jmh_gc.py
+```
+
+Сырые JFR, HPROF, GC-лог и jstat-лог остаются в `diagnostics/step3/` и не
+коммитятся. В репозиторий попадают сводки, CSV, скрипты и SVG.
+
+### Что показал анализ
+
+- **GC.** В простое и на `parse-burst` — 0 young GC; на `read-before-growth` —
+  1 376 young GC/мин (avg 3,27 мс, p95 3,53 мс); на `parse-load` — 113 young GC/мин
+  (avg 3,29 мс); на `read-after-growth` — 2 638 young GC/мин и 214 Full GC,
+  52,48% времени в паузах.
+- **Live heap.** 36,58 МБ на baseline → 39,72 МБ после 1 550 вакансий
+  (+1,62 КиБ на вакансию инкрементально) → 73,78 МБ после 25 647 вакансий →
+  83,59 МБ после конкурентного чтения.
+- **Тяжёлые объекты (MAT).** `Vacancy` — 18,5 МиБ (28,77%), `SessionLocal` —
+  12,8 МиБ (19,93%), `String` — 5,6 МиБ (8,67%), `LaunchedClassLoader` — 4,2 МиБ,
+  `ParseJobService` — 3,7 МиБ.
+- **Главная деградация — не парсинг, а чтение.** `/answer` на каждый запрос
+  делает `findAll()` всей таблицы; после роста до 25 647 строк throughput упал
+  с 5 363,64 до 87,92 req/s (в 61 раз), avg latency выросла с 3,38 до 209,25 мс.
+- **JFR.** По весам `Instant` даёт 94,78%, но по сэмплам — 1,75%. В парсинге по
+  сэмплам доминируют `byte[]` (28,84–30,18%); веса TLAB непригодны для атрибуции.
+- **JMH `-prof gc`.** Около 68 КиБ аллокаций на HTML-страницу; `parallelStream`
+  быстрее `for` в 2,3–5,6 раза при отличии по аллокациям не более 1,2%.
+
+График: `docs/step3/memory-timeline.svg`. Подробный отчёт с методикой, таблицами
+и рекомендациями: `docs/step3/report.md`. Проверка критериев:
+`docs/step3/criteria-check.md`.
+
 ## Соответствие критериям оценивания
 
 | № | Критерий | Где реализовано | Как проверить                                                                     |
@@ -334,6 +394,9 @@ Heap dump, открытый в VisualVM:
 | 2 | Простые потоки (`Thread`, `Runnable`) (10) | `ParseHistoryService`: `new Thread(this::writeLoop, "parse-history-writer")`, поток запускается как daemon | строка в логе о запуске демон-потока; файл `data/parse-history.log` после разбора |
 | 3 | `ExecutorService` + Scheduler, блокирующие структуры, примитивы синхронизации, собственное файловое хранилище, демон-потоки с логированием (10) | `ExecutorConfig` (`ThreadPoolExecutor`, `ArrayBlockingQueue`, `CallerRunsPolicy`, daemon `ThreadFactory`); `ParseJobService` (`@Scheduled` retry); `ParseHistoryService` (`BlockingQueue`, `ReentrantLock`, файл, `Thread`) | логи приложения, `GET /api/vacancies/jobs`, `data/parse-history.log`              |
 | 4 | `ExecutorService` + Scheduler, блокирующие структуры, H2 и фильтрация через `Parallel Stream` (14) | H2 + Spring Data JPA; `VacancyService.getAnswer()` фильтрует и сортирует через `parallelStream`; `@Scheduled` в `ParseJobService` | `GET /answer?city=...&company=...&title=...&sortBy=...&direction=...`             |
+
+Артефакты Шага 3 и подробная проверка: `docs/step3/report.md`,
+`docs/step3/criteria-check.md`. Тесты: `.\mvnw.cmd test` — 19 тестов, `BUILD SUCCESS`.
 
 ## Проверка по шагам
 
@@ -588,10 +651,13 @@ monitoring/
 
 load-tests/
 ├── vacancy-parser.jmx — JMeter-план
+├── step3-read.jmx     — конкурентное чтение /answer
+├── step3-parse.jmx    — длительный разбор
 └── stub_server.py     — локальный HTML-стаб
 
-scripts/               — запуск, диагностика, JMH и нагрузочные тесты
+scripts/               — запуск, диагностика, JMH, JFR, MAT и нагрузочные тесты
 docs/step2/            — отчёт, JFR, дампы и скриншоты Шага 2
+docs/step3/            — отчёт, GC/heap/JFR/MAT/JMH-сводки и график Шага 3
 ```
 
 ## Примечания
@@ -612,8 +678,8 @@ docs/step2/            — отчёт, JFR, дампы и скриншоты Ш�
   успешные и ошибочные разборы, записи в H2, дашборд Grafana.
 - [x] **Шаг 2.** VisualVM и JMeter: профилирование, thread/heap dumps, JMH,
   нагрузочное тестирование эндпоинтов. Подробности: `docs/step2/report.md`.
-- [ ] **Шаг 3.** Анализ памяти и GC: частота сборок, самые тяжёлые объекты,
-  влияние парсинга на heap.
+- [x] **Шаг 3.** Анализ памяти и GC: частота сборок, самые тяжёлые объекты,
+  влияние парсинга на heap. Подробности: `docs/step3/report.md`.
 - [ ] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние
   аллокации, синхронизация потоков.
 - [ ] **Шаг 5.** OpenTelemetry и Jaeger: трейсинг этапов парсинга и диаграммы

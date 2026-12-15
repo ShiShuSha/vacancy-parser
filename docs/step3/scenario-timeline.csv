@@ -1,0 +1,6 @@
+name,start,end,wall_seconds
+idle,14.119,29.223,15.202
+parse-burst,33.021,45.558,12.639
+read-before-growth,49.353,82.309,33.06
+parse-load,86.127,103.619,17.59
+read-after-growth,107.489,140.033,32.649

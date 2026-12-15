@@ -1,0 +1,13 @@
+checkpoint,uptime_seconds,vacancies,heap_used_mb
+baseline,12.599,50,36.58
+after-idle,31.706,50,37.35
+after-parse-300,35.124,300,38.01
+after-parse-550,37.255,550,38.33
+after-parse-800,39.327,800,38.71
+after-parse-1050,41.341,1050,39.08
+after-parse-1300,43.369,1300,39.54
+after-parse-1550,45.365,1550,39.8
+after-parse-burst,48.057,1550,39.72
+after-read-before-growth,84.814,1550,40.46
+after-parse-load,106.171,25647,73.78
+after-read-after-growth,142.694,25647,83.59
