@@ -1,6 +1,7 @@
 package com.example.Parser.parser;
 
 import com.example.Parser.model.Vacancy;
+import com.example.Parser.util.TextNormalizer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsoup.Jsoup;
@@ -8,8 +9,6 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.springframework.stereotype.Component;
 
-import java.math.BigDecimal;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -170,10 +169,14 @@ public class HabrVacancyParser implements VacancyParser {
     }
 
     private String normalizeHeading(String value) {
-        return normalizeText(value)
-                .toLowerCase(Locale.ROOT)
-                .replaceFirst(":$", "")
-                .trim();
+        String normalized = TextNormalizer.collapseWhitespace(value)
+                .toLowerCase(Locale.ROOT);
+
+        if (normalized.endsWith(":")) {
+            normalized = normalized.substring(0, normalized.length() - 1).trim();
+        }
+
+        return normalized;
     }
 
     private JsonNode findJobPosting(Document document) {
@@ -250,31 +253,11 @@ public class HabrVacancyParser implements VacancyParser {
     }
 
     private String formatMoney(String rawValue) {
-        if (rawValue == null || rawValue.isBlank()) {
-            return "";
-        }
-
-        try {
-            BigDecimal amount = new BigDecimal(rawValue.trim());
-            return NumberFormat.getIntegerInstance(Locale.US)
-                    .format(amount)
-                    .replace(',', ' ');
-        } catch (NumberFormatException exception) {
-            return rawValue.trim();
-        }
+        return ParserSupport.formatMoney(rawValue);
     }
 
     private String currencySymbol(String currency) {
-        if (currency == null || currency.isBlank()) {
-            return "₽";
-        }
-
-        return switch (currency.toUpperCase(Locale.ROOT)) {
-            case "RUR", "RUB" -> "₽";
-            case "USD" -> "$";
-            case "EUR" -> "€";
-            default -> currency;
-        };
+        return ParserSupport.currencySymbol(currency);
     }
 
     private String extractCity(JsonNode locations) {
@@ -369,23 +352,10 @@ public class HabrVacancyParser implements VacancyParser {
     }
 
     private String normalizeDate(String value) {
-        String normalized = normalizeText(value);
-
-        if (normalized.matches("^\\d{4}-\\d{2}-\\d{2}.*")) {
-            return normalized.substring(0, 10);
-        }
-
-        return normalized;
+        return ParserSupport.normalizeDate(value);
     }
 
     private String normalizeText(String value) {
-        if (value == null) {
-            return "";
-        }
-
-        return value
-                .replace('\u00A0', ' ')
-                .replaceAll("\\s+", " ")
-                .trim();
+        return TextNormalizer.collapseWhitespace(value);
     }
 }

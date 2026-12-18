@@ -11,14 +11,16 @@ import org.springframework.stereotype.Service;
 import java.net.URI;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Supplier;
 
 @Service
 public class VacancyParsingService {
 
     private static final Logger log = LoggerFactory.getLogger(VacancyParsingService.class);
+    private static final String FETCH_STAGE = "fetch";
+    private static final String HTML_STAGE = "html";
+    private static final String PERSIST_STAGE = "persist";
 
-    private final List<VacancyParser> parsers;
+    private final List<ParserBinding> parserBindings;
     private final HtmlFetchService htmlFetchService;
     private final VacancyService vacancyService;
     private final ParserMetrics parserMetrics;
@@ -29,7 +31,9 @@ public class VacancyParsingService {
             VacancyService vacancyService,
             ParserMetrics parserMetrics
     ) {
-        this.parsers = parsers;
+        this.parserBindings = parsers.stream()
+                .map(parser -> new ParserBinding(parser, parserName(parser)))
+                .toList();
         this.htmlFetchService = htmlFetchService;
         this.vacancyService = vacancyService;
         this.parserMetrics = parserMetrics;
@@ -48,31 +52,46 @@ public class VacancyParsingService {
 
         try {
             String normalizedUrl = validateUrl(url);
-            VacancyParser parser = findParser(normalizedUrl);
-            parserTag = parserName(parser);
+            ParserBinding binding = findParser(normalizedUrl);
+            VacancyParser parser = binding.parser();
+            parserTag = binding.tag();
 
-            log.info("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
+            log.debug("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
 
-            String html = timeStage("fetch", () -> fetchHtml(normalizedUrl));
-            Vacancy vacancy = timeStage("html", () -> parseHtml(parser, html, normalizedUrl));
+            long stageStarted = System.nanoTime();
+            String html;
+
+            try {
+                html = fetchHtml(normalizedUrl);
+            } finally {
+                parserMetrics.stageFinished(FETCH_STAGE, System.nanoTime() - stageStarted);
+            }
+
+            stageStarted = System.nanoTime();
+            Vacancy vacancy;
+
+            try {
+                vacancy = parseHtml(parser, html, normalizedUrl);
+            } finally {
+                parserMetrics.stageFinished(HTML_STAGE, System.nanoTime() - stageStarted);
+            }
+
             validateVacancy(vacancy, normalizedUrl);
-            Vacancy saved = timeStage("persist", () -> vacancyService.upsert(vacancy));
+
+            stageStarted = System.nanoTime();
+            Vacancy saved;
+
+            try {
+                saved = vacancyService.upsert(vacancy);
+            } finally {
+                parserMetrics.stageFinished(PERSIST_STAGE, System.nanoTime() - stageStarted);
+            }
 
             result = "success";
-            log.info("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
+            log.debug("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
             return saved;
         } finally {
             parserMetrics.parseFinished(parserTag, result, System.nanoTime() - startedAt);
-        }
-    }
-
-    private <T> T timeStage(String stage, Supplier<T> action) {
-        long startedAt = System.nanoTime();
-
-        try {
-            return action.get();
-        } finally {
-            parserMetrics.stageFinished(stage, System.nanoTime() - startedAt);
         }
     }
 
@@ -121,14 +140,22 @@ public class VacancyParsingService {
         }
     }
 
-    private VacancyParser findParser(String url) {
-        return parsers.parallelStream()
-                .filter(parser -> parser.supports(url))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Неподдерживаемый сайт: " + url
-                                + ". Поддерживаются career.habr.com и zarplata.ru"
-                ));
+    /**
+     * Парсеров всего два, поэтому последовательный проход по заранее
+     * подготовленному списку дешевле parallelStream на общем ForkJoinPool:
+     * нет создания задач и синхронизации на каждый разбор.
+     */
+    private ParserBinding findParser(String url) {
+        for (ParserBinding binding : parserBindings) {
+            if (binding.parser().supports(url)) {
+                return binding;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Неподдерживаемый сайт: " + url
+                        + ". Поддерживаются career.habr.com и zarplata.ru"
+        );
     }
 
     private String validateUrl(String url) {
@@ -168,5 +195,8 @@ public class VacancyParsingService {
         return current.getMessage() == null
                 ? current.getClass().getSimpleName()
                 : current.getMessage();
+    }
+
+    private record ParserBinding(VacancyParser parser, String tag) {
     }
 }

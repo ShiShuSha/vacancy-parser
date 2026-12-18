@@ -1,5 +1,6 @@
 package com.example.Parser.service;
 
+import com.example.Parser.util.TextNormalizer;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,7 +20,6 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * Собственное файловое хранилище истории разборов.
@@ -36,7 +36,6 @@ public class ParseHistoryService {
     private static final long RETRY_DELAY_MILLIS = 1_000L;
 
     private final BlockingQueue<String> events;
-    private final ReentrantLock fileLock = new ReentrantLock();
     private final AtomicBoolean running = new AtomicBoolean(true);
     private final Path historyFile;
     private final Thread writerThread;
@@ -67,15 +66,24 @@ public class ParseHistoryService {
      * если очередь переполнена, событие пропускается с предупреждением.
      */
     public void record(String url, String status, String details) {
-        String event = "%s | %-6s | %s | %s".formatted(
-                Instant.now(),
-                status,
-                url == null ? "" : url,
-                oneLine(details)
-        );
+        String safeUrl = url == null ? "" : url;
+        StringBuilder event = new StringBuilder(128 + safeUrl.length());
+        event.append(Instant.now()).append(" | ");
+        appendStatus(event, status);
+        event.append(" | ").append(safeUrl).append(" | ").append(oneLine(details));
+        String line = event.toString();
 
-        if (!events.offer(event)) {
-            log.warn("Очередь истории переполнена, событие пропущено: {}", event);
+        if (!events.offer(line)) {
+            log.warn("Очередь истории переполнена, событие пропущено: {}", line);
+        }
+    }
+
+    private void appendStatus(StringBuilder event, String status) {
+        String value = status == null ? "" : status;
+        event.append(value);
+
+        for (int index = value.length(); index < 6; index++) {
+            event.append(' ');
         }
     }
 
@@ -123,31 +131,33 @@ public class ParseHistoryService {
     }
 
     private List<String> pollBatch() throws InterruptedException {
-        List<String> batch = new ArrayList<>(batchSize);
         String first = events.poll(flushIntervalMillis, TimeUnit.MILLISECONDS);
 
         if (first == null) {
-            return batch;
+            return List.of();
         }
 
+        List<String> batch = new ArrayList<>(batchSize);
         batch.add(first);
-        events.drainTo(batch, batchSize - batch.size());
+
+        if (batchSize > 1) {
+            events.drainTo(batch, batchSize - 1);
+        }
+
         return batch;
     }
 
+    /**
+     * Пишет пакет только из потока-писателя: файл принадлежит одному
+     * демон-потоку, поэтому дополнительная блокировка не нужна.
+     */
     private void writeBatch(BufferedWriter writer, List<String> batch) throws IOException {
-        fileLock.lock();
-
-        try {
-            for (String event : batch) {
-                writer.write(event);
-                writer.newLine();
-            }
-
-            writer.flush();
-        } finally {
-            fileLock.unlock();
+        for (String event : batch) {
+            writer.write(event);
+            writer.newLine();
         }
+
+        writer.flush();
     }
 
     private void createParentDirectories() throws IOException {
@@ -173,8 +183,6 @@ public class ParseHistoryService {
             return;
         }
 
-        fileLock.lock();
-
         try {
             createParentDirectories();
 
@@ -191,8 +199,6 @@ public class ParseHistoryService {
             }
         } catch (IOException exception) {
             log.error("Не удалось записать оставшуюся историю в {}", historyFile, exception);
-        } finally {
-            fileLock.unlock();
         }
     }
 
@@ -201,15 +207,7 @@ public class ParseHistoryService {
             return "";
         }
 
-        String normalized = value
-                .replace('\r', ' ')
-                .replace('\n', ' ')
-                .replaceAll("\\s+", " ")
-                .trim();
-
-        return normalized.length() <= 500
-                ? normalized
-                : normalized.substring(0, 500);
+        return TextNormalizer.truncate(TextNormalizer.collapseWhitespace(value), 500);
     }
 
     @PreDestroy

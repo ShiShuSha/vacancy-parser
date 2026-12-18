@@ -87,6 +87,26 @@ class ParseJobServiceTest {
         assertTrue(job.getError().contains("не завершился"));
     }
 
+    @Test
+    void capsJobsMapWithoutWaitingForScheduledCleanup() throws InterruptedException {
+        when(parsingService.parseAndSave(anyString())).thenReturn(vacancy());
+
+        for (int index = 0; index < 40; index++) {
+            ParseJob job = parseJobService.submit(
+                    "https://example.com/vacancy/" + index
+            );
+            job.getCompletion().join();
+        }
+
+        long deadline = System.currentTimeMillis() + 2_000;
+
+        while (parseJobService.list().size() > 10 && System.currentTimeMillis() < deadline) {
+            Thread.sleep(10);
+        }
+
+        assertTrue(parseJobService.list().size() <= 10);
+    }
+
     private Vacancy vacancy() {
         return new Vacancy(
                 "Java Developer",

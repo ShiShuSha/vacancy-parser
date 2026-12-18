@@ -1,0 +1,37 @@
+20928:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        169699       13793544  [B (java.base@21.0.2)
+   2:        191538        6129216  org.h2.result.SimpleRowValue
+   3:        165172        3964128  java.lang.String (java.base@21.0.2)
+   4:         24195        2841640  java.lang.Class (java.base@21.0.2)
+   5:         79629        2548128  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.2)
+   6:         42195        2364960  [Lorg.h2.value.Value;
+   7:         27810        2131912  [Ljava.lang.Object; (java.base@21.0.2)
+   8:         20931        1841928  java.lang.reflect.Method (java.base@21.0.2)
+   9:           449        1094280  [C (java.base@21.0.2)
+  10:           881        1050480  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@21.0.2)
+  11:          8958        1039024  [Lorg.h2.value.VersionedValue;
+  12:         31955        1022560  org.h2.result.DefaultRow
+  13:          7935         925464  [Lorg.h2.result.SearchRow;
+  14:         27136         868352  java.util.HashMap$Node (java.base@21.0.2)
+  15:          5197         846320  [I (java.base@21.0.2)
+  16:         20753         830120  java.util.LinkedHashMap$Entry (java.base@21.0.2)
+  17:         34118         818832  java.lang.Long (java.base@21.0.2)
+  18:         50164         802624  java.lang.Object (java.base@21.0.2)
+  19:          9183         797496  [Ljava.util.HashMap$Node; (java.base@21.0.2)
+  20:         32549         781176  org.h2.value.ValueVarchar
+  21:         32027         768648  org.h2.value.ValueBigint
+  22:          3855         623984  Ljdk.internal.vm.FillerArray; (java.base@21.0.2)
+  23:          9263         592832  java.util.LinkedHashMap (java.base@21.0.2)
+  24:         19504         503256  [Ljava.lang.Class; (java.base@21.0.2)
+  25:         10146         487008  java.lang.invoke.MemberName (java.base@21.0.2)
+  26:          8982         431136  org.h2.mvstore.Page$Leaf
+  27:           322         330776  [J (java.base@21.0.2)
+  28:         12506         300144  java.util.ArrayList (java.base@21.0.2)
+  29:          9309         297888  org.h2.mvstore.Page$PageReference
+  30:          7176         287040  java.lang.invoke.MethodType (java.base@21.0.2)
+  31:          3813         274536  java.lang.reflect.Field (java.base@21.0.2)
+  32:             1         262160  [Lorg.h2.mvstore.MVMap;
+
+Примечание: снимок jcmd GC.class_histogram после нагрузочных сценариев Шага 4 (parse-burst + parse-load, heap 256 MB, оптимизированная сборка).

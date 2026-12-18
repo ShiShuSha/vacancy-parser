@@ -138,6 +138,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--jfr-dir", type=Path, default=ROOT / "diagnostics" / "step3")
+    parser.add_argument("--step-label", default="Шага 3")
     args = parser.parse_args()
 
     missing = [name for _, name in SCENARIOS if not (args.jfr_dir / name).exists()]
@@ -148,7 +149,8 @@ def main() -> int:
     lines = [
         "# JFR: аллокации по классам и стекам",
         "",
-        "Источник — события `jdk.ObjectAllocationSample` из JFR-записей Шага 3. "
+        "Источник — события `jdk.ObjectAllocationSample` из JFR-записей "
+        f"{args.step_label}. "
         "Сэмплы считаются по количеству событий; вес — по полю `weight`, "
         "которое JFR оценивает через TLAB. Если редкий класс получает "
         "огромный вес, это обычно значит, что он попал на границу TLAB, "

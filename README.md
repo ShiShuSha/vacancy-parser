@@ -91,6 +91,7 @@ Linux / macOS:
 | `vacancy.parse.stage.duration` | `vacancy_parse_stage_duration_seconds` | Timer + histogram | `stage` = `fetch` / `html` / `persist` | время загрузки страницы, разбора HTML и записи в БД |
 | `vacancy.parses` | `vacancy_parses_total` | Counter | `parser`, `result` = `success` / `error` | количество успешных и ошибочных разборов |
 | `vacancy.db.saved` | `vacancy_db_saved_total` | Counter | `operation` = `insert` / `update` | сколько записей реально попало в H2 |
+| `vacancy.answer.served` | `vacancy_answer_served_total` | Counter | `mode` = `memory` / `database` | какой путь чтения обслужил `/answer` |
 | `vacancy.parse.active` | `vacancy_parse_active` | Gauge | — | сколько разборов выполняется прямо сейчас |
 | `vacancy.executor.pool.size` | `vacancy_executor_pool_size` | Gauge | — | текущее число потоков пула |
 | `vacancy.executor.active` | `vacancy_executor_active` | Gauge | — | занятые потоки пула |
@@ -160,12 +161,14 @@ Prometheus обращается к приложению по адресу
 docker compose -f monitoring/docker-compose.yml down
 ```
 
-Дашборд содержит панели: HTTP throughput и latency p50/p95/p99, ошибки
+Дашборд содержит 18 панелей: HTTP throughput и latency p50/p95/p99, ошибки
 4xx/5xx, количество разборов по результату, время разбора по парсеру, время
 этапов `fetch` / `html` / `persist`, записи в H2, активные разборы и пул
-потоков, heap, паузы и частоту GC, CPU и потоки JVM.
+потоков, heap, паузы и частоту GC, CPU и потоки JVM, а также добавленные на
+Шаге 4 режим чтения `/answer` (`memory`/`database`) и долю запросов,
+обслуженных через БД.
 
-Скриншоты проверки дашборда:
+Скриншоты проверки дашборда (сделаны на Шаге 1, до добавления панелей 17–18):
 
 ![Grafana: HTTP throughput и latency](docs/screenshots/step1-grafana-overview.jpg)
 
@@ -191,11 +194,14 @@ sum by (operation) (rate(vacancy_db_saved_total[1m]))
 
 # пауза GC
 rate(jvm_gc_pause_seconds_sum[1m]) / clamp_min(rate(jvm_gc_pause_seconds_count[1m]), 0.000001)
+
+# режим чтения /answer: память или база
+sum by (mode) (rate(vacancy_answer_served_total[1m]))
 ```
 
 ### Что проверено
 
-- `.\mvnw.cmd test` — 19 тестов, включая `ParserMetricsTest`.
+- `.\mvnw.cmd test` — 31 тест на текущей ветке, включая `ParserMetricsTest`.
 - `/actuator/health` возвращает `UP`, `/actuator/info` — данные приложения.
 - `/actuator/prometheus` содержит кастомные метрики после успешного и
   ошибочного разбора.
@@ -318,7 +324,7 @@ Heap dump, открытый в VisualVM:
 
 ### Что проверено
 
-- `.\mvnw.cmd test` — 19 тестов, `BUILD SUCCESS`.
+- `.\mvnw.cmd test` — 31 тест на текущей ветке, `BUILD SUCCESS`.
 - JMH — 9 конфигураций (3 стратегии × 3 размера).
 - JMeter — 50 250 запросов, 0 ошибок; повторный прогон воспроизводит
   ~2,5 тыс. req/s.
@@ -342,7 +348,7 @@ Heap dump, открытый в VisualVM:
 - `load-tests/step3-read.jmx`, `load-tests/step3-parse.jmx` — JMeter-планы
   для конкурентного чтения и длительного разбора.
 - `docs/step3/` — отчёт, GC/heap/JFR/MAT/JMH-сводки, CSV и график.
-- `docs/step3/criteria-check.md` — проверка проекта по критериям оценивания.
+- `docs/step3/criteria-check.md` — историческая проверка на момент Шага 3.
 
 ### Как запустить
 
@@ -383,20 +389,132 @@ python scripts\summarize_jmh_gc.py
   быстрее `for` в 2,3–5,6 раза при отличии по аллокациям не более 1,2%.
 
 График: `docs/step3/memory-timeline.svg`. Подробный отчёт с методикой, таблицами
-и рекомендациями: `docs/step3/report.md`. Проверка критериев:
-`docs/step3/criteria-check.md`.
+и рекомендациями: `docs/step3/report.md`. Историческая проверка критериев на
+момент Шага 3: `docs/step3/criteria-check.md`; актуальная —
+`docs/step4/criteria-check.md`.
+
+## Шаг 4. Исправление деградации производительности
+
+### Что исправлено
+
+Прогон выполнен на тех же пяти сценариях и JMeter-планах, что и на Шаге 3,
+но уже на исправленной сборке. В конце база содержала **31 923 вакансии**
+против 25 647 на Шаге 3.
+
+| Направление | Проблема Шага 3 | Что сделано |
+|---|---|---|
+| Повторные (N+1) запросы | `/answer` на каждый запрос делал `findAll()` всей таблицы; `upsert()` вызывал `save()` для detached-копии; парсер выбирался через `parallelStream` на каждый разбор | Гибридный `/answer`: до 2000 строк — `parallelStream`, выше — SQL-фильтры, сортировка и `Pageable`; кэш размера таблицы `cachedRowCount`; обновление управляемой сущности без `merge()`; последовательный выбор из кэшированного списка парсеров |
+| Индексы | У `vacancies` был только уникальный индекс по `url` | Добавлены `idx_vacancy_city`, `idx_vacancy_company`, `idx_vacancy_title`, `idx_vacancy_publication_date`, `idx_vacancy_salary_value`; добавлено вычисляемое поле `salary_value` (`@JsonIgnore`) |
+| Частые аллокации | Полное гидрирование таблицы; неограниченный рост карты задач между очистками; создание Timer/Counter на каждый вызов; regex, `NumberFormat` и `String.formatted()` на горячем пути | SQL-пагинация, немедленное ограничение карты задач (`max-count=1000`), кэш метров в `ParserMetrics`, `TextNormalizer`/`ParserSupport` без regex и `NumberFormat`, `StringBuilder` в истории, debug-логи, `salaryValue` считается один раз |
+| Синхронизация потоков | `ReentrantLock` в `ParseHistoryService` при единственном писателе; очистка карты задач только по таймеру | Лишний lock убран; добавлен CAS-флаг `trimming` и `enforceJobLimit()` при создании/завершении задачи; `AtomicLong` для размера таблицы; кэши метрик через `ConcurrentHashMap` + `putIfAbsent` |
+
+Параметры в `application.properties`:
+
+- `parser.answer.in-memory-threshold=2000` — порог памяти/SQL для `/answer`;
+- `parser.job.cleanup-delay-ms=60000` — очистка задач раз в минуту вместо 300 с;
+- `server.tomcat.max-keep-alive-requests=10000` — переиспользование keep-alive
+  соединений под высоким throughput.
+
+**Индексы и честное ограничение.** Фильтры по городу, компании и названию
+используют `lower(column) LIKE '%...%'`, поэтому ведущий `%` не даёт B-tree
+индексу ускорить саму подстроковую фильтрацию (символы `%`, `_`, `\` при этом
+экранируются и ищутся буквально). Индексы по `city`, `company`, `title`
+проверены через JDBC metadata и пригодятся для точных/префиксных запросов;
+реально в SQL-пагинации индексы помогают сортировке и `LIMIT/OFFSET` по
+`publication_date` и `salary_value`. Главный выигрыш дал отказ от чтения всей
+таблицы в память.
+
+### Результаты до и после
+
+| Сценарий | Метрика | Шаг 3 | Шаг 4 | Изменение |
+|---|---|---:|---:|---:|
+| `read-before-growth` | Throughput, req/s | 5 363,64 | 5 372,45 | +0,2% |
+| `parse-load` | Throughput, req/s | 1 612,16 | 2 032,59 | +26,1% |
+| `parse-load` | Avg latency, мс | 2,36 | 1,87 | −20,8% |
+| `read-after-growth` | Throughput, req/s | 87,92 | **18 529,52** | **×211** |
+| `read-after-growth` | Avg latency, мс | 209,25 | 0,96 | **−218×** |
+| `read-after-growth` | p99 latency, мс | 421,00 | 5,00 | −84× |
+| `read-after-growth` | Реальные Full GC | 214 | **0** | — |
+| `read-after-growth` | Доля времени в GC-паузах | 52,48% | **2,63%** | — |
+| `read-after-growth` | Young GC/мин | 2 638,3 | 665,3 | −75% |
+| `read-after-growth` | Live heap после чтения, МБ | 83,59 | **57,96** | — |
+| `read-after-growth` | Байт на добавленную вакансию | ~1 926 | ~696 | −64% |
+
+Ошибок во всех сценариях — 0. `read-before-growth` идёт по пути в памяти
+(1 550 ≤ 2000 строк), поэтому его показатели ожидаемо остались на уровне
+Шага 3; это подтверждает, что ускорение `read-after-growth` дал SQL-путь.
+
+Полные таблицы Шага 4:
+
+- `docs/step4/load-summary.md` — JMeter (warmup, `parse-burst`, `read-before-growth`, `parse-load`, `read-after-growth`);
+- `docs/step4/gc-summary.md`, `gc-events.csv` — Young/Full GC, паузы, live heap;
+- `docs/step4/heap-growth.md`, `heap-growth.csv` — live heap по чекпоинтам;
+- `docs/step4/jfr-alloc-stacks.md`, `jfr-*-analysis.txt` — аллокации JFR;
+- `docs/step4/class-histogram-summary.txt` — histogram после нагрузки;
+- `docs/step4/memory-timeline.svg` — график used heap, live set и сценариев;
+- `docs/step4/prometheus-metrics.txt` — финальный scrape Prometheus;
+- `docs/step4/criteria-check.md` — проверка по официальным критериям.
+
+Главный график Шага 4: `docs/step4/memory-timeline.svg`. Подробный отчёт с
+методикой, таблицами, JFR и ограничениями: `docs/step4/report.md`.
+
+### Новая метрика и Grafana
+
+Добавлена метрика `vacancy.answer.served` (`vacancy_answer_served_total`,
+Counter, тег `mode=memory|database`). В финальном scrape:
+
+- `vacancy_answer_served_total{mode="memory"}` = 160 829;
+- `vacancy_answer_served_total{mode="database"}` = 554 887;
+- `http_server_requests_seconds_count{uri="/answer"}` = 715 716 (сумма
+  `memory + database` совпадает с HTTP-счётчиком);
+- `vacancy_parses_total{parser="habr",result="success"}` = 31 923;
+- `vacancy_db_saved_total{operation="insert"}` = 31 923.
+
+В дашборд `monitoring/grafana/dashboards/vacancy-parser.json` добавлены панели
+17 «Режим чтения /answer: память или база» и 18 «Доля /answer, обслуженных
+через БД» (всего 18 панелей).
+
+### Как запустить и проверить
+
+```powershell
+# 31 тест и сборка
+.\mvnw.cmd test
+.\mvnw.cmd -q -DskipTests package
+
+# Полный прогон Шага 4 (~2,5 минуты; JMeter и стаб берутся из tools/ и load-tests/)
+python scripts\step4_performance_analysis.py --skip-build
+
+# Пересобрать только график и JFR-таблицы из diagnostics/step4
+python scripts\plot_step4_memory.py
+python scripts\jfr_alloc_stacks.py `
+  --jfr-dir diagnostics\step4 `
+  --step-label "Шага 4" `
+  --output docs\step4\jfr-alloc-stacks.md
+```
+
+Сырые JFR, HPROF, GC-лог, jstat и JMeter JTL остаются в `diagnostics/step4/` и
+исключены из git. В репозиторий попадают сводки, CSV, SVG, скрипты и отчёт.
+Проверка по официальным критериям оценивания: `docs/step4/criteria-check.md`.
 
 ## Соответствие критериям оценивания
 
-| № | Критерий | Где реализовано | Как проверить                                                                     |
-|---|----------|-----------------|-----------------------------------------------------------------------------------|
-| 1 | Минимально рабочий сервис на Spring Boot с unit-тестами (6) | `ParserApplication`, контроллеры, сервисы; тесты `VacancyParserTest`, `VacancyServiceTest`, `ParseJobTest`, `ParserMetricsTest`, `ParserApplicationTests` | `.\mvnw.cmd test` - 19 тестов                                                    |
-| 2 | Простые потоки (`Thread`, `Runnable`) (10) | `ParseHistoryService`: `new Thread(this::writeLoop, "parse-history-writer")`, поток запускается как daemon | строка в логе о запуске демон-потока; файл `data/parse-history.log` после разбора |
-| 3 | `ExecutorService` + Scheduler, блокирующие структуры, примитивы синхронизации, собственное файловое хранилище, демон-потоки с логированием (10) | `ExecutorConfig` (`ThreadPoolExecutor`, `ArrayBlockingQueue`, `CallerRunsPolicy`, daemon `ThreadFactory`); `ParseJobService` (`@Scheduled` retry); `ParseHistoryService` (`BlockingQueue`, `ReentrantLock`, файл, `Thread`) | логи приложения, `GET /api/vacancies/jobs`, `data/parse-history.log`              |
-| 4 | `ExecutorService` + Scheduler, блокирующие структуры, H2 и фильтрация через `Parallel Stream` (14) | H2 + Spring Data JPA; `VacancyService.getAnswer()` фильтрует и сортирует через `parallelStream`; `@Scheduled` в `ParseJobService` | `GET /answer?city=...&company=...&title=...&sortBy=...&direction=...`             |
+Официальная таблица критериев (максимум 40 баллов): 5 + 7 + 12 + 16.
+Актуальная проверка на текущей ветке: `docs/step4/criteria-check.md`.
+
+| № | Критерий | Баллы | Где реализовано | Как проверить | Статус |
+|---|---|---:|---|---|---|
+| 1 | Подключение Spring Boot Actuator: health, info, metrics, thread dump, HTTP-запросы | 5 | `application.properties`, `ParserMetrics`, стандартные метрики Micrometer | `/actuator/health`, `/actuator/info`, `/actuator/metrics`, `/actuator/threaddump`; `docs/step2/thread-dump-load-1.txt`; `docs/step4/prometheus-metrics.txt` | ✅ |
+| 2 | Prometheus + Grafana, JMeter throughput/latency, корректные `@Transactional`, индексы на таблице | 7 | `micrometer-registry-prometheus`, `monitoring/` (18 панелей), JMeter-планы, `@Transactional` в `VacancyService`, 5 новых индексов в `Vacancy` (всего 6 с уникальным по `url`) | `docs/step4/load-summary.md`, `docs/step4/report.md`, дашборд Grafana, `docs/screenshots/`, тест `VacancyServiceIntegrationTest.createsIndexesForFilterAndSortColumns()` | ✅ |
+| 3 | Кастомные метрики Micrometer, JMH для многопоточных решений, анализ GC, графики Grafana | 12 | `ParserMetrics` (таймеры, счётчики, histogram), `ParsingStrategiesBenchmark`, `docs/step3` и `docs/step4` | `docs/step2/jmh-results.txt`, `docs/step3/gc-summary.md`, `docs/step3/jfr-alloc-stacks.md`, `docs/step4/gc-summary.md`, `docs/step4/prometheus-metrics.txt`, `docs/step4/memory-timeline.svg` | ✅ |
+| 4 | OpenTelemetry: распределённый трейсинг и логирование, анализ алгоритмической сложности, bounded contexts | 16 | Планируется на Шаге 5 | — | ⏳ шаг 5 не начат |
+
+Критерии 1–3 закрыты (24 из 40 баллов). Критерий 4 относится к Шагу 5 и не
+заявляется выполненным.
 
 Артефакты Шага 3 и подробная проверка: `docs/step3/report.md`,
-`docs/step3/criteria-check.md`. Тесты: `.\mvnw.cmd test` — 19 тестов, `BUILD SUCCESS`.
+`docs/step3/criteria-check.md`. Артефакты Шага 4: `docs/step4/report.md`,
+`docs/step4/criteria-check.md`. Тесты: `.\mvnw.cmd test` — 31 тест,
+`BUILD SUCCESS`.
 
 ## Проверка по шагам
 
@@ -414,13 +532,13 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 
 ```json
 {
-  "title": "Системный аналитик",
-  "company": "ГК Неолант",
-  "salary": "от 150 000 до 250 000 ₽",
-  "requirements": "Опыт работы системным аналитиком не менее 5-и лет; ...",
-  "city": "Калининград, Ставрополь",
-  "publicationDate": "2026-10-13",
-  "url": "https://career.habr.com/vacancies/1000169168",
+  "title": "Automation QA (Java)",
+  "company": "ITK academy",
+  "salary": "до 90 000 ₽",
+  "requirements": "Инженер по автоматизации тестирования; Junior; Git; SQL; Java; Spring Boot; CI/CD; TestNG; Selenium; JSON",
+  "city": "Таганрог",
+  "publicationDate": "2026-11-22",
+  "url": "https://career.habr.com/vacancies/1000168362",
   "id": 1
 }
 ```
@@ -476,9 +594,11 @@ curl.exe "http://localhost:8080/answer?city=Тюмень&title=Бухгалте�
 | `company`   | —                 | вхождение подстроки без учёта регистра |
 | `title`     | —                 | вхождение подстроки без учёта регистра |
 
-Фильтрация и сортировка выполняются одним конвейером
-`findAll().parallelStream().filter(...).sorted(...)`; только после этого
-применяется пагинация.
+До `parser.answer.in-memory-threshold=2000` строк фильтрация и сортировка
+выполняются конвейером `findAll().parallelStream().filter(...).sorted(...)`;
+выше порога фильтры, сортировка и пагинация уходят в SQL (`Specification` +
+`Pageable`), и в память читается только страница. Спецсимволы `%`, `_` и `\` в
+фильтрах ищутся буквально.
 
 Пример ответа:
 
@@ -537,12 +657,13 @@ curl.exe "http://localhost:8080/api/vacancies/jobs"
 строке на событие:
 
 ```text
-2026-11-03T10:15:30.123Z | START  | https://career.habr.com/vacancies/1000169168 | jobId=..., attempt=1
-2026-11-03T10:15:31.456Z | DONE   | https://career.habr.com/vacancies/1000169168 | jobId=..., id=1, title=Системный аналитик
+2026-11-03T10:15:30.123Z | START  | https://career.habr.com/vacancies/1000168362 | jobId=..., attempt=1
+2026-11-03T10:15:31.456Z | DONE   | https://career.habr.com/vacancies/1000168362 | jobId=..., id=1, title=Automation QA (Java)
 ```
 
 Запись выполняет отдельный демон-поток `parse-history-writer`. События проходят
-через ограниченную `ArrayBlockingQueue`, а доступ к файлу защищён `ReentrantLock`.
+через ограниченную `ArrayBlockingQueue`, а файл пишет только этот поток через
+открытый `BufferedWriter` — внешняя блокировка не нужна.
 
 ### 6. Проверка ошибки
 
@@ -572,14 +693,15 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 .\mvnw.cmd test
 ```
 
-Ожидается `BUILD SUCCESS` и 19 тестов:
+Ожидается `BUILD SUCCESS` и 31 тест:
 
 - `VacancyParserTest` — 5 тестов разбора HTML-структур Habr и Zarplata, включая извлечение требований из блока «Требования» и из строки «Навыки/Квалификация/Специализации»;
-- `VacancyServiceTest` — 4 теста фильтрации, сортировки и пагинации;
+- `VacancyServiceTest` — 9 тестов фильтрации, сортировки, пагинации, SQL-пути, кэша размера таблицы и upsert без `merge`;
+- `VacancyServiceIntegrationTest` — 5 интеграционных тестов: индексы через JDBC metadata, SQL-фильтрация/сортировка/пагинация, экранирование `%` и `_`, upsert за 2 prepared statement;
 - `ParseJobTest` — 4 теста переходов состояния фоновой задачи;
-- `ParseJobServiceTest` — 2 теста таймаута и очистки задач;
+- `ParseJobServiceTest` — 3 теста таймаута, очистки и немедленного ограничения карты задач;
 - `ParseHistoryServiceTest` — 1 тест файловой истории;
-- `ParserMetricsTest` — 2 теста счётчиков, таймеров и gauge активных разборов;
+- `ParserMetricsTest` — 3 теста счётчиков, таймеров, gauge активных разборов и кэша метров;
 - `ParserApplicationTests` — 1 тест загрузки контекста Spring Boot.
 
 ## Эндпоинты
@@ -615,13 +737,19 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 - **Простые потоки** - `ParseHistoryService` создаёт обычный `Thread` с
   `Runnable` (`this::writeLoop`) и запускает его как daemon.
 - **`@Scheduled`** - `ParseJobService.retryFailedJobs()` раз в минуту ищет
-  неудачные задачи и повторяет их (до 3 попыток).
+  неудачные задачи и повторяет их (до 3 попыток); `cleanupFinishedJobs()`
+  раз в минуту удаляет завершённые задачи старше `retention-minutes`.
 - **Блокирующие структуры и синхронизация** - `ArrayBlockingQueue` в пуле и в
-  истории, `ReentrantLock` при записи файла, `ConcurrentHashMap` для задач,
-  `AtomicInteger` / `AtomicReference` для их состояния.
+  истории; `ConcurrentHashMap` для задач и кэшей метрик; `AtomicBoolean`
+  (включая CAS-флаг `trimming` для ограничения карты задач), `AtomicInteger`,
+  `AtomicReference` и `AtomicLong` (`cachedRowCount`); отдельный
+  `ReentrantLock` в истории не используется, потому что файл пишет только
+  демон-поток `parse-history-writer`.
 - **Собственное файловое хранилище** - `data/parse-history.log`.
-- **`parallelStream`** - `VacancyService.getAnswer()` фильтрует и сортирует
-  вакансии из H2 параллельным потоком, затем применяет пагинацию.
+- **`parallelStream`** - `VacancyService.getAnswer()` до 2000 строк (порог
+  `parser.answer.in-memory-threshold`) фильтрует и сортирует вакансии
+  параллельным потоком, затем применяет пагинацию; выше порога фильтры,
+  сортировка и пагинация выполняются в SQL через `Specification` и `Pageable`.
 - **WebClient** - HTTP-запрос к сайту; HTML обрабатывается в памяти и не
   сохраняется на диск.
 - **H2 + Spring Data JPA** - хранение и выдача результатов; повторный разбор
@@ -638,9 +766,10 @@ src/main/java/com/example/Parser
 ├── job/          — состояние фоновой задачи
 ├── metrics/      — кастомные метрики Micrometer
 ├── model/        — JPA-сущность Vacancy
-├── parser/       — парсеры Habr и Zarplata
+├── parser/       — парсеры Habr и Zarplata, ParserSupport и извлечение секций
 ├── repository/   — Spring Data JPA
-└── service/      — загрузка страницы, разбор, сохранение, история, выдача
+├── service/      — загрузка страницы, разбор, сохранение, история, выдача
+└── util/         — TextNormalizer без regex на горячем пути
 
 src/main/resources/static/index.html — демо-страница проверки
 
@@ -658,6 +787,7 @@ load-tests/
 scripts/               — запуск, диагностика, JMH, JFR, MAT и нагрузочные тесты
 docs/step2/            — отчёт, JFR, дампы и скриншоты Шага 2
 docs/step3/            — отчёт, GC/heap/JFR/MAT/JMH-сводки и график Шага 3
+docs/step4/            — отчёт, JMeter/GC/heap/JFR-сводки, график и проверка Шага 4
 ```
 
 ## Примечания
@@ -680,7 +810,7 @@ docs/step3/            — отчёт, GC/heap/JFR/MAT/JMH-сводки и гр�
   нагрузочное тестирование эндпоинтов. Подробности: `docs/step2/report.md`.
 - [x] **Шаг 3.** Анализ памяти и GC: частота сборок, самые тяжёлые объекты,
   влияние парсинга на heap. Подробности: `docs/step3/report.md`.
-- [ ] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние
-  аллокации, синхронизация потоков.
+- [x] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние
+  аллокации, синхронизация потоков. Подробности: `docs/step4/report.md`.
 - [ ] **Шаг 5.** OpenTelemetry и Jaeger: трейсинг этапов парсинга и диаграммы
-  выполнения запросов.
+  выполнения запросов (не начат).

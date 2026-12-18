@@ -42,6 +42,33 @@ class ParserMetricsTest {
     }
 
     @Test
+    void reusesCachedMetersAcrossRepeatedCalls() {
+        int initialMeters = registry.getMeters().size();
+
+        for (int index = 0; index < 100; index++) {
+            metrics.parseStarted();
+            metrics.stageFinished("fetch", TimeUnit.MILLISECONDS.toNanos(1));
+            metrics.parseFinished("habr", "success", TimeUnit.MILLISECONDS.toNanos(2));
+            metrics.vacancySaved("insert");
+            metrics.answerServed("database");
+        }
+
+        assertEquals(initialMeters + 5, registry.getMeters().size());
+        assertEquals(100.0, registry.get("vacancy.parses")
+                .tags("parser", "habr", "result", "success")
+                .counter()
+                .count());
+        assertEquals(100L, registry.get("vacancy.parse.duration")
+                .tags("parser", "habr", "result", "success")
+                .timer()
+                .count());
+        assertEquals(100.0, registry.get("vacancy.answer.served")
+                .tag("mode", "database")
+                .counter()
+                .count());
+    }
+
+    @Test
     void separatesSuccessAndErrorResults() {
         metrics.parseStarted();
         metrics.parseFinished("zarplata", "error", TimeUnit.MILLISECONDS.toNanos(15));

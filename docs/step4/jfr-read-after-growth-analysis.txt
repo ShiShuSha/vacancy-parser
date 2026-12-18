@@ -1,0 +1,941 @@
+JFR: jfr-read-after-growth.jfr
+Scenario: read-after-growth
+
+===== SUMMARY =====
+
+
+ Version: 2.1
+ Chunks: 1
+ Start: 2026-12-18 12:50:19 (UTC)
+ Duration: 37 s
+
+ Event Type                              Count  Size (bytes) 
+=============================================================
+ jdk.GCPhaseParallel                    203811       5136258
+ jdk.PromoteObjectInNewPLAB              22070        381994
+ jdk.ObjectAllocationSample               8880        153967
+ jdk.ExecutionSample                      6594         82848
+ jdk.TenuringDistribution                 6030         69560
+ jdk.ThreadPark                           3598        131242
+ jdk.PromoteObjectOutsidePLAB             2557         40912
+ jdk.ModuleExport                         1706         16900
+ jdk.NativeMethodSample                   1644         20115
+ jdk.MetaspaceChunkFreeListSummary        1608         30552
+ jdk.GCReferenceStatistics                1608         17688
+ jdk.GCPhasePauseLevel1                   1206         49062
+ jdk.GCHeapSummary                         804         31356
+ jdk.MetaspaceSummary                      804         41808
+ jdk.G1HeapSummary                         804         20500
+ jdk.BooleanFlag                           497         15142
+ jdk.ExecuteVMOperation                    409          7167
+ jdk.SafepointBegin                        408          5707
+ jdk.GarbageCollection                     402          8439
+ jdk.YoungGarbageCollection                402          5225
+ jdk.G1GarbageCollection                   402          5225
+ jdk.G1MMU                                 402          5628
+ jdk.EvacuationInformation                 402         11219
+ jdk.G1EvacuationYoungStatistics           402         13055
+ jdk.G1EvacuationOldStatistics             402         10885
+ jdk.G1BasicIHOP                           402         15512
+ jdk.G1AdaptiveIHOP                        402         16080
+ jdk.GCCPUTime                             402          5946
+ jdk.GCPhasePause                          402          9245
+ jdk.ActiveSetting                         376         11328
+ jdk.SystemProcess                         275         13388
+ jdk.Checkpoint                            223       2457861
+ jdk.ThreadAllocationStatistics            203          2472
+ jdk.ModuleRequire                         161          1449
+ jdk.LongFlag                              161          5217
+ jdk.NativeLibrary                         150          9822
+ jdk.Deoptimization                        134          3633
+ jdk.UnsignedLongFlag                      132          4483
+ jdk.OldObjectSample                       122          3877
+ jdk.SocketWrite                            98          3280
+ jdk.InitialEnvironmentVariable             62          4435
+ jdk.Compilation                            48          1356
+ jdk.InitialSecurityProperty                48          3715
+ jdk.StringFlag                             28           847
+ jdk.IntFlag                                25           935
+ jdk.ClassLoaderStatistics                  22           544
+ jdk.InitialSystemProperty                  20          2700
+ jdk.DoubleFlag                             15           605
+ jdk.UnsignedIntFlag                        13           439
+ jdk.ThreadStart                            12           145
+ jdk.ThreadEnd                              11           101
+ jdk.ThreadCPULoad                          11           177
+ jdk.GCHeapMemoryPoolUsage                   6           217
+ jdk.CodeCacheStatistics                     6           180
+ jdk.CompilationFailure                      5           210
+ jdk.GCHeapMemoryUsage                       2            42
+ jdk.PhysicalMemory                          2            34
+ jdk.GCConfiguration                         2            50
+ jdk.ThreadSleep                             2            42
+ jdk.Metadata                                1        106510
+ jdk.JVMInformation                          1           638
+ jdk.OSInformation                           1           117
+ jdk.SocketRead                              1            36
+ jdk.VirtualizationInformation               1            21
+ jdk.CPUInformation                          1          1515
+ jdk.CPUTimeStampCounter                     1            17
+ jdk.ActiveRecording                         1           147
+ jdk.CompilerConfiguration                   1            10
+ jdk.CodeCacheConfiguration                  1            44
+ jdk.GCSurvivorConfiguration                 1            10
+ jdk.GCTLABConfiguration                     1            12
+ jdk.GCHeapConfiguration                     1            27
+ jdk.YoungGenerationConfiguration            1            16
+ jdk.FinalizerStatistics                     1            17
+ jdk.ResidentSetSize                         0             0
+ jdk.JavaMonitorEnter                        0             0
+ jdk.JavaMonitorWait                         0             0
+ jdk.JavaMonitorInflate                      0             0
+ jdk.SyncOnValueBasedClass                   0             0
+ jdk.ContinuationFreeze                      0             0
+ jdk.ContinuationThaw                        0             0
+ jdk.ContinuationFreezeFast                  0             0
+ jdk.ContinuationFreezeSlow                  0             0
+ jdk.ContinuationThawFast                    0             0
+ jdk.ContinuationThawSlow                    0             0
+ jdk.ReservedStackActivation                 0             0
+ jdk.ClassLoad                               0             0
+ jdk.ClassDefine                             0             0
+ jdk.ClassRedefinition                       0             0
+ jdk.RedefineClasses                         0             0
+ jdk.RetransformClasses                      0             0
+ jdk.ClassUnload                             0             0
+ jdk.IntFlagChanged                          0             0
+ jdk.UnsignedIntFlagChanged                  0             0
+ jdk.LongFlagChanged                         0             0
+ jdk.UnsignedLongFlagChanged                 0             0
+ io.netty.AllocateBuffer                     0             0
+ jdk.DoubleFlagChanged                       0             0
+ jdk.BooleanFlagChanged                      0             0
+ jdk.StringFlagChanged                       0             0
+ jdk.MetaspaceGCThreshold                    0             0
+ jdk.MetaspaceAllocationFailure              0             0
+ jdk.MetaspaceOOM                            0             0
+ jdk.PSHeapSummary                           0             0
+ jdk.SystemGC                                0             0
+ jdk.ParallelOldGarbageCollection            0             0
+ jdk.OldGarbageCollection                    0             0
+ jdk.ObjectCountAfterGC                      0             0
+ io.netty.FreeChunk                          0             0
+ jdk.PromotionFailed                         0             0
+ jdk.EvacuationFailed                        0             0
+ jdk.ConcurrentModeFailure                   0             0
+ jdk.GCPhasePauseLevel2                      0             0
+ jdk.GCPhasePauseLevel3                      0             0
+ jdk.GCPhasePauseLevel4                      0             0
+ jdk.GCPhaseConcurrent                       0             0
+ jdk.GCPhaseConcurrentLevel1                 0             0
+ jdk.GCPhaseConcurrentLevel2                 0             0
+ jdk.AllocationRequiringGC                   0             0
+ jdk.G1HeapRegionTypeChange                  0             0
+ jdk.JITRestart                              0             0
+ jdk.CompilerPhase                           0             0
+ jdk.CompilerInlining                        0             0
+ jdk.CodeCacheFull                           0             0
+ jdk.SafepointStateSynchronization           0             0
+ jdk.SafepointCleanup                        0             0
+ jdk.SafepointCleanupTask                    0             0
+ jdk.SafepointEnd                            0             0
+ jdk.Shutdown                                0             0
+ jdk.SecurityProviderService                 0             0
+ jdk.ObjectAllocationInNewTLAB               0             0
+ jdk.ObjectAllocationOutsideTLAB             0             0
+ jdk.FileForce                               0             0
+ jdk.NativeMemoryUsage                       0             0
+ jdk.NativeMemoryUsageTotal                  0             0
+ jdk.FileRead                                0             0
+ jdk.DumpReason                              0             0
+ jdk.DataLoss                                0             0
+ jdk.FileWrite                               0             0
+ jdk.JavaExceptionThrow                      0             0
+ jdk.ExceptionStatistics                     0             0
+ jdk.CPULoad                                 0             0
+ jdk.JavaErrorThrow                          0             0
+ jdk.ThreadContextSwitchRate                 0             0
+ jdk.CompilerQueueUtilization                0             0
+ jdk.NetworkUtilization                      0             0
+ jdk.JavaThreadStatistics                    0             0
+ jdk.ClassLoadingStatistics                  0             0
+ jdk.Deserialization                         0             0
+ jdk.SymbolTableStatistics                   0             0
+ jdk.StringTableStatistics                   0             0
+ jdk.ProcessStart                            0             0
+ jdk.SecurityPropertyModification            0             0
+ jdk.TLSHandshake                            0             0
+ jdk.ThreadDump                              0             0
+ jdk.VirtualThreadStart                      0             0
+ jdk.CompilerStatistics                      0             0
+ jdk.VirtualThreadEnd                        0             0
+ jdk.VirtualThreadPinned                     0             0
+ jdk.VirtualThreadSubmitFailed               0             0
+ jdk.X509Certificate                         0             0
+ jdk.X509Validation                          0             0
+ io.netty.ReallocateBuffer                   0             0
+ jdk.ObjectCount                             0             0
+ jdk.DirectBufferStatistics                  0             0
+ jdk.G1HeapRegionInformation                 0             0
+ jdk.ZYoungGarbageCollection                 0             0
+ jdk.ZOldGarbageCollection                   0             0
+ jdk.ZAllocationStall                        0             0
+ jdk.ZPageAllocation                         0             0
+ jdk.ZRelocationSet                          0             0
+ jdk.ZRelocationSetGroup                     0             0
+ jdk.ZStatisticsCounter                      0             0
+ jdk.ZStatisticsSampler                      0             0
+ jdk.ZThreadPhase                            0             0
+ jdk.ZUncommit                               0             0
+ jdk.ZUnmap                                  0             0
+ jdk.ShenandoahHeapRegionStateChange         0             0
+ jdk.ShenandoahHeapRegionInformation         0             0
+ jdk.Flush                                   0             0
+ jdk.HeapDump                                0             0
+ jdk.GCLocker                                0             0
+ jdk.JavaAgent                               0             0
+ jdk.NativeAgent                             0             0
+ jdk.ContainerConfiguration                  0             0
+ jdk.ContainerCPUUsage                       0             0
+ jdk.ContainerCPUThrottling                  0             0
+ jdk.ContainerMemoryUsage                    0             0
+ jdk.ContainerIOUsage                        0             0
+ io.netty.FreeBuffer                         0             0
+ io.netty.AllocateChunk                      0             0
+
+===== GC =====
+
+
+                                                                                                    Garbage Collections
+
+Start    GC ID Type                                                                                                                                                              Heap Before GC Heap After GC Longest Pause
+-------- ----- ----------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------- ------------- -------------
+17:50:24   858 Young Garbage Collection                                                                                                                                                209,6 MB       59,5 MB       2,72 ms
+17:50:25   859 Young Garbage Collection                                                                                                                                                210,5 MB       58,6 MB       2,77 ms
+17:50:25   860 Young Garbage Collection                                                                                                                                                209,6 MB       58,4 MB       2,84 ms
+17:50:25   861 Young Garbage Collection                                                                                                                                                210,4 MB       58,4 MB       2,21 ms
+17:50:25   862 Young Garbage Collection                                                                                                                                                210,4 MB       58,5 MB       2,58 ms
+17:50:26   863 Young Garbage Collection                                                                                                                                                210,5 MB       58,5 MB       3,05 ms
+17:50:26   864 Young Garbage Collection                                                                                                                                                210,5 MB       58,6 MB       2,59 ms
+17:50:26   865 Young Garbage Collection                                                                                                                                                210,6 MB       58,6 MB       2,84 ms
+17:50:26   866 Young Garbage Collection                                                                                                                                                210,6 MB       58,6 MB       2,83 ms
+17:50:26   867 Young Garbage Collection                                                                                                                                                209,6 MB       58,6 MB       2,28 ms
+17:50:26   868 Young Garbage Collection                                                                                                                                                210,6 MB       58,6 MB       2,51 ms
+17:50:26   869 Young Garbage Collection                                                                                                                                                210,6 MB       58,6 MB       2,86 ms
+17:50:27   870 Young Garbage Collection                                                                                                                                                209,6 MB       58,6 MB       2,33 ms
+17:50:27   871 Young Garbage Collection                                                                                                                                                209,6 MB       58,7 MB       2,45 ms
+17:50:27   872 Young Garbage Collection                                                                                                                                                209,7 MB       58,6 MB       2,08 ms
+17:50:27   873 Young Garbage Collection                                                                                                                                                210,6 MB       58,7 MB       2,28 ms
+17:50:27   874 Young Garbage Collection                                                                                                                                                210,7 MB       58,7 MB       2,19 ms
+17:50:27   875 Young Garbage Collection                                                                                                                                                210,7 MB       58,7 MB       1,81 ms
+17:50:27   876 Young Garbage Collection                                                                                                                                                210,7 MB       58,7 MB       1,77 ms
+17:50:27   877 Young Garbage Collection                                                                                                                                                210,7 MB       58,7 MB       1,93 ms
+17:50:27   878 Young Garbage Collection                                                                                                                                                210,7 MB       58,7 MB       2,16 ms
+17:50:27   879 Young Garbage Collection                                                                                                                                                210,7 MB       58,8 MB       1,86 ms
+17:50:27   880 Young Garbage Collection                                                                                                                                                210,8 MB       58,8 MB       1,94 ms
+17:50:27   881 Young Garbage Collection                                                                                                                                                210,8 MB       58,8 MB       1,71 ms
+17:50:27   882 Young Garbage Collection                                                                                                                                                210,8 MB       59,0 MB       2,18 ms
+17:50:27   883 Young Garbage Collection                                                                                                                                                211,0 MB       58,8 MB       1,80 ms
+17:50:28   884 Young Garbage Collection                                                                                                                                                210,8 MB       58,9 MB       2,13 ms
+17:50:28   885 Young Garbage Collection                                                                                                                                                210,9 MB       58,9 MB       1,96 ms
+17:50:28   886 Young Garbage Collection                                                                                                                                                210,9 MB       58,9 MB       2,09 ms
+17:50:28   887 Young Garbage Collection                                                                                                                                                210,9 MB       58,8 MB       1,82 ms
+17:50:28   888 Young Garbage Collection                                                                                                                                                210,8 MB       58,8 MB       1,91 ms
+17:50:28   889 Young Garbage Collection                                                                                                                                                210,8 MB       59,0 MB       2,28 ms
+17:50:28   890 Young Garbage Collection                                                                                                                                                211,0 MB       58,9 MB       1,64 ms
+17:50:28   891 Young Garbage Collection                                                                                                                                                210,9 MB       58,9 MB       2,08 ms
+17:50:28   892 Young Garbage Collection                                                                                                                                                210,9 MB       59,0 MB       1,94 ms
+17:50:28   893 Young Garbage Collection                                                                                                                                                211,0 MB       59,0 MB       1,95 ms
+17:50:28   894 Young Garbage Collection                                                                                                                                                211,0 MB       59,1 MB       2,01 ms
+17:50:28   895 Young Garbage Collection                                                                                                                                                211,1 MB       58,9 MB       1,93 ms
+17:50:28   896 Young Garbage Collection                                                                                                                                                210,9 MB       59,0 MB       2,18 ms
+17:50:28   897 Young Garbage Collection                                                                                                                                                211,0 MB       59,0 MB       1,83 ms
+17:50:28   898 Young Garbage Collection                                                                                                                                                211,0 MB       59,1 MB       2,03 ms
+17:50:29   899 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,93 ms
+17:50:29   900 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,05 ms
+17:50:29   901 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,08 ms
+17:50:29   902 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,98 ms
+17:50:29   903 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,22 ms
+17:50:29   904 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,16 ms
+17:50:29   905 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,16 ms
+17:50:29   906 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,21 ms
+17:50:29   907 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,29 ms
+17:50:29   908 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,85 ms
+17:50:29   909 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,86 ms
+17:50:29   910 Young Garbage Collection                                                                                                                                                211,1 MB       59,0 MB       1,93 ms
+17:50:29   911 Young Garbage Collection                                                                                                                                                210,0 MB       59,1 MB       2,15 ms
+17:50:29   912 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,85 ms
+17:50:29   913 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,96 ms
+17:50:30   914 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,12 ms
+17:50:30   915 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,16 ms
+17:50:30   916 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,09 ms
+17:50:30   917 Young Garbage Collection                                                                                                                                                211,2 MB       59,0 MB       1,74 ms
+17:50:30   918 Young Garbage Collection                                                                                                                                                211,0 MB       59,1 MB       2,25 ms
+17:50:30   919 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,25 ms
+17:50:30   920 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       1,98 ms
+17:50:30   921 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,17 ms
+17:50:30   922 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,13 ms
+17:50:30   923 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,97 ms
+17:50:30   924 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,36 ms
+17:50:30   925 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,05 ms
+17:50:30   926 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       2,02 ms
+17:50:30   927 Young Garbage Collection                                                                                                                                                211,1 MB       59,3 MB       2,41 ms
+17:50:30   928 Young Garbage Collection                                                                                                                                                210,3 MB       59,2 MB       1,98 ms
+17:50:31   929 Young Garbage Collection                                                                                                                                                211,2 MB       59,0 MB       1,71 ms
+17:50:31   930 Young Garbage Collection                                                                                                                                                211,0 MB       59,0 MB       2,16 ms
+17:50:31   931 Young Garbage Collection                                                                                                                                                211,0 MB       59,0 MB       2,26 ms
+17:50:31   932 Young Garbage Collection                                                                                                                                                211,0 MB       59,2 MB       2,58 ms
+17:50:31   933 Young Garbage Collection                                                                                                                                                210,2 MB       59,1 MB       1,91 ms
+17:50:31   934 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,08 ms
+17:50:31   935 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       2,03 ms
+17:50:31   936 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,11 ms
+17:50:31   937 Young Garbage Collection                                                                                                                                                211,1 MB       59,0 MB       2,08 ms
+17:50:31   938 Young Garbage Collection                                                                                                                                                210,0 MB       59,2 MB       2,35 ms
+17:50:31   939 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       1,96 ms
+17:50:31   940 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,29 ms
+17:50:31   941 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,09 ms
+17:50:31   942 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,07 ms
+17:50:31   943 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       1,95 ms
+17:50:32   944 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,90 ms
+17:50:32   945 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,14 ms
+17:50:32   946 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,21 ms
+17:50:32   947 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       1,94 ms
+17:50:32   948 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,11 ms
+17:50:32   949 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,34 ms
+17:50:32   950 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,39 ms
+17:50:32   951 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,42 ms
+17:50:32   952 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,10 ms
+17:50:32   953 Young Garbage Collection                                                                                                                                                210,2 MB       59,0 MB       2,10 ms
+17:50:32   954 Young Garbage Collection                                                                                                                                                211,0 MB       59,2 MB       2,59 ms
+17:50:32   955 Young Garbage Collection                                                                                                                                                210,2 MB       59,1 MB       2,30 ms
+17:50:32   956 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       12,1 ms
+17:50:32   957 Young Garbage Collection                                                                                                                                                210,2 MB       59,2 MB       2,13 ms
+17:50:32   958 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       2,55 ms
+17:50:33   959 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,27 ms
+17:50:33   960 Young Garbage Collection                                                                                                                                                210,1 MB       59,2 MB       2,25 ms
+17:50:33   961 Young Garbage Collection                                                                                                                                                210,2 MB       59,1 MB       2,03 ms
+17:50:33   962 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,06 ms
+17:50:33   963 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,11 ms
+17:50:33   964 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,21 ms
+17:50:33   965 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       2,14 ms
+17:50:33   966 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,20 ms
+17:50:33   967 Young Garbage Collection                                                                                                                                                210,2 MB       59,2 MB       2,21 ms
+17:50:33   968 Young Garbage Collection                                                                                                                                                210,2 MB       59,1 MB       2,01 ms
+17:50:33   969 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,48 ms
+17:50:33   970 Young Garbage Collection                                                                                                                                                210,2 MB       59,1 MB       2,13 ms
+17:50:33   971 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,98 ms
+17:50:33   972 Young Garbage Collection                                                                                                                                                211,1 MB       59,1 MB       1,86 ms
+17:50:34   973 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,18 ms
+17:50:34   974 Young Garbage Collection                                                                                                                                                211,2 MB       59,1 MB       2,38 ms
+17:50:34   975 Young Garbage Collection                                                                                                                                                211,1 MB       59,2 MB       2,29 ms
+17:50:34   976 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,08 ms
+17:50:34   977 Young Garbage Collection                                                                                                                                                211,2 MB       59,3 MB       2,00 ms
+17:50:34   978 Young Garbage Collection                                                                                                                                                211,3 MB       59,2 MB       1,90 ms
+17:50:34   979 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,21 ms
+17:50:34   980 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,32 ms
+17:50:34   981 Young Garbage Collection                                                                                                                                                211,2 MB       59,2 MB       2,59 ms
+17:50:34   982 Young Garbage Collection                                                                                                                                                211,2 MB       59,3 MB       2,04 ms
+17:50:34   983 Young Garbage Collection                                                                                                                                                211,3 MB       59,2 MB       2,11 ms
+17:50:34   984 Young Garbage Collection                                                                                                                                                211,2 MB       59,3 MB       2,57 ms
+17:50:34   985 Young Garbage Collection                                                                                                                                                210,3 MB       59,3 MB       2,45 ms
+17:50:34   986 Young Garbage Collection                                                                                                                                                211,3 MB       59,4 MB       2,14 ms
+17:50:35   987 Young Garbage Collection                                                                                                                                                211,4 MB       59,4 MB       2,43 ms
+17:50:35   988 Young Garbage Collection                                                                                                                                                211,4 MB       59,3 MB       2,24 ms
+17:50:35   989 Young Garbage Collection                                                                                                                                                211,3 MB       59,3 MB       2,20 ms
+17:50:35   990 Young Garbage Collection                                                                                                                                                211,3 MB       59,4 MB       2,54 ms
+17:50:35   991 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,14 ms
+17:50:35   992 Young Garbage Collection                                                                                                                                                210,5 MB       59,4 MB       2,48 ms
+17:50:35   993 Young Garbage Collection                                                                                                                                                211,4 MB       59,4 MB       2,29 ms
+17:50:35   994 Young Garbage Collection                                                                                                                                                211,4 MB       59,3 MB       2,31 ms
+17:50:35   995 Young Garbage Collection                                                                                                                                                211,3 MB       59,4 MB       2,29 ms
+17:50:35   996 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,33 ms
+17:50:35   997 Young Garbage Collection                                                                                                                                                211,5 MB       59,4 MB       2,08 ms
+17:50:35   998 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,20 ms
+17:50:35   999 Young Garbage Collection                                                                                                                                                210,5 MB       59,4 MB       2,15 ms
+17:50:35 1�000 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,36 ms
+17:50:36 1�001 Young Garbage Collection                                                                                                                                                211,5 MB       59,4 MB       2,13 ms
+17:50:36 1�002 Young Garbage Collection                                                                                                                                                210,4 MB       59,5 MB       2,00 ms
+17:50:36 1�003 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,22 ms
+17:50:36 1�004 Young Garbage Collection                                                                                                                                                211,5 MB       59,4 MB       1,98 ms
+17:50:36 1�005 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,30 ms
+17:50:36 1�006 Young Garbage Collection                                                                                                                                                211,5 MB       59,4 MB       1,96 ms
+17:50:36 1�007 Young Garbage Collection                                                                                                                                                211,4 MB       59,4 MB       2,29 ms
+17:50:36 1�008 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,19 ms
+17:50:36 1�009 Young Garbage Collection                                                                                                                                                210,5 MB       59,5 MB       2,00 ms
+17:50:36 1�010 Young Garbage Collection                                                                                                                                                211,5 MB       59,6 MB       2,43 ms
+17:50:36 1�011 Young Garbage Collection                                                                                                                                                210,6 MB       59,5 MB       2,22 ms
+17:50:36 1�012 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,64 ms
+17:50:36 1�013 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,22 ms
+17:50:37 1�014 Young Garbage Collection                                                                                                                                                211,5 MB       59,4 MB       1,89 ms
+17:50:37 1�015 Young Garbage Collection                                                                                                                                                211,4 MB       59,5 MB       2,41 ms
+17:50:37 1�016 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,35 ms
+17:50:37 1�017 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,06 ms
+17:50:37 1�018 Young Garbage Collection                                                                                                                                                211,5 MB       59,6 MB       2,22 ms
+17:50:37 1�019 Young Garbage Collection                                                                                                                                                210,6 MB       59,6 MB       2,18 ms
+17:50:37 1�020 Young Garbage Collection                                                                                                                                                211,6 MB       59,7 MB       2,42 ms
+17:50:37 1�021 Young Garbage Collection                                                                                                                                                211,7 MB       59,6 MB       2,39 ms
+17:50:37 1�022 Young Garbage Collection                                                                                                                                                211,6 MB       59,5 MB       1,90 ms
+17:50:37 1�023 Young Garbage Collection                                                                                                                                                211,5 MB       59,5 MB       2,18 ms
+17:50:37 1�024 Young Garbage Collection                                                                                                                                                211,5 MB       59,6 MB       2,16 ms
+17:50:37 1�025 Young Garbage Collection                                                                                                                                                211,6 MB       59,6 MB       2,26 ms
+17:50:37 1�026 Young Garbage Collection                                                                                                                                                211,6 MB       59,5 MB       2,18 ms
+17:50:37 1�027 Young Garbage Collection                                                                                                                                                211,5 MB       59,6 MB       2,14 ms
+17:50:38 1�028 Young Garbage Collection                                                                                                                                                210,6 MB       59,6 MB       2,15 ms
+17:50:38 1�029 Young Garbage Collection                                                                                                                                                211,6 MB       59,7 MB       2,18 ms
+17:50:38 1�030 Young Garbage Collection                                                                                                                                                210,7 MB       59,6 MB       2,08 ms
+17:50:38 1�031 Young Garbage Collection                                                                                                                                                211,6 MB       59,7 MB       3,58 ms
+17:50:38 1�032 Young Garbage Collection                                                                                                                                                210,7 MB       59,6 MB       2,40 ms
+17:50:38 1�033 Young Garbage Collection                                                                                                                                                211,6 MB       59,6 MB       2,42 ms
+17:50:38 1�034 Young Garbage Collection                                                                                                                                                210,6 MB       59,5 MB       2,62 ms
+17:50:38 1�035 Young Garbage Collection                                                                                                                                                211,5 MB       59,6 MB       2,77 ms
+17:50:38 1�036 Young Garbage Collection                                                                                                                                                211,6 MB       59,7 MB       2,22 ms
+17:50:38 1�037 Young Garbage Collection                                                                                                                                                210,7 MB       59,7 MB       1,99 ms
+17:50:38 1�038 Young Garbage Collection                                                                                                                                                211,7 MB       59,6 MB       2,09 ms
+17:50:38 1�039 Young Garbage Collection                                                                                                                                                211,6 MB       59,6 MB       2,48 ms
+17:50:38 1�040 Young Garbage Collection                                                                                                                                                211,6 MB       59,6 MB       2,01 ms
+17:50:39 1�041 Young Garbage Collection                                                                                                                                                211,6 MB       59,5 MB       2,25 ms
+17:50:39 1�042 Young Garbage Collection                                                                                                                                                211,5 MB       59,7 MB       2,23 ms
+17:50:39 1�043 Young Garbage Collection                                                                                                                                                211,7 MB       59,6 MB       2,00 ms
+17:50:39 1�044 Young Garbage Collection                                                                                                                                                211,6 MB       59,8 MB       2,31 ms
+17:50:39 1�045 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       1,97 ms
+17:50:39 1�046 Young Garbage Collection                                                                                                                                                210,7 MB       59,6 MB       1,99 ms
+17:50:39 1�047 Young Garbage Collection                                                                                                                                                211,6 MB       59,8 MB       2,18 ms
+17:50:39 1�048 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,06 ms
+17:50:39 1�049 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,24 ms
+17:50:39 1�050 Young Garbage Collection                                                                                                                                                210,7 MB       59,8 MB       2,34 ms
+17:50:39 1�051 Young Garbage Collection                                                                                                                                                210,8 MB       59,9 MB       2,19 ms
+17:50:39 1�052 Young Garbage Collection                                                                                                                                                211,9 MB       59,7 MB       1,95 ms
+17:50:39 1�053 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,27 ms
+17:50:39 1�054 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,47 ms
+17:50:40 1�055 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,06 ms
+17:50:40 1�056 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       2,15 ms
+17:50:40 1�057 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,05 ms
+17:50:40 1�058 Young Garbage Collection                                                                                                                                                211,7 MB       59,6 MB       2,08 ms
+17:50:40 1�059 Young Garbage Collection                                                                                                                                                211,6 MB       59,8 MB       2,12 ms
+17:50:40 1�060 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,36 ms
+17:50:40 1�061 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,05 ms
+17:50:40 1�062 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,43 ms
+17:50:40 1�063 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,25 ms
+17:50:40 1�064 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,31 ms
+17:50:40 1�065 Young Garbage Collection                                                                                                                                                210,8 MB       59,8 MB       2,05 ms
+17:50:40 1�066 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,30 ms
+17:50:40 1�067 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,00 ms
+17:50:40 1�068 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,12 ms
+17:50:40 1�069 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       1,99 ms
+17:50:41 1�070 Young Garbage Collection                                                                                                                                                210,7 MB       59,7 MB       2,07 ms
+17:50:41 1�071 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,12 ms
+17:50:41 1�072 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,05 ms
+17:50:41 1�073 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,16 ms
+17:50:41 1�074 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,40 ms
+17:50:41 1�075 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       2,10 ms
+17:50:41 1�076 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,27 ms
+17:50:41 1�077 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,09 ms
+17:50:41 1�078 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,15 ms
+17:50:41 1�079 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,11 ms
+17:50:41 1�080 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,71 ms
+17:50:41 1�081 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,18 ms
+17:50:41 1�082 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       2,06 ms
+17:50:42 1�083 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,23 ms
+17:50:42 1�084 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       2,05 ms
+17:50:42 1�085 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,28 ms
+17:50:42 1�086 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,39 ms
+17:50:42 1�087 Young Garbage Collection                                                                                                                                                211,7 MB       59,6 MB       1,95 ms
+17:50:42 1�088 Young Garbage Collection                                                                                                                                                211,6 MB       59,7 MB       2,55 ms
+17:50:42 1�089 Young Garbage Collection                                                                                                                                                210,7 MB       59,9 MB       1,98 ms
+17:50:42 1�090 Young Garbage Collection                                                                                                                                                211,9 MB       59,8 MB       2,34 ms
+17:50:42 1�091 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,19 ms
+17:50:42 1�092 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,34 ms
+17:50:42 1�093 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       1,95 ms
+17:50:42 1�094 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,40 ms
+17:50:42 1�095 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,35 ms
+17:50:42 1�096 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,03 ms
+17:50:43 1�097 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       2,36 ms
+17:50:43 1�098 Young Garbage Collection                                                                                                                                                211,7 MB       59,7 MB       1,96 ms
+17:50:43 1�099 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,35 ms
+17:50:43 1�100 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,17 ms
+17:50:43 1�101 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,16 ms
+17:50:43 1�102 Young Garbage Collection                                                                                                                                                210,8 MB       59,7 MB       2,21 ms
+17:50:43 1�103 Young Garbage Collection                                                                                                                                                211,7 MB       59,8 MB       2,13 ms
+17:50:43 1�104 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,14 ms
+17:50:43 1�105 Young Garbage Collection                                                                                                                                                211,7 MB       59,9 MB       2,09 ms
+17:50:43 1�106 Young Garbage Collection                                                                                                                                                211,9 MB       59,8 MB       2,55 ms
+17:50:43 1�107 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,14 ms
+17:50:43 1�108 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,04 ms
+17:50:43 1�109 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,23 ms
+17:50:43 1�110 Young Garbage Collection                                                                                                                                                211,8 MB       59,7 MB       2,00 ms
+17:50:43 1�111 Young Garbage Collection                                                                                                                                                211,7 MB       59,9 MB       2,38 ms
+17:50:44 1�112 Young Garbage Collection                                                                                                                                                211,9 MB       59,8 MB       2,14 ms
+17:50:44 1�113 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,43 ms
+17:50:44 1�114 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,36 ms
+17:50:44 1�115 Young Garbage Collection                                                                                                                                                211,8 MB       59,9 MB       2,47 ms
+17:50:44 1�116 Young Garbage Collection                                                                                                                                                211,9 MB       59,8 MB       2,18 ms
+17:50:44 1�117 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,18 ms
+17:50:44 1�118 Young Garbage Collection                                                                                                                                                210,8 MB       59,8 MB       2,33 ms
+17:50:44 1�119 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,28 ms
+17:50:44 1�120 Young Garbage Collection                                                                                                                                                211,8 MB       59,9 MB       2,27 ms
+17:50:44 1�121 Young Garbage Collection                                                                                                                                                211,9 MB       60,0 MB       2,21 ms
+17:50:44 1�122 Young Garbage Collection                                                                                                                                                212,0 MB       59,8 MB       2,28 ms
+17:50:44 1�123 Young Garbage Collection                                                                                                                                                211,8 MB       59,8 MB       2,21 ms
+17:50:44 1�124 Young Garbage Collection                                                                                                                                                211,8 MB       59,9 MB       2,67 ms
+17:50:44 1�125 Young Garbage Collection                                                                                                                                                211,9 MB       59,8 MB       2,21 ms
+17:50:45 1�126 Young Garbage Collection                                                                                                                                                211,8 MB       60,0 MB       2,14 ms
+17:50:45 1�127 Young Garbage Collection                                                                                                                                                212,0 MB       59,9 MB       12,7 ms
+17:50:45 1�128 Young Garbage Collection                                                                                                                                                210,9 MB       60,0 MB       2,10 ms
+17:50:45 1�129 Young Garbage Collection                                                                                                                                                212,0 MB       60,0 MB       2,18 ms
+17:50:45 1�130 Young Garbage Collection                                                                                                                                                212,0 MB       60,0 MB       2,34 ms
+17:50:45 1�131 Young Garbage Collection                                                                                                                                                212,0 MB       59,9 MB       2,04 ms
+17:50:45 1�132 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       2,16 ms
+17:50:45 1�133 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       2,36 ms
+17:50:45 1�134 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       2,62 ms
+17:50:45 1�135 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       2,40 ms
+17:50:45 1�136 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       2,54 ms
+17:50:45 1�137 Young Garbage Collection                                                                                                                                                211,9 MB       59,9 MB       1,91 ms
+17:50:45 1�138 Young Garbage Collection                                                                                                                                                211,9 MB       60,1 MB       2,31 ms
+17:50:45 1�139 Young Garbage Collection                                                                                                                                                212,1 MB       59,9 MB       2,33 ms
+17:50:45 1�140 Young Garbage Collection                                                                                                                                                211,9 MB       60,2 MB       2,22 ms
+17:50:46 1�141 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       2,34 ms
+17:50:46 1�142 Young Garbage Collection                                                                                                                                                211,1 MB       60,0 MB       2,18 ms
+17:50:46 1�143 Young Garbage Collection                                                                                                                                                212,0 MB       60,1 MB       1,94 ms
+17:50:46 1�144 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       1,88 ms
+17:50:46 1�145 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       2,10 ms
+17:50:46 1�146 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       2,11 ms
+17:50:46 1�147 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       2,00 ms
+17:50:46 1�148 Young Garbage Collection                                                                                                                                                211,1 MB       60,1 MB       2,32 ms
+17:50:46 1�149 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       2,06 ms
+17:50:46 1�150 Young Garbage Collection                                                                                                                                                211,1 MB       60,2 MB       2,24 ms
+17:50:46 1�151 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       2,06 ms
+17:50:46 1�152 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       1,83 ms
+17:50:46 1�153 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       1,92 ms
+17:50:46 1�154 Young Garbage Collection                                                                                                                                                212,1 MB       60,0 MB       2,22 ms
+17:50:46 1�155 Young Garbage Collection                                                                                                                                                212,0 MB       60,3 MB       2,18 ms
+17:50:47 1�156 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       1,93 ms
+17:50:47 1�157 Young Garbage Collection                                                                                                                                                212,2 MB       60,2 MB       2,23 ms
+17:50:47 1�158 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       2,21 ms
+17:50:47 1�159 Young Garbage Collection                                                                                                                                                212,1 MB       60,2 MB       1,95 ms
+17:50:47 1�160 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       1,94 ms
+17:50:47 1�161 Young Garbage Collection                                                                                                                                                212,1 MB       60,1 MB       1,86 ms
+17:50:47 1�162 Young Garbage Collection                                                                                                                                                212,1 MB       60,2 MB       2,24 ms
+17:50:47 1�163 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,24 ms
+17:50:47 1�164 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       2,27 ms
+17:50:47 1�165 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       2,26 ms
+17:50:47 1�166 Young Garbage Collection                                                                                                                                                212,1 MB       60,2 MB       2,17 ms
+17:50:47 1�167 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       12,9 ms
+17:50:47 1�168 Young Garbage Collection                                                                                                                                                212,1 MB       60,2 MB       2,36 ms
+17:50:47 1�169 Young Garbage Collection                                                                                                                                                212,2 MB       60,2 MB       2,06 ms
+17:50:48 1�170 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,15 ms
+17:50:48 1�171 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       1,96 ms
+17:50:48 1�172 Young Garbage Collection                                                                                                                                                212,2 MB       60,1 MB       2,12 ms
+17:50:48 1�173 Young Garbage Collection                                                                                                                                                212,1 MB       60,2 MB       2,13 ms
+17:50:48 1�174 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,27 ms
+17:50:48 1�175 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       2,11 ms
+17:50:48 1�176 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,36 ms
+17:50:48 1�177 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,02 ms
+17:50:48 1�178 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,30 ms
+17:50:48 1�179 Young Garbage Collection                                                                                                                                                211,3 MB       60,3 MB       2,11 ms
+17:50:48 1�180 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,47 ms
+17:50:48 1�181 Young Garbage Collection                                                                                                                                                212,3 MB       60,1 MB       2,22 ms
+17:50:48 1�182 Young Garbage Collection                                                                                                                                                212,1 MB       60,3 MB       2,21 ms
+17:50:48 1�183 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       2,26 ms
+17:50:48 1�184 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,15 ms
+17:50:49 1�185 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,39 ms
+17:50:49 1�186 Young Garbage Collection                                                                                                                                                211,3 MB       60,2 MB       2,09 ms
+17:50:49 1�187 Young Garbage Collection                                                                                                                                                212,2 MB       60,2 MB       2,07 ms
+17:50:49 1�188 Young Garbage Collection                                                                                                                                                212,2 MB       60,2 MB       2,18 ms
+17:50:49 1�189 Young Garbage Collection                                                                                                                                                212,2 MB       60,2 MB       2,09 ms
+17:50:49 1�190 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,00 ms
+17:50:49 1�191 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,16 ms
+17:50:49 1�192 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,67 ms
+17:50:49 1�193 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,20 ms
+17:50:49 1�194 Young Garbage Collection                                                                                                                                                212,3 MB       60,5 MB       2,19 ms
+17:50:49 1�195 Young Garbage Collection                                                                                                                                                212,5 MB       60,3 MB       2,17 ms
+17:50:49 1�196 Young Garbage Collection                                                                                                                                                212,3 MB       60,2 MB       2,09 ms
+17:50:49 1�197 Young Garbage Collection                                                                                                                                                212,2 MB       60,4 MB       2,33 ms
+17:50:49 1�198 Young Garbage Collection                                                                                                                                                212,4 MB       60,2 MB       1,86 ms
+17:50:50 1�199 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,22 ms
+17:50:50 1�200 Young Garbage Collection                                                                                                                                                211,3 MB       60,4 MB       2,15 ms
+17:50:50 1�201 Young Garbage Collection                                                                                                                                                212,4 MB       60,2 MB       1,97 ms
+17:50:50 1�202 Young Garbage Collection                                                                                                                                                211,2 MB       60,3 MB       1,90 ms
+17:50:50 1�203 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,11 ms
+17:50:50 1�204 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,10 ms
+17:50:50 1�205 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,16 ms
+17:50:50 1�206 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,38 ms
+17:50:50 1�207 Young Garbage Collection                                                                                                                                                211,4 MB       60,4 MB       2,27 ms
+17:50:50 1�208 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,27 ms
+17:50:50 1�209 Young Garbage Collection                                                                                                                                                211,4 MB       60,4 MB       2,03 ms
+17:50:50 1�210 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       1,96 ms
+17:50:50 1�211 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,13 ms
+17:50:50 1�212 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,47 ms
+17:50:50 1�213 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,34 ms
+17:50:51 1�214 Young Garbage Collection                                                                                                                                                211,4 MB       60,5 MB       2,12 ms
+17:50:51 1�215 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       2,15 ms
+17:50:51 1�216 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,31 ms
+17:50:51 1�217 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       2,34 ms
+17:50:51 1�218 Young Garbage Collection                                                                                                                                                212,3 MB       60,5 MB       3,03 ms
+17:50:51 1�219 Young Garbage Collection                                                                                                                                                212,5 MB       60,3 MB       2,05 ms
+17:50:51 1�220 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,28 ms
+17:50:51 1�221 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,39 ms
+17:50:51 1�222 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,16 ms
+17:50:51 1�223 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       2,07 ms
+17:50:51 1�224 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,28 ms
+17:50:51 1�225 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       1,96 ms
+17:50:51 1�226 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,34 ms
+17:50:51 1�227 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,21 ms
+17:50:51 1�228 Young Garbage Collection                                                                                                                                                212,4 MB       60,5 MB       2,24 ms
+17:50:52 1�229 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       1,86 ms
+17:50:52 1�230 Young Garbage Collection                                                                                                                                                212,4 MB       60,5 MB       2,22 ms
+17:50:52 1�231 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       2,25 ms
+17:50:52 1�232 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,31 ms
+17:50:52 1�233 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,35 ms
+17:50:52 1�234 Young Garbage Collection                                                                                                                                                211,4 MB       60,3 MB       2,48 ms
+17:50:52 1�235 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,57 ms
+17:50:52 1�236 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,25 ms
+17:50:52 1�237 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,14 ms
+17:50:52 1�238 Young Garbage Collection                                                                                                                                                212,4 MB       60,5 MB       2,43 ms
+17:50:52 1�239 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       2,26 ms
+17:50:52 1�240 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,20 ms
+17:50:52 1�241 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       2,09 ms
+17:50:52 1�242 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,30 ms
+17:50:53 1�243 Young Garbage Collection                                                                                                                                                212,3 MB       60,5 MB       2,37 ms
+17:50:53 1�244 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       2,26 ms
+17:50:53 1�245 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,44 ms
+17:50:53 1�246 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,23 ms
+17:50:53 1�247 Young Garbage Collection                                                                                                                                                212,4 MB       60,2 MB       1,92 ms
+17:50:53 1�248 Young Garbage Collection                                                                                                                                                212,2 MB       60,3 MB       2,35 ms
+17:50:53 1�249 Young Garbage Collection                                                                                                                                                212,3 MB       60,3 MB       2,17 ms
+17:50:53 1�250 Young Garbage Collection                                                                                                                                                212,3 MB       60,4 MB       2,11 ms
+17:50:53 1�251 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,18 ms
+17:50:53 1�252 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,14 ms
+17:50:53 1�253 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,09 ms
+17:50:53 1�254 Young Garbage Collection                                                                                                                                                212,4 MB       60,5 MB       2,19 ms
+17:50:53 1�255 Young Garbage Collection                                                                                                                                                211,5 MB       60,4 MB       2,01 ms
+17:50:53 1�256 Young Garbage Collection                                                                                                                                                212,4 MB       60,4 MB       2,45 ms
+17:50:54 1�257 Young Garbage Collection                                                                                                                                                212,4 MB       60,5 MB       2,32 ms
+17:50:54 1�258 Young Garbage Collection                                                                                                                                                212,5 MB       60,4 MB       1,99 ms
+17:50:54 1�259 Young Garbage Collection                                                                                                                                                212,4 MB       60,3 MB       2,16 ms
+
+===== GC PAUSES =====
+
+
+GC Pauses
+---------
+
+Total Pause Time: 914 ms
+
+Number of Pauses: 402
+
+Minimum Pause Time: 1,64 ms
+
+Median Pause Time: 2,18 ms
+
+Average Pause Time: 2,27 ms
+
+P90 Pause Time: 2,48 ms
+
+P95 Pause Time: 2,59 ms
+
+P99 Pause Time: 4,10 ms
+
+P99.9% Pause Time: 12,9 ms
+
+Maximum Pause Time: 12,9 ms
+
+===== ALLOCATION BY CLASS =====
+
+
+                                                                                                    Allocation by Class
+
+Object Type                                                                                                                                                                                             Allocation Pressure
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+byte[]                                                                                                                                                                                                                8,13%
+java.lang.Object[]                                                                                                                                                                                                    7,72%
+java.time.Instant                                                                                                                                                                                                     6,32%
+java.util.HashMap$Node                                                                                                                                                                                                4,80%
+org.hibernate.engine.internal.EntityEntryImpl                                                                                                                                                                         4,49%
+java.util.HashMap$Node[]                                                                                                                                                                                              4,47%
+com.example.Parser.model.Vacancy                                                                                                                                                                                      4,11%
+java.util.LinkedHashMap                                                                                                                                                                                               3,87%
+java.lang.String                                                                                                                                                                                                      3,54%
+java.util.concurrent.ConcurrentHashMap                                                                                                                                                                                3,33%
+java.nio.HeapCharBuffer                                                                                                                                                                                               3,30%
+org.springframework.core.ResolvableType$DefaultVariableResolver                                                                                                                                                       3,28%
+org.springframework.http.server.observation.ServerRequestObservationContext                                                                                                                                           3,19%
+org.springframework.web.context.request.ServletRequestAttributes                                                                                                                                                      3,17%
+java.lang.annotation.Annotation[]                                                                                                                                                                                     3,15%
+org.springframework.web.servlet.support.ExtendedServletRequestDataBinder                                                                                                                                              3,11%
+org.springframework.web.util.pattern.PathPattern$MatchingContext                                                                                                                                                      3,08%
+java.util.concurrent.ConcurrentHashMap$Node[]                                                                                                                                                                         3,07%
+java.lang.ThreadLocal$ThreadLocalMap$Entry                                                                                                                                                                            3,01%
+org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorImpl                                                                                                                  2,80%
+org.hibernate.engine.internal.StatefulPersistenceContext$EntityHolderImpl                                                                                                                                             1,21%
+org.hibernate.engine.internal.EntityEntryContext$ManagedEntityImpl                                                                                                                                                    1,04%
+org.hibernate.engine.spi.EntityKey                                                                                                                                                                                    0,88%
+java.lang.Long                                                                                                                                                                                                        0,75%
+java.util.HashMap                                                                                                                                                                                                     0,65%
+
+===== ALLOCATION BY SITE =====
+
+
+                                                                                                               Allocation by Site
+
+Method                                                                                                                                                                                                                      Allocation Pressure
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.time.Instant.create(long, int)                                                                                                                                                                                                       6,32%
+java.lang.invoke.DirectMethodHandle.allocateInstance(Object)                                                                                                                                                                              4,91%
+java.util.HashMap.newNode(int, Object, Object, HashMap$Node)                                                                                                                                                                              4,80%
+org.hibernate.engine.internal.StatefulPersistenceContext.addEntry(Object, Status, Object[], Object, Object, Object, LockMode, boolean, EntityPersister, boolean)                                                                          4,49%
+java.util.HashMap.resize()                                                                                                                                                                                                                4,47%
+jdk.internal.misc.Unsafe.allocateUninitializedArray(Class, int)                                                                                                                                                                           3,77%
+java.nio.CharBuffer.allocate(int)                                                                                                                                                                                                         3,30%
+org.springframework.core.ResolvableType.asVariableResolver()                                                                                                                                                                              3,28%
+java.util.HashSet.<init>(int, float, boolean)                                                                                                                                                                                             3,28%
+java.lang.AbstractStringBuilder.<init>(String)                                                                                                                                                                                            3,23%
+io.micrometer.observation.Observation$Context.<init>()                                                                                                                                                                                    3,21%
+org.springframework.web.filter.ServerHttpObservationFilter.createOrFetchObservation(HttpServletRequest, HttpServletResponse)                                                                                                              3,19%
+org.springframework.web.servlet.FrameworkServlet.buildRequestAttributes(HttpServletRequest, HttpServletResponse, RequestAttributes)                                                                                                       3,17%
+org.springframework.core.annotation.AnnotatedElementAdapter.getAnnotations()                                                                                                                                                              3,13%
+org.springframework.web.servlet.mvc.method.annotation.ServletRequestDataBinderFactory.createBinderInstance(Object, String, NativeWebRequest)                                                                                              3,11%
+java.util.concurrent.ConcurrentHashMap.initTable()                                                                                                                                                                                        3,07%
+java.lang.StringLatin1.toLowerCase(String, byte[], Locale)                                                                                                                                                                                3,05%
+java.lang.ThreadLocal$ThreadLocalMap.set(ThreadLocal, Object)                                                                                                                                                                             3,01%
+org.springframework.web.util.pattern.PathPattern.matchAndExtract(PathContainer)                                                                                                                                                           2,90%
+java.util.ArrayList.<init>(int)                                                                                                                                                                                                           2,89%
+org.hibernate.resource.transaction.backend.jdbc.internal.JdbcResourceLocalTransactionCoordinatorBuilderImpl.buildTransactionCoordinator(TransactionCoordinatorOwner, TransactionCoordinatorBuilder$Options)                               2,80%
+org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl$EntityInitializerData)                                                                                         1,41%
+org.hibernate.engine.internal.StatefulPersistenceContext.getOrInitializeNewHolder()                                                                                                                                                       1,21%
+java.util.IdentityHashMap.resize(int)                                                                                                                                                                                                     1,04%
+org.hibernate.engine.internal.EntityEntryContext.addEntityEntry(Object, EntityEntry)                                                                                                                                                      1,04%
+
+===== ALLOCATION BY THREAD =====
+
+
+                                                                                                    Allocation by Thread
+
+Thread                                                                                                                                                                                                  Allocation Pressure
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+http-nio-8080-exec-1                                                                                                                                                                                                  4,75%
+http-nio-8080-exec-6                                                                                                                                                                                                  4,74%
+http-nio-8080-exec-7                                                                                                                                                                                                  4,70%
+http-nio-8080-exec-5                                                                                                                                                                                                  4,70%
+http-nio-8080-exec-4                                                                                                                                                                                                  4,67%
+http-nio-8080-exec-2                                                                                                                                                                                                  4,61%
+http-nio-8080-exec-3                                                                                                                                                                                                  4,57%
+http-nio-8080-exec-8                                                                                                                                                                                                  4,56%
+http-nio-8080-exec-9                                                                                                                                                                                                  4,54%
+http-nio-8080-exec-10                                                                                                                                                                                                 4,50%
+http-nio-8080-exec-12                                                                                                                                                                                                 4,49%
+http-nio-8080-exec-14                                                                                                                                                                                                 4,46%
+http-nio-8080-exec-15                                                                                                                                                                                                 4,45%
+http-nio-8080-exec-13                                                                                                                                                                                                 4,42%
+http-nio-8080-exec-11                                                                                                                                                                                                 4,34%
+http-nio-8080-exec-20                                                                                                                                                                                                 4,30%
+http-nio-8080-exec-17                                                                                                                                                                                                 4,26%
+http-nio-8080-exec-21                                                                                                                                                                                                 4,25%
+http-nio-8080-exec-16                                                                                                                                                                                                 4,25%
+http-nio-8080-exec-18                                                                                                                                                                                                 4,21%
+http-nio-8080-exec-19                                                                                                                                                                                                 4,14%
+http-nio-8080-exec-22                                                                                                                                                                                                 3,90%
+http-nio-8080-exec-23                                                                                                                                                                                                 1,35%
+http-nio-8080-exec-24                                                                                                                                                                                                 0,74%
+http-nio-8080-Poller                                                                                                                                                                                                  0,06%
+
+===== MEMORY LEAKS BY CLASS =====
+
+
+                                                                                              Memory Leak Candidates by Class
+
+Alloc. Time Object Class                                                                                                                                                                              Object Age Heap Usage
+----------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------- ----------
+17:50:53    byte[]                                                                                                                                                                                        3,55 s    60,4 MB
+17:50:54    org.springframework.core.ResolvableType                                                                                                                                                       3,30 s    60,4 MB
+
+===== MEMORY LEAKS BY SITE =====
+
+
+                                                                                                         Memory Leak Candidates by Site
+
+Alloc. Time Application Method                                                                                                                                                                                            Object Age Heap Usage
+----------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------- ----------
+17:50:53    org.apache.tomcat.util.net.SocketBufferHandler.<init>(int, int, boolean)                                                                                                                                          3,55 s    60,4 MB
+17:50:54    org.springframework.core.ResolvableType.forType(Type, SerializableTypeWrapper$TypeProvider, ResolvableType$VariableResolver)                                                                                      3,30 s    60,4 MB
+
+===== HOT METHODS =====
+
+
+                                                                                            Java Methods that Executes the Most
+
+Method                                                                                                                                                                                                      Samples Percent
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------- -------
+tools.jackson.core.json.UTF8JsonGenerator._writeStringSegment2(String, int, int)                                                                                                                              1�297  19,67%
+java.lang.invoke.Invokers.checkCustomized(MethodHandle)                                                                                                                                                         420   6,37%
+tools.jackson.core.json.UTF8JsonGenerator._writeStringSegment(String, int, int)                                                                                                                                 374   5,67%
+tools.jackson.databind.ser.BeanPropertyWriter.serializeAsProperty(Object, JsonGenerator, SerializationContext)                                                                                                  200   3,03%
+java.util.concurrent.ConcurrentHashMap.get(Object)                                                                                                                                                              139   2,11%
+java.util.HashMap.getNode(Object)                                                                                                                                                                               138   2,09%
+tools.jackson.core.json.UTF8JsonGenerator.writeString(String)                                                                                                                                                   136   2,06%
+ch.qos.logback.classic.Logger.isInfoEnabled()                                                                                                                                                                   124   1,88%
+java.util.HashMap.putVal(int, Object, Object, boolean, boolean)                                                                                                                                                 111   1,68%
+java.util.IdentityHashMap.get(Object)                                                                                                                                                                           107   1,62%
+jdk.internal.reflect.MethodHandleFieldAccessorImpl.ensureObj(Object)                                                                                                                                            104   1,58%
+java.lang.ThreadLocal$ThreadLocalMap.getEntry(ThreadLocal)                                                                                                                                                      103   1,56%
+ch.qos.logback.classic.Logger.isTraceEnabled(Marker)                                                                                                                                                            102   1,55%
+tools.jackson.databind.ser.jdk.IndexedListSerializer.serializeContentsImpl(List, JsonGenerator, SerializationContext)                                                                                            65   0,99%
+org.springframework.util.ObjectUtils.nullSafeEquals(Object, Object)                                                                                                                                              50   0,76%
+java.util.HashMap.resize()                                                                                                                                                                                       49   0,74%
+org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(Object, BiConsumer)                                                                                                          47   0,71%
+org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl$EntityInitializerData)                                                                43   0,65%
+java.util.IdentityHashMap.resize(int)                                                                                                                                                                            40   0,61%
+java.util.BitSet.clear()                                                                                                                                                                                         38   0,58%
+java.lang.reflect.AccessibleObject.verifyAccess(Class, Class, Class, int)                                                                                                                                        34   0,52%
+java.util.HashMap$HashIterator.nextNode()                                                                                                                                                                        34   0,52%
+java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(Object, Object, Object)                                                                                                                                 34   0,52%
+java.lang.reflect.Field.getOverrideFieldAccessor()                                                                                                                                                               34   0,52%
+java.util.concurrent.ConcurrentHashMap.computeIfAbsent(Object, Function)                                                                                                                                         33   0,50%
+
+===== CPU LOAD =====
+
+
+No events found for 'CPU Load Statistics'.
+
+===== CONTENTION BY SITE =====
+
+
+No events found for 'Contention by Site'.
+
+===== THREAD ALLOCATION =====
+
+
+                                                                                                Thread Allocation Statistics
+
+Thread                                                                                                                                                                                                 Allocated Percentage
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --------- ----------
+http-nio-8080-exec-1                                                                                                                                                                                      8,1 GB      4,56%
+http-nio-8080-exec-6                                                                                                                                                                                      8,1 GB      4,55%
+http-nio-8080-exec-7                                                                                                                                                                                      8,1 GB      4,52%
+http-nio-8080-exec-5                                                                                                                                                                                      8,0 GB      4,51%
+http-nio-8080-exec-4                                                                                                                                                                                      8,0 GB      4,50%
+http-nio-8080-exec-2                                                                                                                                                                                      7,9 GB      4,43%
+http-nio-8080-exec-3                                                                                                                                                                                      7,8 GB      4,39%
+http-nio-8080-exec-8                                                                                                                                                                                      7,8 GB      4,38%
+http-nio-8080-exec-9                                                                                                                                                                                      7,8 GB      4,36%
+http-nio-8080-exec-10                                                                                                                                                                                     7,7 GB      4,33%
+http-nio-8080-exec-12                                                                                                                                                                                     7,7 GB      4,31%
+http-nio-8080-exec-14                                                                                                                                                                                     7,6 GB      4,28%
+http-nio-8080-exec-15                                                                                                                                                                                     7,6 GB      4,27%
+http-nio-8080-exec-13                                                                                                                                                                                     7,6 GB      4,25%
+http-nio-8080-exec-11                                                                                                                                                                                     7,5 GB      4,19%
+http-nio-8080-exec-20                                                                                                                                                                                     7,4 GB      4,13%
+http-nio-8080-exec-17                                                                                                                                                                                     7,3 GB      4,09%
+http-nio-8080-exec-21                                                                                                                                                                                     7,3 GB      4,08%
+http-nio-8080-exec-16                                                                                                                                                                                     7,3 GB      4,08%
+http-nio-8080-exec-18                                                                                                                                                                                     7,2 GB      4,05%
+http-nio-8080-exec-19                                                                                                                                                                                     7,1 GB      4,00%
+http-nio-8080-exec-22                                                                                                                                                                                     6,7 GB      3,75%
+http-nio-8080-exec-23                                                                                                                                                                                     2,4 GB      1,32%
+http-nio-8080-exec-24                                                                                                                                                                                     1,3 GB      0,72%
+vacancy-parser-3                                                                                                                                                                                        882,7 MB      0,48%
+vacancy-parser-1                                                                                                                                                                                        840,7 MB      0,46%
+vacancy-parser-4                                                                                                                                                                                        833,7 MB      0,46%
+vacancy-parser-2                                                                                                                                                                                        829,3 MB      0,45%
+ForkJoinPool.commonPool-worker-6                                                                                                                                                                        191,7 MB      0,10%
+ForkJoinPool.commonPool-worker-5                                                                                                                                                                        191,1 MB      0,10%
+ForkJoinPool.commonPool-worker-11                                                                                                                                                                       188,5 MB      0,10%
+ForkJoinPool.commonPool-worker-7                                                                                                                                                                        187,4 MB      0,10%
+ForkJoinPool.commonPool-worker-15                                                                                                                                                                       183,3 MB      0,10%
+ForkJoinPool.commonPool-worker-12                                                                                                                                                                       170,5 MB      0,09%
+ForkJoinPool.commonPool-worker-8                                                                                                                                                                        168,3 MB      0,09%
+ForkJoinPool.commonPool-worker-2                                                                                                                                                                        167,1 MB      0,09%
+ForkJoinPool.commonPool-worker-1                                                                                                                                                                        165,9 MB      0,09%
+ForkJoinPool.commonPool-worker-14                                                                                                                                                                       163,1 MB      0,09%
+ForkJoinPool.commonPool-worker-13                                                                                                                                                                       161,4 MB      0,09%
+ForkJoinPool.commonPool-worker-9                                                                                                                                                                        159,4 MB      0,09%
+ForkJoinPool.commonPool-worker-3                                                                                                                                                                        155,8 MB      0,09%
+ForkJoinPool.commonPool-worker-4                                                                                                                                                                        150,5 MB      0,08%
+ForkJoinPool.commonPool-worker-10                                                                                                                                                                       147,1 MB      0,08%
+reactor-http-nio-15                                                                                                                                                                                     115,8 MB      0,06%
+reactor-http-nio-24                                                                                                                                                                                     115,4 MB      0,06%
+reactor-http-nio-37                                                                                                                                                                                     114,4 MB      0,06%
+reactor-http-nio-1                                                                                                                                                                                      110,8 MB      0,06%
+reactor-http-nio-29                                                                                                                                                                                     110,4 MB      0,06%
+reactor-http-nio-9                                                                                                                                                                                      107,4 MB      0,06%
+reactor-http-nio-48                                                                                                                                                                                     107,3 MB      0,06%
+reactor-http-nio-56                                                                                                                                                                                     107,0 MB      0,06%
+http-nio-8080-Poller                                                                                                                                                                                    105,9 MB      0,06%
+Notification Thread                                                                                                                                                                                      32,1 MB      0,02%
+http-nio-8080-Acceptor                                                                                                                                                                                   29,7 MB      0,02%
+reactor-http-nio-41                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-5                                                                                                                                                                                       24,3 MB      0,01%
+reactor-http-nio-60                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-33                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-52                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-19                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-28                                                                                                                                                                                      24,3 MB      0,01%
+reactor-http-nio-11                                                                                                                                                                                      24,2 MB      0,01%
+parse-history-writer                                                                                                                                                                                     20,3 MB      0,01%
+Attach Listener                                                                                                                                                                                          16,1 MB      0,01%
+JFR Periodic Tasks                                                                                                                                                                                        2,8 MB      0,00%
+HikariPool-1:connection-adder                                                                                                                                                                           283,8 kB      0,00%
+Catalina-utility-2                                                                                                                                                                                      147,1 kB      0,00%
+Catalina-utility-1                                                                                                                                                                                      136,0 kB      0,00%
+scheduling-1                                                                                                                                                                                            108,8 kB      0,00%
+parallel-5                                                                                                                                                                                               58,0 kB      0,00%
+parallel-14                                                                                                                                                                                              57,9 kB      0,00%
+parallel-7                                                                                                                                                                                               57,9 kB      0,00%
+parallel-10                                                                                                                                                                                              57,9 kB      0,00%
+parallel-12                                                                                                                                                                                              57,9 kB      0,00%
+parallel-13                                                                                                                                                                                              57,9 kB      0,00%
+parallel-15                                                                                                                                                                                              57,9 kB      0,00%
+parallel-16                                                                                                                                                                                              57,9 kB      0,00%
+parallel-3                                                                                                                                                                                               57,8 kB      0,00%
+parallel-9                                                                                                                                                                                               57,8 kB      0,00%
+parallel-11                                                                                                                                                                                              57,8 kB      0,00%
+parallel-4                                                                                                                                                                                               57,8 kB      0,00%
+parallel-6                                                                                                                                                                                               57,8 kB      0,00%
+parallel-2                                                                                                                                                                                               57,7 kB      0,00%
+parallel-8                                                                                                                                                                                               57,7 kB      0,00%
+parallel-1                                                                                                                                                                                               57,7 kB      0,00%
+CompletableFutureDelayScheduler                                                                                                                                                                          55,9 kB      0,00%
+Reference Handler                                                                                                                                                                                        38,2 kB      0,00%
+C1 CompilerThread0                                                                                                                                                                                       26,3 kB      0,00%
+Cleaner-0                                                                                                                                                                                                25,8 kB      0,00%
+Common-Cleaner                                                                                                                                                                                            5,0 kB      0,00%
+HikariPool-1:housekeeper                                                                                                                                                                                  2,0 kB      0,00%
+RMI TCP Accept-0                                                                                                                                                                                          1,8 kB      0,00%
+container-0                                                                                                                                                                                            816 bytes      0,00%
+C2 CompilerThread0                                                                                                                                                                                     360 bytes      0,00%
+RMI TCP Accept-9010                                                                                                                                                                                    312 bytes      0,00%
+RMI TCP Accept-0                                                                                                                                                                                       312 bytes      0,00%
+DestroyJavaVM                                                                                                                                                                                          272 bytes      0,00%
+Jndi-Dns-address-change-listener                                                                                                                                                                       160 bytes      0,00%
+Finalizer                                                                                                                                                                                              144 bytes      0,00%
+Signal Dispatcher                                                                                                                                                                                        0 bytes      0,00%
+Service Thread                                                                                                                                                                                           0 bytes      0,00%
+Monitor Deflation Thread                                                                                                                                                                                 0 bytes      0,00%
+C1 CompilerThread1                                                                                                                                                                                       0 bytes      0,00%
+JFR Recorder Thread                                                                                                                                                                                      0 bytes      0,00%
+
+===== ALLOCATION SAMPLES BY COUNT =====
+
+samples: 8880
+
+Object Type                                                  Samples   Share
+--------------------------------------------------------------------------------
+[Ljava/lang/Object;                                              1335  15.03%
+[B                                                                494   5.56%
+java/util/HashMap$Node                                            489   5.51%
+org/hibernate/engine/internal/EntityEntryImpl                     388   4.37%
+com/example/Parser/model/Vacancy                                  345   3.89%
+org/hibernate/engine/internal/StatefulPersistenceContext$EntityHolderImpl      338   3.81%
+[Ljava/util/HashMap$Node;                                         337   3.80%
+org/hibernate/engine/internal/EntityEntryContext$ManagedEntityImpl      241   2.71%
+org/hibernate/engine/spi/EntityKey                                193   2.17%
+java/util/HashMap                                                 179   2.02%
+java/lang/Long                                                    176   1.98%
+java/lang/String                                                  161   1.81%
+[Lorg/h2/value/Value;                                             157   1.77%
+java/util/LinkedHashMap                                           136   1.53%
+java/util/ArrayList                                               122   1.37%
+java/lang/Integer                                                 111   1.25%
+java/util/HashMap$KeyIterator                                      93   1.05%
+java/nio/HeapByteBuffer                                            81   0.91%
+java/util/concurrent/ConcurrentHashMap$Node                        80   0.90%
+org/springframework/core/ResolvableType                            73   0.82%

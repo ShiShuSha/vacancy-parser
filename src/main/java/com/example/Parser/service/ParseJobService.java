@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Service
 public class ParseJobService {
@@ -36,6 +37,7 @@ public class ParseJobService {
     private static final int MAX_RETRIES_PER_RUN = 10;
 
     private final Map<String, ParseJob> jobs = new ConcurrentHashMap<>();
+    private final AtomicBoolean trimming = new AtomicBoolean(false);
     private final VacancyParsingService parsingService;
     private final ParseHistoryService parseHistoryService;
     private final ExecutorService executorService;
@@ -200,8 +202,32 @@ public class ParseJobService {
     private ParseJob createAndSubmit(String url) {
         ParseJob job = new ParseJob(UUID.randomUUID().toString(), url);
         jobs.put(job.getId(), job);
+        enforceJobLimit();
         execute(job);
         return job;
+    }
+
+    /**
+     * Не даёт карте задач расти до следующей @Scheduled-очистки: при
+     * превышении max-count удаляет пачку самых старых завершённых задач.
+     * ConcurrentHashMap.size() дешёвый, а тяжёлая сортировка выполняется
+     * только при превышении лимита и под CAS-флагом.
+     */
+    private void enforceJobLimit() {
+        if (jobs.size() <= maxJobCount || !trimming.compareAndSet(false, true)) {
+            return;
+        }
+
+        try {
+            int overflow = jobs.size() - maxJobCount;
+
+            if (overflow > 0) {
+                int batchSize = Math.max(overflow, Math.max(1, maxJobCount / 4));
+                evictOldestFinishedJobs(batchSize);
+            }
+        } finally {
+            trimming.set(false);
+        }
     }
 
     private void execute(ParseJob job) {
@@ -212,7 +238,7 @@ public class ParseJobService {
         }
 
         int attemptNumber = attempt.getAsInt();
-        log.info("Задача {} запущена в потоке пула (попытка {})",
+        log.debug("Задача {} запущена в потоке пула (попытка {})",
                 job.getId(), attemptNumber);
         recordStart(job, attemptNumber);
 
@@ -269,7 +295,8 @@ public class ParseJobService {
                         + ", id=" + vacancy.getId()
                         + ", title=" + vacancy.getTitle()
         );
-        log.info("Задача {} успешно завершена", job.getId());
+        log.debug("Задача {} успешно завершена", job.getId());
+        enforceJobLimit();
     }
 
     private void completeWithFailure(ParseJob job, int attemptNumber, Throwable error) {
@@ -295,6 +322,7 @@ public class ParseJobService {
                         : ", повтор после " + retryAt)
         );
         log.warn("Задача {} завершилась ошибкой: {}", job.getId(), message);
+        enforceJobLimit();
     }
 
     private Throwable completionCause(

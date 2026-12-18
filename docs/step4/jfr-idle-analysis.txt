@@ -1,0 +1,403 @@
+JFR: jfr-idle.jfr
+Scenario: idle
+
+===== SUMMARY =====
+
+
+ Version: 2.1
+ Chunks: 1
+ Start: 2026-12-18 12:48:38 (UTC)
+ Duration: 16 s
+
+ Event Type                              Count  Size (bytes) 
+=============================================================
+ jdk.ModuleExport                         1705         16890
+ jdk.NativeMethodSample                    754          7012
+ jdk.BooleanFlag                           497         14645
+ jdk.ActiveSetting                         373         10859
+ jdk.SystemProcess                         274         13008
+ jdk.ThreadAllocationStatistics            187          1882
+ jdk.ModuleRequire                         161          1449
+ jdk.LongFlag                              161          5056
+ jdk.NativeLibrary                         146          9499
+ jdk.UnsignedLongFlag                      132          4351
+ jdk.InitialEnvironmentVariable             62          4268
+ jdk.ThreadPark                             50          1721
+ jdk.Checkpoint                             48        102373
+ jdk.InitialSecurityProperty                48          3659
+ jdk.ThreadCPULoad                          35           526
+ jdk.StringFlag                             28           819
+ jdk.IntFlag                                25           910
+ jdk.ClassLoaderStatistics                  22           533
+ jdk.InitialSystemProperty                  20          2665
+ jdk.ResidentSetSize                        15           242
+ jdk.ExceptionStatistics                    15           197
+ jdk.JavaThreadStatistics                   15           167
+ jdk.ClassLoadingStatistics                 15           152
+ jdk.CompilerStatistics                     15           422
+ jdk.DoubleFlag                             15           590
+ jdk.CPULoad                                14           254
+ jdk.SafepointBegin                         13           157
+ jdk.UnsignedIntFlag                        13           426
+ jdk.ExecuteVMOperation                     12           164
+ jdk.ThreadEnd                              11            88
+ jdk.CompilationFailure                      8           432
+ jdk.GCHeapMemoryPoolUsage                   6           213
+ jdk.CompilerQueueUtilization                6           119
+ jdk.CodeCacheStatistics                     6           177
+ jdk.Compilation                             3            75
+ jdk.DirectBufferStatistics                  3            73
+ jdk.GCHeapMemoryUsage                       2            41
+ jdk.NetworkUtilization                      2            23
+ jdk.PhysicalMemory                          2            33
+ jdk.GCConfiguration                         2            49
+ jdk.Metadata                                1        105812
+ jdk.ClassRedefinition                       1            10
+ jdk.RetransformClasses                      1            13
+ jdk.Deoptimization                          1            24
+ jdk.ObjectAllocationSample                  1            14
+ jdk.JVMInformation                          1           637
+ jdk.OSInformation                           1           116
+ jdk.VirtualizationInformation               1            20
+ jdk.CPUInformation                          1          1514
+ jdk.CPUTimeStampCounter                     1            16
+ jdk.ThreadContextSwitchRate                 1            10
+ jdk.ActiveRecording                         1           117
+ jdk.SymbolTableStatistics                   1            37
+ jdk.StringTableStatistics                   1            37
+ jdk.ExecutionSample                         1             9
+ jdk.CompilerConfiguration                   1             9
+ jdk.CodeCacheConfiguration                  1            43
+ jdk.GCSurvivorConfiguration                 1             9
+ jdk.GCTLABConfiguration                     1            11
+ jdk.GCHeapConfiguration                     1            26
+ jdk.YoungGenerationConfiguration            1            15
+ jdk.FinalizerStatistics                     1            17
+ jdk.ThreadStart                             0             0
+ jdk.JavaMonitorEnter                        0             0
+ jdk.JavaMonitorWait                         0             0
+ jdk.JavaMonitorInflate                      0             0
+ jdk.SyncOnValueBasedClass                   0             0
+ jdk.ContinuationFreeze                      0             0
+ jdk.ContinuationThaw                        0             0
+ jdk.ContinuationFreezeFast                  0             0
+ jdk.ContinuationFreezeSlow                  0             0
+ jdk.ContinuationThawFast                    0             0
+ jdk.ContinuationThawSlow                    0             0
+ jdk.ReservedStackActivation                 0             0
+ jdk.ClassLoad                               0             0
+ jdk.ClassDefine                             0             0
+ jdk.RedefineClasses                         0             0
+ jdk.ClassUnload                             0             0
+ jdk.IntFlagChanged                          0             0
+ jdk.UnsignedIntFlagChanged                  0             0
+ jdk.LongFlagChanged                         0             0
+ jdk.UnsignedLongFlagChanged                 0             0
+ io.netty.AllocateBuffer                     0             0
+ jdk.DoubleFlagChanged                       0             0
+ jdk.BooleanFlagChanged                      0             0
+ jdk.StringFlagChanged                       0             0
+ jdk.GCHeapSummary                           0             0
+ jdk.MetaspaceSummary                        0             0
+ jdk.MetaspaceGCThreshold                    0             0
+ jdk.MetaspaceAllocationFailure              0             0
+ jdk.MetaspaceOOM                            0             0
+ jdk.MetaspaceChunkFreeListSummary           0             0
+ jdk.PSHeapSummary                           0             0
+ jdk.G1HeapSummary                           0             0
+ jdk.GarbageCollection                       0             0
+ jdk.SystemGC                                0             0
+ jdk.ParallelOldGarbageCollection            0             0
+ jdk.YoungGarbageCollection                  0             0
+ jdk.OldGarbageCollection                    0             0
+ jdk.G1GarbageCollection                     0             0
+ jdk.G1MMU                                   0             0
+ jdk.EvacuationInformation                   0             0
+ jdk.GCReferenceStatistics                   0             0
+ jdk.ObjectCountAfterGC                      0             0
+ jdk.G1EvacuationYoungStatistics             0             0
+ jdk.G1EvacuationOldStatistics               0             0
+ io.netty.FreeChunk                          0             0
+ jdk.G1BasicIHOP                             0             0
+ jdk.G1AdaptiveIHOP                          0             0
+ jdk.PromoteObjectInNewPLAB                  0             0
+ jdk.PromoteObjectOutsidePLAB                0             0
+ jdk.PromotionFailed                         0             0
+ jdk.EvacuationFailed                        0             0
+ jdk.ConcurrentModeFailure                   0             0
+ jdk.GCCPUTime                               0             0
+ jdk.GCPhasePause                            0             0
+ jdk.GCPhasePauseLevel1                      0             0
+ jdk.GCPhasePauseLevel2                      0             0
+ jdk.GCPhasePauseLevel3                      0             0
+ jdk.GCPhasePauseLevel4                      0             0
+ jdk.GCPhaseConcurrent                       0             0
+ jdk.GCPhaseConcurrentLevel1                 0             0
+ jdk.GCPhaseConcurrentLevel2                 0             0
+ jdk.GCPhaseParallel                         0             0
+ jdk.AllocationRequiringGC                   0             0
+ jdk.TenuringDistribution                    0             0
+ jdk.G1HeapRegionTypeChange                  0             0
+ jdk.JITRestart                              0             0
+ jdk.CompilerPhase                           0             0
+ jdk.CompilerInlining                        0             0
+ jdk.CodeCacheFull                           0             0
+ jdk.SafepointStateSynchronization           0             0
+ jdk.SafepointCleanup                        0             0
+ jdk.SafepointCleanupTask                    0             0
+ jdk.SafepointEnd                            0             0
+ jdk.Shutdown                                0             0
+ jdk.SecurityProviderService                 0             0
+ jdk.ObjectAllocationInNewTLAB               0             0
+ jdk.ObjectAllocationOutsideTLAB             0             0
+ jdk.FileForce                               0             0
+ jdk.OldObjectSample                         0             0
+ jdk.NativeMemoryUsage                       0             0
+ jdk.NativeMemoryUsageTotal                  0             0
+ jdk.FileRead                                0             0
+ jdk.DumpReason                              0             0
+ jdk.DataLoss                                0             0
+ jdk.FileWrite                               0             0
+ jdk.SocketRead                              0             0
+ jdk.SocketWrite                             0             0
+ jdk.JavaExceptionThrow                      0             0
+ jdk.JavaErrorThrow                          0             0
+ jdk.Deserialization                         0             0
+ jdk.ProcessStart                            0             0
+ jdk.SecurityPropertyModification            0             0
+ jdk.TLSHandshake                            0             0
+ jdk.ThreadDump                              0             0
+ jdk.VirtualThreadStart                      0             0
+ jdk.VirtualThreadEnd                        0             0
+ jdk.VirtualThreadPinned                     0             0
+ jdk.VirtualThreadSubmitFailed               0             0
+ jdk.X509Certificate                         0             0
+ jdk.X509Validation                          0             0
+ jdk.ObjectCount                             0             0
+ jdk.G1HeapRegionInformation                 0             0
+ jdk.ZYoungGarbageCollection                 0             0
+ jdk.ZOldGarbageCollection                   0             0
+ jdk.ZAllocationStall                        0             0
+ jdk.ZPageAllocation                         0             0
+ jdk.ZRelocationSet                          0             0
+ jdk.ZRelocationSetGroup                     0             0
+ jdk.ZStatisticsCounter                      0             0
+ jdk.ZStatisticsSampler                      0             0
+ jdk.ZThreadPhase                            0             0
+ jdk.ZUncommit                               0             0
+ jdk.ZUnmap                                  0             0
+ jdk.ShenandoahHeapRegionStateChange         0             0
+ jdk.ShenandoahHeapRegionInformation         0             0
+ jdk.Flush                                   0             0
+ jdk.HeapDump                                0             0
+ jdk.GCLocker                                0             0
+ jdk.JavaAgent                               0             0
+ jdk.NativeAgent                             0             0
+ jdk.ContainerConfiguration                  0             0
+ jdk.ContainerCPUUsage                       0             0
+ jdk.ContainerCPUThrottling                  0             0
+ jdk.ContainerMemoryUsage                    0             0
+ jdk.ContainerIOUsage                        0             0
+ io.netty.FreeBuffer                         0             0
+ io.netty.AllocateChunk                      0             0
+ jdk.ThreadSleep                             0             0
+
+===== GC =====
+
+
+No events found for 'Garbage Collections'.
+
+===== GC PAUSES =====
+
+
+No events found for 'GC Pauses'.
+
+===== ALLOCATION BY CLASS =====
+
+
+                                                                                                    Allocation by Class
+
+Object Type                                                                                                                                                                                             Allocation Pressure
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.util.concurrent.ConcurrentHashMap$Node[]                                                                                                                                                                       100,00%
+
+===== ALLOCATION BY SITE =====
+
+
+                                                                                                               Allocation by Site
+
+Method                                                                                                                                                                                                                      Allocation Pressure
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+java.util.concurrent.ConcurrentHashMap.initTable()                                                                                                                                                                                      100,00%
+
+===== ALLOCATION BY THREAD =====
+
+
+                                                                                                    Allocation by Thread
+
+Thread                                                                                                                                                                                                  Allocation Pressure
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------------
+Attach Listener                                                                                                                                                                                                     100,00%
+
+===== MEMORY LEAKS BY CLASS =====
+
+
+No events found for 'Memory Leak Candidates by Class'.
+
+===== MEMORY LEAKS BY SITE =====
+
+
+No events found for 'Memory Leak Candidates by Site'.
+
+===== HOT METHODS =====
+
+
+                                                                                            Java Methods that Executes the Most
+
+Method                                                                                                                                                                                                      Samples Percent
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------- -------
+sun.nio.ch.SelectorImpl.processDeregisterQueue()                                                                                                                                                                  1 100,00%
+
+===== CPU LOAD =====
+
+
+CPU Load Statistics
+-------------------
+
+JVM User (Minimum): 0,00%
+
+JVM User (Average): 0,04%
+
+JVM User (Maximum): 0,10%
+
+JVM System (Minimum): 0,00%
+
+JVM System (Average): 0,03%
+
+JVM System (Maximum): 0,19%
+
+Machine Total (Minimum): 3,93%
+
+Machine Total (Average): 4,73%
+
+Machine Total (Maximum): 5,99%
+
+===== CONTENTION BY SITE =====
+
+
+No events found for 'Contention by Site'.
+
+===== THREAD ALLOCATION =====
+
+
+                                                                                                Thread Allocation Statistics
+
+Thread                                                                                                                                                                                                 Allocated Percentage
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ --------- ----------
+vacancy-parser-3                                                                                                                                                                                         80,4 MB     26,87%
+vacancy-parser-1                                                                                                                                                                                         41,4 MB     13,83%
+http-nio-8080-exec-1                                                                                                                                                                                     40,8 MB     13,63%
+vacancy-parser-4                                                                                                                                                                                         35,1 MB     11,73%
+vacancy-parser-2                                                                                                                                                                                         29,0 MB      9,70%
+Attach Listener                                                                                                                                                                                          14,5 MB      4,85%
+reactor-http-nio-15                                                                                                                                                                                       9,0 MB      3,01%
+reactor-http-nio-24                                                                                                                                                                                       8,5 MB      2,84%
+http-nio-8080-exec-3                                                                                                                                                                                      8,0 MB      2,67%
+reactor-http-nio-37                                                                                                                                                                                       7,5 MB      2,52%
+http-nio-8080-exec-10                                                                                                                                                                                     6,2 MB      2,06%
+reactor-http-nio-29                                                                                                                                                                                       3,7 MB      1,22%
+http-nio-8080-Acceptor                                                                                                                                                                                    2,3 MB      0,78%
+http-nio-8080-exec-6                                                                                                                                                                                      2,1 MB      0,70%
+http-nio-8080-exec-2                                                                                                                                                                                      2,0 MB      0,67%
+http-nio-8080-exec-7                                                                                                                                                                                      1,7 MB      0,57%
+http-nio-8080-exec-5                                                                                                                                                                                      1,6 MB      0,54%
+http-nio-8080-exec-8                                                                                                                                                                                      1,6 MB      0,53%
+http-nio-8080-exec-9                                                                                                                                                                                      1,1 MB      0,38%
+http-nio-8080-exec-4                                                                                                                                                                                    822,2 kB      0,27%
+Notification Thread                                                                                                                                                                                     373,0 kB      0,12%
+reactor-http-nio-1                                                                                                                                                                                      306,9 kB      0,10%
+reactor-http-nio-9                                                                                                                                                                                      244,7 kB      0,08%
+reactor-http-nio-56                                                                                                                                                                                     232,2 kB      0,08%
+reactor-http-nio-48                                                                                                                                                                                     232,1 kB      0,08%
+Catalina-utility-2                                                                                                                                                                                      131,6 kB      0,04%
+Catalina-utility-1                                                                                                                                                                                      122,2 kB      0,04%
+HikariPool-1:connection-adder                                                                                                                                                                            69,4 kB      0,02%
+parse-history-writer                                                                                                                                                                                     41,0 kB      0,01%
+Reference Handler                                                                                                                                                                                        37,8 kB      0,01%
+Cleaner-0                                                                                                                                                                                                25,1 kB      0,01%
+JFR Periodic Tasks                                                                                                                                                                                       23,0 kB      0,01%
+http-nio-8080-Poller                                                                                                                                                                                     22,9 kB      0,01%
+C1 CompilerThread0                                                                                                                                                                                       11,2 kB      0,00%
+Common-Cleaner                                                                                                                                                                                            4,7 kB      0,00%
+ForkJoinPool.commonPool-worker-1                                                                                                                                                                          4,1 kB      0,00%
+ForkJoinPool.commonPool-worker-4                                                                                                                                                                          3,8 kB      0,00%
+ForkJoinPool.commonPool-worker-2                                                                                                                                                                          2,4 kB      0,00%
+C1 CompilerThread1                                                                                                                                                                                        2,3 kB      0,00%
+ForkJoinPool.commonPool-worker-3                                                                                                                                                                          1,9 kB      0,00%
+ForkJoinPool.commonPool-worker-6                                                                                                                                                                          1,9 kB      0,00%
+ForkJoinPool.commonPool-worker-5                                                                                                                                                                          1,8 kB      0,00%
+RMI TCP Accept-0                                                                                                                                                                                          1,8 kB      0,00%
+ForkJoinPool.commonPool-worker-7                                                                                                                                                                          1,7 kB      0,00%
+C1 CompilerThread2                                                                                                                                                                                        1,3 kB      0,00%
+ForkJoinPool.commonPool-worker-15                                                                                                                                                                         1,3 kB      0,00%
+ForkJoinPool.commonPool-worker-8                                                                                                                                                                          1,1 kB      0,00%
+HikariPool-1:housekeeper                                                                                                                                                                                  1,1 kB      0,00%
+ForkJoinPool.commonPool-worker-14                                                                                                                                                                      912 bytes      0,00%
+reactor-http-nio-5                                                                                                                                                                                     632 bytes      0,00%
+reactor-http-nio-11                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-19                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-28                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-33                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-41                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-52                                                                                                                                                                                    632 bytes      0,00%
+reactor-http-nio-60                                                                                                                                                                                    632 bytes      0,00%
+ForkJoinPool.commonPool-worker-12                                                                                                                                                                      512 bytes      0,00%
+container-0                                                                                                                                                                                            320 bytes      0,00%
+RMI TCP Accept-9010                                                                                                                                                                                    312 bytes      0,00%
+RMI TCP Accept-0                                                                                                                                                                                       312 bytes      0,00%
+DestroyJavaVM                                                                                                                                                                                          272 bytes      0,00%
+ForkJoinPool.commonPool-worker-9                                                                                                                                                                       272 bytes      0,00%
+ForkJoinPool.commonPool-worker-10                                                                                                                                                                      272 bytes      0,00%
+ForkJoinPool.commonPool-worker-11                                                                                                                                                                      272 bytes      0,00%
+ForkJoinPool.commonPool-worker-13                                                                                                                                                                      272 bytes      0,00%
+Jndi-Dns-address-change-listener                                                                                                                                                                       160 bytes      0,00%
+Finalizer                                                                                                                                                                                              144 bytes      0,00%
+C2 CompilerThread0                                                                                                                                                                                     120 bytes      0,00%
+C2 CompilerThread2                                                                                                                                                                                     112 bytes      0,00%
+parallel-5                                                                                                                                                                                              96 bytes      0,00%
+parallel-7                                                                                                                                                                                              96 bytes      0,00%
+parallel-8                                                                                                                                                                                              96 bytes      0,00%
+parallel-11                                                                                                                                                                                             96 bytes      0,00%
+scheduling-1                                                                                                                                                                                            64 bytes      0,00%
+CompletableFutureDelayScheduler                                                                                                                                                                         64 bytes      0,00%
+parallel-1                                                                                                                                                                                              64 bytes      0,00%
+parallel-2                                                                                                                                                                                              64 bytes      0,00%
+parallel-3                                                                                                                                                                                              64 bytes      0,00%
+parallel-4                                                                                                                                                                                              64 bytes      0,00%
+parallel-6                                                                                                                                                                                              64 bytes      0,00%
+parallel-9                                                                                                                                                                                              64 bytes      0,00%
+parallel-10                                                                                                                                                                                             64 bytes      0,00%
+parallel-12                                                                                                                                                                                             64 bytes      0,00%
+parallel-14                                                                                                                                                                                             64 bytes      0,00%
+parallel-13                                                                                                                                                                                             64 bytes      0,00%
+parallel-15                                                                                                                                                                                             64 bytes      0,00%
+parallel-16                                                                                                                                                                                             64 bytes      0,00%
+Signal Dispatcher                                                                                                                                                                                        0 bytes      0,00%
+Service Thread                                                                                                                                                                                           0 bytes      0,00%
+Monitor Deflation Thread                                                                                                                                                                                 0 bytes      0,00%
+C2 CompilerThread1                                                                                                                                                                                       0 bytes      0,00%
+C2 CompilerThread3                                                                                                                                                                                       0 bytes      0,00%
+C2 CompilerThread4                                                                                                                                                                                       0 bytes      0,00%
+C2 CompilerThread5                                                                                                                                                                                       0 bytes      0,00%
+C2 CompilerThread6                                                                                                                                                                                       0 bytes      0,00%
+C2 CompilerThread7                                                                                                                                                                                       0 bytes      0,00%
+C1 CompilerThread3                                                                                                                                                                                       0 bytes      0,00%
+JFR Recorder Thread                                                                                                                                                                                      0 bytes      0,00%
+
+===== ALLOCATION SAMPLES BY COUNT =====
+
+samples: 1
+
+Object Type                                                  Samples   Share
+--------------------------------------------------------------------------------
+[Ljava/util/concurrent/ConcurrentHashMap$Node;                      1 100.00%

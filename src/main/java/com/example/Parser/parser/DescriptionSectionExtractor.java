@@ -1,5 +1,6 @@
 package com.example.Parser.parser;
 
+import com.example.Parser.util.TextNormalizer;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -40,6 +41,8 @@ final class DescriptionSectionExtractor {
             "(?iu)^\\s*(навыки|квалификация|специализации)\\s*:"
     );
 
+    private static final Pattern SKILL_SEPARATOR = Pattern.compile("\\s*,\\s*");
+
     private DescriptionSectionExtractor() {
     }
 
@@ -78,7 +81,7 @@ final class DescriptionSectionExtractor {
         Elements candidates = description.select("p, li, div, span");
 
         for (Element candidate : candidates) {
-            String text = normalizeSpaces(candidate.text());
+            String text = TextNormalizer.collapseWhitespace(candidate.text());
 
             if (!STARTS_WITH_LABEL.matcher(text).find()) {
                 continue;
@@ -98,7 +101,7 @@ final class DescriptionSectionExtractor {
             String skills = values.get("навыки");
 
             if (skills != null) {
-                for (String skill : skills.split("\\s*,\\s*")) {
+                for (String skill : SKILL_SEPARATOR.split(skills)) {
                     addRequirement(skill, requirements);
                 }
             }
@@ -117,11 +120,9 @@ final class DescriptionSectionExtractor {
 
         while (matcher.find()) {
             String label = matcher.group(1).toLowerCase(Locale.ROOT);
-            String value = matcher.group(2)
-                    .replace('\u00A0', ' ')
-                    .replaceAll("\\s+", " ")
-                    .replaceFirst("[.,;\\s]+$", "")
-                    .trim();
+            String value = stripTrailingPunctuation(
+                    TextNormalizer.collapseWhitespace(matcher.group(2))
+            );
 
             if (!value.isBlank()) {
                 values.putIfAbsent(label, value);
@@ -129,6 +130,22 @@ final class DescriptionSectionExtractor {
         }
 
         return values;
+    }
+
+    private static String stripTrailingPunctuation(String value) {
+        int end = value.length();
+
+        while (end > 0) {
+            char last = value.charAt(end - 1);
+
+            if (last != '.' && last != ',' && last != ';') {
+                break;
+            }
+
+            end--;
+        }
+
+        return value.substring(0, end).trim();
     }
 
     private static void addValue(String value, List<String> requirements) {
@@ -188,17 +205,35 @@ final class DescriptionSectionExtractor {
             return;
         }
 
-        String text = value
-                .replace('\u00A0', ' ')
-                .replaceAll("\\s+", " ")
-                .trim()
-                .replaceFirst("^[·•\\-–—]+\\s*", "")
-                .replaceFirst(";+$", "")
-                .trim();
+        String text = stripLeadingBullets(TextNormalizer.collapseWhitespace(value));
+        int end = text.length();
+
+        while (end > 0 && text.charAt(end - 1) == ';') {
+            end--;
+        }
+
+        text = text.substring(0, end).trim();
 
         if (!text.isEmpty() && !isSectionHeadingText(text)) {
             requirements.add(text);
         }
+    }
+
+    private static String stripLeadingBullets(String value) {
+        int start = 0;
+
+        while (start < value.length()) {
+            char current = value.charAt(start);
+
+            if (current == '·' || current == '•' || current == '-'
+                    || current == '–' || current == '—') {
+                start++;
+            } else {
+                break;
+            }
+        }
+
+        return value.substring(start).trim();
     }
 
     private static boolean isSectionHeadingText(String text) {
@@ -214,16 +249,13 @@ final class DescriptionSectionExtractor {
     }
 
     private static String normalizeHeading(String value) {
-        return normalizeSpaces(value)
-                .toLowerCase(Locale.ROOT)
-                .replaceAll(":$", "")
-                .trim();
-    }
+        String normalized = TextNormalizer.collapseWhitespace(value)
+                .toLowerCase(Locale.ROOT);
 
-    private static String normalizeSpaces(String value) {
-        return value
-                .replace('\u00A0', ' ')
-                .replaceAll("\\s+", " ")
-                .trim();
+        if (normalized.endsWith(":")) {
+            normalized = normalized.substring(0, normalized.length() - 1).trim();
+        }
+
+        return normalized;
     }
 }
