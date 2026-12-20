@@ -201,10 +201,33 @@ rate(jvm_gc_pause_seconds_sum[1m]) / clamp_min(rate(jvm_gc_pause_seconds_count[1
 sum by (mode) (rate(vacancy_answer_served_total[1m]))
 ```
 
+### HTTP-запросы и thread dump
+
+Снимок ответов Actuator на работающем приложении — в `docs/step5/actuator-check.txt`.
+`GET /actuator/metrics/http.server.requests` возвращает `COUNT`, `TOTAL_TIME` (с) и
+`MAX` (с) с тегами `method`, `uri`, `status`, `outcome`, `exception`; срез по
+эндпоинту — `?tag=uri:/answer`. Из этой же гистограммы Prometheus считает
+p50/p95/p99 (`histogram_quantile` по `http_server_requests_seconds_bucket`).
+
+Например, на Шаге 4 `http_server_requests_seconds_count{uri="/answer"}` = 715 716
+при средней 0,96 мс, а теги `outcome="CLIENT_ERROR", status="400"` отделяют
+ошибки валидации от успешных разборов без парсинга логов. Первый запрос после
+старта заметно медленнее из-за холодного старта JVM: в снимке по `/answer`
+`MAX` — 44,74 мс при среднем 24,67 мс на двух запросах.
+
+`/actuator/threaddump` в простое показал 60 потоков (RUNNABLE 25, TIMED_WAITING 19,
+WAITING 16, BLOCKED 0), включая 10 `http-nio-8080-exec-*`, 4 `vacancy-parser-*`
+и 1 `scheduling-*`. Под нагрузкой сняты два дампа (`docs/step2/thread-dump-load-1.txt`,
+`-2.txt`): 110/109 потоков, 0 `BLOCKED`, 4 потока пула разбора, 12 HTTP-потоков
+Tomcat и 15 потоков `ForkJoinPool.commonPool`; интерпретация — в
+`docs/step2/report.md`.
+
 ### Что проверено
 
 - `.\mvnw.cmd test` — 35 тестов на текущей ветке, включая `ParserMetricsTest` и `ParserTracingTest`.
-- `/actuator/health` возвращает `UP`, `/actuator/info` — данные приложения.
+- `/actuator/health` возвращает `UP`, `/actuator/info` — корректные данные приложения
+  (кириллица в `info.app.description` экранирована Unicode-последовательностями,
+  потому что `.properties` читаются как ISO-8859-1).
 - `/actuator/prometheus` содержит кастомные метрики после успешного и
   ошибочного разбора.
 - `/actuator/threaddump` возвращает снимок потоков (48 потоков в проверке).
