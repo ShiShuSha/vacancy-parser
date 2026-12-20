@@ -44,7 +44,9 @@ Linux / macOS:
 ./mvnw spring-boot:run
 ```
 
-Требуется только **Java 21** и доступ в интернет к сайтам вакансий.
+Требуется только **Java 21** и доступ в интернет к сайтам вакансий. Для
+просмотра трейсов в Jaeger и дашбордов Grafana нужен Docker Desktop (см.
+Шаг 5).
 
 ## Как парсер получает данные
 
@@ -201,7 +203,7 @@ sum by (mode) (rate(vacancy_answer_served_total[1m]))
 
 ### Что проверено
 
-- `.\mvnw.cmd test` — 31 тест на текущей ветке, включая `ParserMetricsTest`.
+- `.\mvnw.cmd test` — 35 тестов на текущей ветке, включая `ParserMetricsTest` и `ParserTracingTest`.
 - `/actuator/health` возвращает `UP`, `/actuator/info` — данные приложения.
 - `/actuator/prometheus` содержит кастомные метрики после успешного и
   ошибочного разбора.
@@ -324,7 +326,7 @@ Heap dump, открытый в VisualVM:
 
 ### Что проверено
 
-- `.\mvnw.cmd test` — 31 тест на текущей ветке, `BUILD SUCCESS`.
+- `.\mvnw.cmd test` — 35 тестов на текущей ветке, `BUILD SUCCESS`.
 - JMH — 9 конфигураций (3 стратегии × 3 размера).
 - JMeter — 50 250 запросов, 0 ошибок; повторный прогон воспроизводит
   ~2,5 тыс. req/s.
@@ -391,7 +393,7 @@ python scripts\summarize_jmh_gc.py
 График: `docs/step3/memory-timeline.svg`. Подробный отчёт с методикой, таблицами
 и рекомендациями: `docs/step3/report.md`. Историческая проверка критериев на
 момент Шага 3: `docs/step3/criteria-check.md`; актуальная —
-`docs/step4/criteria-check.md`.
+`docs/step5/criteria-check.md`.
 
 ## Шаг 4. Исправление деградации производительности
 
@@ -477,7 +479,7 @@ Counter, тег `mode=memory|database`). В финальном scrape:
 ### Как запустить и проверить
 
 ```powershell
-# 31 тест и сборка
+# 35 тестов и сборка
 .\mvnw.cmd test
 .\mvnw.cmd -q -DskipTests package
 
@@ -494,27 +496,169 @@ python scripts\jfr_alloc_stacks.py `
 
 Сырые JFR, HPROF, GC-лог, jstat и JMeter JTL остаются в `diagnostics/step4/` и
 исключены из git. В репозиторий попадают сводки, CSV, SVG, скрипты и отчёт.
-Проверка по официальным критериям оценивания: `docs/step4/criteria-check.md`.
+Проверка по официальным критериям оценивания: `docs/step5/criteria-check.md`
+(историческая на момент Шага 4 — `docs/step4/criteria-check.md`).
+
+## Шаг 5. OpenTelemetry, Jaeger и диаграммы выполнения запросов
+
+### Что добавлено
+
+- В `pom.xml` подключены `spring-boot-micrometer-tracing-opentelemetry`,
+  `micrometer-tracing-bridge-otel` и `opentelemetry-exporter-otlp`: спаны
+  создаются через Micrometer Tracing (`Tracer`) и экспортируются в Jaeger v2
+  по OTLP HTTP (`http://localhost:4318/v1/traces`).
+- В `application.properties` включены `management.tracing.sampling.probability=1.0`
+  (для демонстрации), экспорт OTLP HTTP с таймаутом 5 с и
+  `logging.pattern.correlation=[traceId=%X{traceId:-},spanId=%X{spanId:-}]`.
+- `tracing/ParserTracing` — обёртка над `Tracer` со `SpanScope`: теги, события,
+  ошибки, длительность и идемпотентное закрытие спана.
+- `VacancyParsingService` создаёт спаны `vacancy.parse` → `vacancy.fetch`
+  (+ автоматический клиентский `http get` от `WebClient`) / `vacancy.html` /
+  `vacancy.persist`, проставляет теги (`vacancy.parser`, `vacancy.url`,
+  `vacancy.html.size`, `vacancy.title`, `vacancy.id`) и пишет INFO-логи времени
+  каждого этапа и итога.
+- `AnswerController` создаёт спан `vacancy.answer` с параметрами запроса и
+  размерами выдачи (`total`, `returned`).
+- `ExecutorConfig` оборачивает пул в `ContextExecutorService.wrap(...)`, а
+  `WebClientConfig` передаёт `ObservationRegistry` в `WebClient.Builder`:
+  контекст трейса пробрасывается из HTTP-потока и `@Scheduled` в рабочие потоки
+  `vacancy-parser-N`.
+- В `monitoring/docker-compose.yml` добавлен Jaeger v2
+  (`jaegertracing/jaeger:2.23.0`, порты `16686`, `4317`, `4318`).
+- `scripts/step5_trace_report.py` загружает трейсы из Jaeger API v3 и строит
+  SVG-диаграммы и сводку `docs/step5/trace-spans.md`.
+- Добавлен `ParserTracingTest` (4 теста); всего тестов — 35.
+
+### Спаны и время этапов
+
+Полный синхронный разбор Habr Career в тёплом режиме (`parse-habr-warm`):
+
+```text
+http post /api/vacancies/parse            602,57 мс  (SERVER)
+└─ vacancy.parse                          600,11 мс  (INTERNAL)
+   ├─ vacancy.fetch                       588,33 мс  (INTERNAL)
+   │  └─ http get                         536,11 мс  (CLIENT, career.habr.com)
+   ├─ vacancy.html                          8,57 мс  (INTERNAL)
+   └─ vacancy.persist                       2,76 мс  (INTERNAL)
+```
+
+Холодный первый разбор (`parse-habr`) занимает 2 247,71 мс: 1 740,67 мс —
+`fetch` (из них 1 658,63 мс — `http get`), 89,47 мс — разбор HTML, 335,19 мс —
+первая вставка в H2. В асинхронном разборе (`parse-async-zarplata`) HTTP-спан
+завершается за 4,77 мс с кодом `202`, а дочерний `vacancy.parse` продолжает
+работу 508,80 мс в потоке пула под тем же `traceId`.
+
+Логи этапов содержат время и `traceId`/`spanId` из MDC:
+
+```text
+... [acancy-parser-1] [traceId=e794c2b1...,spanId=7f8bbb00...] c.e.P.service.VacancyParsingService : Этап fetch завершён за 1739.104 мс (parser=habr, url=..., traceId=..., spanId=...)
+... [acancy-parser-1] [traceId=e794c2b1...,spanId=e5200ba9...] c.e.P.service.VacancyParsingService : Разбор завершён: parser=habr, result=success, total=2166.114 мс (fetch=1739.104 мс, html=88.503 мс, persist=323.470 мс), ...
+```
+
+Полные строки — в `docs/step5/logs-excerpt.txt`, выдержка метрик — в
+`docs/step5/prometheus-metrics-excerpt.txt`.
+
+### Трейсы и диаграммы
+
+Снято 10 реальных трейсов (сырые ответы Jaeger API v3 — в
+`docs/step5/traces/`, диаграммы — в `docs/step5/diagrams/`, сводные таблицы
+спанов — в `docs/step5/trace-spans.md`):
+
+| Трейс | Что показывает | Длительность | Trace ID |
+|---|---|---:|---|
+| `parse-habr` | первый (холодный) разбор Habr Career | 2,25 с | `e794c2b1131ca3e68ad4dcab8de05509` |
+| `parse-habr-warm` | повторный (тёплый) разбор Habr Career | 602,6 мс | `029823c5dc4b8f47c8ea3c38775a1945` |
+| `parse-zarplata` | разбор Zarplata.ru (599 182 символа HTML) | 760,7 мс | `a3f80f78acb1f998f451fca4d0f4702b` |
+| `parse-async-zarplata` | HTTP 202 за 4,77 мс → `vacancy.parse` в пуле | 510,1 мс | `78683d50d76fa3eac0fd39b69359ed91` |
+| `parse-error` | неподдерживаемый сайт: 400 и `ERROR` на спане | 8,07 мс | `46a676512324303db4f46536956e0f65` |
+| `answer-filter` | `/answer` с фильтром `city=Москва`, `sortBy=salary` | 5,33 мс | `f023da2d1b56543fdbdebb5a1a159df3` |
+| `answer-unfiltered` | первый запрос `/answer` без фильтров (холодный) | 56,3 мс | `448c41f2f43193062b39518a01d7f94c` |
+| `scheduled-retry` | плановый `retryFailedJobs` без кандидатов | 1,03 мс | `ab6459bd232cde289e4f2e53e913342e` |
+| `scheduled-retry-error` | повтор упавшей задачи: дочерний спан с ошибкой | 12,8 мс | `cc9af09e2cf343179ea30fe905152f7d` |
+| `scheduled-cleanup` | плановая `cleanupFinishedJobs` | 0,85 мс | `4d929d586413b28f56aa4fcca4b4e077` |
+
+Пример диаграммы (SVG, открывается в браузере):
+
+![Диаграмма синхронного разбора Habr Career](docs/step5/diagrams/trace-parse-habr.svg)
+
+Скриншоты Jaeger (`http://localhost:16686`):
+
+![Поиск трейсов в Jaeger](docs/screenshots/step5-jaeger-search.png)
+
+![Трейс разбора Habr Career в Jaeger](docs/screenshots/step5-jaeger-parse-habr.png)
+
+![Асинхронный разбор в Jaeger](docs/screenshots/step5-jaeger-parse-async.png)
+
+### Jaeger в Docker
+
+```powershell
+docker compose -f monitoring/docker-compose.yml up -d
+# UI:    http://localhost:16686
+# Поиск: http://localhost:16686/search?service=Parser&operation=vacancy.parse&lookback=1h
+```
+
+Jaeger v2 хранит трейсы в памяти: после перезапуска контейнера они пропадают.
+Для демонстрации сэмплируется 100% трейсов; в production вероятность стоит
+снизить, а OTLP endpoint `management.opentelemetry.tracing.export.otlp.endpoint`
+вынести в окружение. Без запущенного Jaeger приложение и метрики Prometheus
+продолжают работать — просто спаны не сохраняются.
+
+### Анализ сложности и bounded contexts
+
+- `docs/step5/complexity-analysis.md` — обоснование `ConcurrentHashMap` вместо
+  synchronized map (O(1), CAS, корзинные блокировки, амортизированная очистка),
+  пример `O(n)` vs `O(log n)` на `/answer` (память `O(n log n)` против
+  SQL-пагинации по индексу `O(log n + offset + s)` с `O(s)` памяти; рост
+  throughput ×211 на Шаге 4), `AtomicLong`/`AtomicInteger`, `upsert` по
+  уникальному индексу и честные ограничения `LIKE '%...%'`/`COUNT(*)`.
+- `docs/step5/bounded-contexts.md` — 7 ограниченных контекстов (Acquisition,
+  Parsing, Vacancy Catalog, Job Scheduling, Parse History, API / Delivery,
+  Observability), их контракты, владение данными, отражение границ в трейсах и
+  честные ограничения модульного монолита.
+
+### Как запустить и проверить
+
+```powershell
+# 35 тестов и сборка
+.\mvnw.cmd test
+.\mvnw.cmd -q -DskipTests package
+
+# Jaeger + Prometheus + Grafana
+docker compose -f monitoring/docker-compose.yml up -d
+
+# Запуск приложения
+java -Xms256m -Xmx256m -jar target\Parser-0.0.1-SNAPSHOT.jar
+
+# Реальный разбор и чтение
+curl.exe -s -X POST http://localhost:8080/api/vacancies/parse -H "Content-Type: application/json" -d "{\"url\":\"https://career.habr.com/vacancies/1000168362\"}"
+curl.exe -s "http://localhost:8080/answer?page=0&size=10"
+
+# Пересобрать диаграммы из сохранённых JSON (Jaeger не нужен)
+python scripts\step5_trace_report.py
+```
+
+Подробный отчёт: `docs/step5/report.md`. Артефакты: `docs/step5/traces/`,
+`docs/step5/diagrams/`, `docs/step5/trace-spans.md`, `docs/step5/logs-excerpt.txt`,
+`docs/step5/prometheus-metrics-excerpt.txt`, `docs/screenshots/step5-jaeger-*.png`.
+Проверка по официальным критериям: `docs/step5/criteria-check.md`.
 
 ## Соответствие критериям оценивания
 
 Официальная таблица критериев (максимум 40 баллов): 5 + 7 + 12 + 16.
-Актуальная проверка на текущей ветке: `docs/step4/criteria-check.md`.
+Актуальная проверка на текущей ветке: `docs/step5/criteria-check.md`.
 
 | № | Критерий | Баллы | Где реализовано | Как проверить | Статус |
 |---|---|---:|---|---|---|
-| 1 | Подключение Spring Boot Actuator: health, info, metrics, thread dump, HTTP-запросы | 5 | `application.properties`, `ParserMetrics`, стандартные метрики Micrometer | `/actuator/health`, `/actuator/info`, `/actuator/metrics`, `/actuator/threaddump`; `docs/step2/thread-dump-load-1.txt`; `docs/step4/prometheus-metrics.txt` | ✅ |
+| 1 | Подключение Spring Boot Actuator: health, info, metrics, thread dump, HTTP-запросы | 5 | `application.properties`, `ParserMetrics`, стандартные метрики Micrometer | `/actuator/health`, `/actuator/info`, `/actuator/metrics`, `/actuator/threaddump`; `docs/step2/thread-dump-load-1.txt`; `docs/step5/prometheus-metrics-excerpt.txt` | ✅ |
 | 2 | Prometheus + Grafana, JMeter throughput/latency, корректные `@Transactional`, индексы на таблице | 7 | `micrometer-registry-prometheus`, `monitoring/` (18 панелей), JMeter-планы, `@Transactional` в `VacancyService`, 5 новых индексов в `Vacancy` (всего 6 с уникальным по `url`) | `docs/step4/load-summary.md`, `docs/step4/report.md`, дашборд Grafana, `docs/screenshots/`, тест `VacancyServiceIntegrationTest.createsIndexesForFilterAndSortColumns()` | ✅ |
-| 3 | Кастомные метрики Micrometer, JMH для многопоточных решений, анализ GC, графики Grafana | 12 | `ParserMetrics` (таймеры, счётчики, histogram), `ParsingStrategiesBenchmark`, `docs/step3` и `docs/step4` | `docs/step2/jmh-results.txt`, `docs/step3/gc-summary.md`, `docs/step3/jfr-alloc-stacks.md`, `docs/step4/gc-summary.md`, `docs/step4/prometheus-metrics.txt`, `docs/step4/memory-timeline.svg` | ✅ |
-| 4 | OpenTelemetry: распределённый трейсинг и логирование, анализ алгоритмической сложности, bounded contexts | 16 | Планируется на Шаге 5 | — | ⏳ шаг 5 не начат |
+| 3 | Кастомные метрики Micrometer, JMH для многопоточных решений, анализ GC, графики Grafana | 12 | `ParserMetrics` (таймеры, счётчики, histogram), `ParsingStrategiesBenchmark`, `docs/step3` и `docs/step4` | `docs/step2/jmh-results.txt`, `docs/step3/gc-summary.md`, `docs/step3/jfr-alloc-stacks.md`, `docs/step4/gc-summary.md`, `docs/step4/prometheus-metrics.txt`, `docs/step4/memory-timeline.svg`, `docs/step5/prometheus-metrics-excerpt.txt` | ✅ |
+| 4 | OpenTelemetry: распределённый трейсинг и логирование, анализ алгоритмической сложности, bounded contexts | 16 | `ParserTracing`, спаны этапов в `VacancyParsingService`, спан `vacancy.answer`, экспорт OTLP HTTP в Jaeger v2, `ContextExecutorService.wrap`, корреляция логов `traceId`/`spanId`, 10 трейсов и SVG-диаграмм, `docs/step5/complexity-analysis.md`, `docs/step5/bounded-contexts.md` | `docs/step5/report.md`, `docs/step5/trace-spans.md`, `docs/step5/diagrams/`, `docs/step5/logs-excerpt.txt`, `docs/screenshots/step5-jaeger-*.png`, `docs/step5/criteria-check.md`, тест `ParserTracingTest` | ✅ |
 
-Критерии 1–3 закрыты (24 из 40 баллов). Критерий 4 относится к Шагу 5 и не
-заявляется выполненным.
-
-Артефакты Шага 3 и подробная проверка: `docs/step3/report.md`,
-`docs/step3/criteria-check.md`. Артефакты Шага 4: `docs/step4/report.md`,
-`docs/step4/criteria-check.md`. Тесты: `.\mvnw.cmd test` — 31 тест,
-`BUILD SUCCESS`.
+Критерии 1–4 закрыты — **40 из 40 баллов**. Артефакты Шага 3 и подробная
+проверка: `docs/step3/report.md`, `docs/step3/criteria-check.md`. Артефакты
+Шага 4: `docs/step4/report.md`, `docs/step4/criteria-check.md`. Артефакты
+Шага 5: `docs/step5/report.md`, `docs/step5/criteria-check.md`. Тесты:
+`.\mvnw.cmd test` — 35 тестов, `BUILD SUCCESS`.
 
 ## Проверка по шагам
 
@@ -693,7 +837,7 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 .\mvnw.cmd test
 ```
 
-Ожидается `BUILD SUCCESS` и 31 тест:
+Ожидается `BUILD SUCCESS` и 35 тестов:
 
 - `VacancyParserTest` — 5 тестов разбора HTML-структур Habr и Zarplata, включая извлечение требований из блока «Требования» и из строки «Навыки/Квалификация/Специализации»;
 - `VacancyServiceTest` — 9 тестов фильтрации, сортировки, пагинации, SQL-пути, кэша размера таблицы и upsert без `merge`;
@@ -702,6 +846,7 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 - `ParseJobServiceTest` — 3 теста таймаута, очистки и немедленного ограничения карты задач;
 - `ParseHistoryServiceTest` — 1 тест файловой истории;
 - `ParserMetricsTest` — 3 теста счётчиков, таймеров, gauge активных разборов и кэша метров;
+- `ParserTracingTest` — 4 теста спанов OpenTelemetry: теги/события, порядок закрытия scope и спана, запись ошибки, пустые traceId/spanId;
 - `ParserApplicationTests` — 1 тест загрузки контекста Spring Boot.
 
 ## Эндпоинты
@@ -721,6 +866,12 @@ curl.exe -X POST "http://localhost:8080/api/vacancies/parse" `
 | `GET`  | `/actuator/threaddump` | снимок потоков JVM |
 | `GET`  | `/actuator/heapdump` | снимок heap в формате HPROF |
 | `GET`  | `/h2-console` | веб-консоль H2 |
+
+Интерфейсы мониторинга (запускаются через `docker compose -f monitoring/docker-compose.yml up -d`):
+
+- Prometheus — `http://localhost:9090`;
+- Grafana — `http://localhost:3000` (`admin` / `admin`);
+- Jaeger — `http://localhost:16686` (трейсы сервиса `Parser`, приём OTLP HTTP на порту `4318`).
 
 Ошибки возвращаются в формате `ProblemDetail`:
 
@@ -769,12 +920,13 @@ src/main/java/com/example/Parser
 ├── parser/       — парсеры Habr и Zarplata, ParserSupport и извлечение секций
 ├── repository/   — Spring Data JPA
 ├── service/      — загрузка страницы, разбор, сохранение, история, выдача
+├── tracing/      — спаны OpenTelemetry: ParserTracing и SpanScope
 └── util/         — TextNormalizer без regex на горячем пути
 
 src/main/resources/static/index.html — демо-страница проверки
 
 monitoring/
-├── docker-compose.yml — Prometheus + Grafana
+├── docker-compose.yml — Prometheus + Grafana + Jaeger v2
 ├── prometheus/        — конфигурация scrape
 └── grafana/           — datasource и дашборд
 
@@ -784,10 +936,12 @@ load-tests/
 ├── step3-parse.jmx    — длительный разбор
 └── stub_server.py     — локальный HTML-стаб
 
-scripts/               — запуск, диагностика, JMH, JFR, MAT и нагрузочные тесты
+scripts/               — запуск, диагностика, JMH, JFR, MAT, нагрузочные тесты и step5_trace_report.py
+docs/screenshots/      — скриншоты Grafana и Jaeger
 docs/step2/            — отчёт, JFR, дампы и скриншоты Шага 2
 docs/step3/            — отчёт, GC/heap/JFR/MAT/JMH-сводки и график Шага 3
 docs/step4/            — отчёт, JMeter/GC/heap/JFR-сводки, график и проверка Шага 4
+docs/step5/            — отчёт, трейсы, диаграммы, логи, анализ сложности, bounded contexts
 ```
 
 ## Примечания
@@ -799,8 +953,12 @@ docs/step4/            — отчёт, JMeter/GC/heap/JFR-сводки, граф
 - Сайты могут ограничивать автоматические запросы (капча, 403). В этом случае
   используйте другую ссылку на вакансию или повторите запрос позже.
 - Requirements(требования) может быть пустым, так как у вакансий разные названия требований.
-- Для Grafana нужен запущенный Docker Desktop; приложение при этом продолжает
-  работать на хосте на порту `8080`.
+- Для Grafana и Jaeger нужен запущенный Docker Desktop; приложение при этом
+  продолжает работать на хосте на порту `8080`. Jaeger v2 хранит трейсы в
+  памяти, а для демонстрации сэмплируется 100% трейсов
+  (`management.tracing.sampling.probability=1.0`); в production вероятность
+  стоит снизить. Если Jaeger не запущен, приложение и метрики Prometheus
+  работают, но спаны не сохраняются.
 
 ## Прогресс по шагам задания
 
@@ -812,5 +970,7 @@ docs/step4/            — отчёт, JMeter/GC/heap/JFR-сводки, граф
   влияние парсинга на heap. Подробности: `docs/step3/report.md`.
 - [x] **Шаг 4.** Поиск и исправление деградации: N+1, индексы, лишние
   аллокации, синхронизация потоков. Подробности: `docs/step4/report.md`.
-- [ ] **Шаг 5.** OpenTelemetry и Jaeger: трейсинг этапов парсинга и диаграммы
-  выполнения запросов (не начат).
+- [x] **Шаг 5.** OpenTelemetry и Jaeger: распределённый трейсинг этапов
+  парсинга, логи времени с `traceId`/`spanId`, 10 диаграмм выполнения
+  запросов, анализ алгоритмической сложности и bounded contexts.
+  Подробности: `docs/step5/report.md`. Итог по критериям: **40/40**.

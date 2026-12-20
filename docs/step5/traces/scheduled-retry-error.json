@@ -1,0 +1,196 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "cc9af09e2cf343179ea30fe905152f7d",
+                "spanId": "34f05139d879e52c",
+                "parentSpanId": "fa488aca3f9b1f08",
+                "flags": 259,
+                "name": "vacancy.parse",
+                "kind": 1,
+                "startTimeUnixNano": "1797759902385001500",
+                "endTimeUnixNano": "1797759902385530100",
+                "attributes": [
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "unknown"
+                    }
+                  },
+                  {
+                    "key": "vacancy.result",
+                    "value": {
+                      "stringValue": "error"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://example.com/vacancy/1"
+                    }
+                  },
+                  {
+                    "key": "@jaeger@warnings",
+                    "value": {
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": "clock skew adjustment disabled; not applying calculated delta of -6.37455ms"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1797759902385130900",
+                    "name": "exception",
+                    "attributes": [
+                      {
+                        "key": "exception.message",
+                        "value": {
+                          "stringValue": "Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru"
+                        }
+                      },
+                      {
+                        "key": "exception.stacktrace",
+                        "value": {
+                          "stringValue": "java.lang.IllegalArgumentException: Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru\r\n\tat com.example.Parser.service.VacancyParsingService.findParser(VacancyParsingService.java:278)\r\n\tat com.example.Parser.service.VacancyParsingService.parseAndSave(VacancyParsingService.java:70)\r\n\tat com.example.Parser.service.ParseJobService.lambda$execute$2(ParseJobService.java:247)\r\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)\r\n\tat io.micrometer.context.ContextSnapshot.lambda$wrap$0(ContextSnapshot.java:91)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\r\n"
+                        }
+                      },
+                      {
+                        "key": "exception.type",
+                        "value": {
+                          "stringValue": "java.lang.IllegalArgumentException"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "message": "Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru",
+                  "code": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "cc9af09e2cf343179ea30fe905152f7d",
+                "spanId": "fa488aca3f9b1f08",
+                "flags": 259,
+                "name": "task parseJobService.retryFailedJobs",
+                "kind": 1,
+                "startTimeUnixNano": "1797759902372744900",
+                "endTimeUnixNano": "1797759902385037600",
+                "attributes": [
+                  {
+                    "key": "code.function",
+                    "value": {
+                      "stringValue": "retryFailedJobs"
+                    }
+                  },
+                  {
+                    "key": "code.namespace",
+                    "value": {
+                      "stringValue": "com.example.Parser.service.ParseJobService"
+                    }
+                  },
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "4d929d586413b28f56aa4fcca4b4e077",
+                "spanId": "fff96b03ff0652bf",
+                "flags": 259,
+                "name": "task parseJobService.cleanupFinishedJobs",
+                "kind": 1,
+                "startTimeUnixNano": "1797759872370563600",
+                "endTimeUnixNano": "1797759872371412400",
+                "attributes": [
+                  {
+                    "key": "code.function",
+                    "value": {
+                      "stringValue": "cleanupFinishedJobs"
+                    }
+                  },
+                  {
+                    "key": "code.namespace",
+                    "value": {
+                      "stringValue": "com.example.Parser.service.ParseJobService"
+                    }
+                  },
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

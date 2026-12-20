@@ -1,0 +1,529 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "c1f9a76cf9ee1d97",
+                "parentSpanId": "4d898b8fa624e6bd",
+                "flags": 259,
+                "name": "http get",
+                "kind": 3,
+                "startTimeUnixNano": "1797759830079223400",
+                "endTimeUnixNano": "1797759830615336900",
+                "attributes": [
+                  {
+                    "key": "client.name",
+                    "value": {
+                      "stringValue": "career.habr.com"
+                    }
+                  },
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "https://career.habr.com/vacancies/1000170300"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "GET"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "200"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/vacancies/1000170300"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "513ae76e5a67b935",
+                "parentSpanId": "416164a124b23bb8",
+                "flags": 259,
+                "name": "vacancy.html",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830667320700",
+                "endTimeUnixNano": "1797759830675895200",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "87859"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "habr"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "html"
+                    }
+                  },
+                  {
+                    "key": "vacancy.title",
+                    "value": {
+                      "stringValue": "Инженер по автоматизированному тестированию (Java)"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "4d898b8fa624e6bd",
+                "parentSpanId": "416164a124b23bb8",
+                "flags": 259,
+                "name": "vacancy.fetch",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830078933000",
+                "endTimeUnixNano": "1797759830667267200",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "87859"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "habr"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "fetch"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://career.habr.com/vacancies/1000170300"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "416164a124b23bb8",
+                "parentSpanId": "a570acee65ab51e2",
+                "flags": 259,
+                "name": "vacancy.parse",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830078882600",
+                "endTimeUnixNano": "1797759830678987800",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "87859"
+                    }
+                  },
+                  {
+                    "key": "vacancy.id",
+                    "value": {
+                      "intValue": "3"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "habr"
+                    }
+                  },
+                  {
+                    "key": "vacancy.result",
+                    "value": {
+                      "stringValue": "success"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://career.habr.com/vacancies/1000170300"
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1797759830667282700",
+                    "name": "fetched"
+                  },
+                  {
+                    "timeUnixNano": "1797759830675906100",
+                    "name": "parsed"
+                  },
+                  {
+                    "timeUnixNano": "1797759830678702200",
+                    "name": "persisted"
+                  },
+                  {
+                    "timeUnixNano": "1797759830078919600",
+                    "name": "url-validated"
+                  },
+                  {
+                    "timeUnixNano": "1797759830675910900",
+                    "name": "vacancy-validated"
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "a570acee65ab51e2",
+                "flags": 259,
+                "name": "http post /api/vacancies/parse",
+                "kind": 2,
+                "startTimeUnixNano": "1797759830077390500",
+                "endTimeUnixNano": "1797759830679965000",
+                "attributes": [
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "200"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "029823c5dc4b8f47c8ea3c38775a1945",
+                "spanId": "50092d14bbacfc7a",
+                "parentSpanId": "416164a124b23bb8",
+                "flags": 259,
+                "name": "vacancy.persist",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830675933400",
+                "endTimeUnixNano": "1797759830678695300",
+                "attributes": [
+                  {
+                    "key": "vacancy.id",
+                    "value": {
+                      "intValue": "3"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "habr"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "persist"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

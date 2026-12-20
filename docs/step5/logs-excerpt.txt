@@ -1,0 +1,54 @@
+Выдержка из лога приложения (diagnostics/step5/app.log, 2026-12-20).
+Формат: logging.pattern.correlation выводит traceId и spanId из MDC;
+эти же значения являются Trace ID / Span ID в Jaeger.
+Полные строки лога приведены без сокращений (кроме шума Spring/Tomcat).
+
+====================================================================================================
+Старт приложения: включён проброс контекста в пул потоков
+====================================================================================================
+2026-12-20T14:43:31.685+05:00  INFO 33192 --- [Parser] [           main] [traceId=,spanId=] c.example.Parser.config.ExecutorConfig   : Создан пул потоков: core=4, max=8, queue=100, context-propagation=on
+
+====================================================================================================
+Синхронный разбор Habr Career (traceId=e794c2b1131ca3e68ad4dcab8de05509)
+====================================================================================================
+2026-12-20T14:43:48.837+05:00  INFO 33192 --- [Parser] [acancy-parser-1] [traceId=e794c2b1131ca3e68ad4dcab8de05509,spanId=7f8bbb00e28c0cfe] c.e.P.service.VacancyParsingService      : Этап fetch завершён за 1739.104 мс (parser=habr, url=https://career.habr.com/vacancies/1000168362, traceId=e794c2b1131ca3e68ad4dcab8de05509, spanId=7f8bbb00e28c0cfe)
+2026-12-20T14:43:48.929+05:00  INFO 33192 --- [Parser] [acancy-parser-1] [traceId=e794c2b1131ca3e68ad4dcab8de05509,spanId=6abf9bc156b82be2] c.e.P.service.VacancyParsingService      : Этап html завершён за 88.503 мс (parser=habr, url=https://career.habr.com/vacancies/1000168362, traceId=e794c2b1131ca3e68ad4dcab8de05509, spanId=6abf9bc156b82be2)
+2026-12-20T14:43:49.251+05:00  INFO 33192 --- [Parser] [acancy-parser-1] [traceId=e794c2b1131ca3e68ad4dcab8de05509,spanId=961208e4948dba91] c.e.P.service.VacancyParsingService      : Этап persist завершён за 323.470 мс (parser=habr, url=https://career.habr.com/vacancies/1000168362, traceId=e794c2b1131ca3e68ad4dcab8de05509, spanId=961208e4948dba91)
+2026-12-20T14:43:49.262+05:00  INFO 33192 --- [Parser] [acancy-parser-1] [traceId=e794c2b1131ca3e68ad4dcab8de05509,spanId=e5200ba93a3d79fe] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=habr, result=success, total=2166.114 мс (fetch=1739.104 мс, html=88.503 мс, persist=323.470 мс), url=https://career.habr.com/vacancies/1000168362, traceId=e794c2b1131ca3e68ad4dcab8de05509, spanId=e5200ba93a3d79fe
+
+====================================================================================================
+Синхронный разбор Zarplata.ru (traceId=a3f80f78acb1f998f451fca4d0f4702b)
+====================================================================================================
+2026-12-20T14:43:50.020+05:00  INFO 33192 --- [Parser] [acancy-parser-2] [traceId=a3f80f78acb1f998f451fca4d0f4702b,spanId=42620ad0e03e8f97] c.e.P.service.VacancyParsingService      : Этап fetch завершён за 716.943 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=a3f80f78acb1f998f451fca4d0f4702b, spanId=42620ad0e03e8f97)
+2026-12-20T14:43:50.055+05:00  INFO 33192 --- [Parser] [acancy-parser-2] [traceId=a3f80f78acb1f998f451fca4d0f4702b,spanId=34f003c19d0227ec] c.e.P.service.VacancyParsingService      : Этап html завершён за 24.059 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=a3f80f78acb1f998f451fca4d0f4702b, spanId=34f003c19d0227ec)
+2026-12-20T14:43:50.060+05:00  INFO 33192 --- [Parser] [acancy-parser-2] [traceId=a3f80f78acb1f998f451fca4d0f4702b,spanId=bbe9e02d77ee2579] c.e.P.service.VacancyParsingService      : Этап persist завершён за 3.211 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=a3f80f78acb1f998f451fca4d0f4702b, spanId=bbe9e02d77ee2579)
+2026-12-20T14:43:50.060+05:00  INFO 33192 --- [Parser] [acancy-parser-2] [traceId=a3f80f78acb1f998f451fca4d0f4702b,spanId=780fba01fb0cfb4e] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=zarplata, result=success, total=757.156 мс (fetch=716.943 мс, html=24.059 мс, persist=3.211 мс), url=https://zarplata.ru/vacancy/138963182, traceId=a3f80f78acb1f998f451fca4d0f4702b, spanId=780fba01fb0cfb4e
+
+====================================================================================================
+Повторный разбор Habr Career (traceId=029823c5dc4b8f47c8ea3c38775a1945)
+====================================================================================================
+2026-12-20T14:43:50.656+05:00  INFO 33192 --- [Parser] [acancy-parser-3] [traceId=029823c5dc4b8f47c8ea3c38775a1945,spanId=4d898b8fa624e6bd] c.e.P.service.VacancyParsingService      : Этап fetch завершён за 576.861 мс (parser=habr, url=https://career.habr.com/vacancies/1000170300, traceId=029823c5dc4b8f47c8ea3c38775a1945, spanId=4d898b8fa624e6bd)
+2026-12-20T14:43:50.674+05:00  INFO 33192 --- [Parser] [acancy-parser-3] [traceId=029823c5dc4b8f47c8ea3c38775a1945,spanId=513ae76e5a67b935] c.e.P.service.VacancyParsingService      : Этап html завершён за 8.087 мс (parser=habr, url=https://career.habr.com/vacancies/1000170300, traceId=029823c5dc4b8f47c8ea3c38775a1945, spanId=513ae76e5a67b935)
+2026-12-20T14:43:50.678+05:00  INFO 33192 --- [Parser] [acancy-parser-3] [traceId=029823c5dc4b8f47c8ea3c38775a1945,spanId=50092d14bbacfc7a] c.e.P.service.VacancyParsingService      : Этап persist завершён за 2.452 мс (parser=habr, url=https://career.habr.com/vacancies/1000170300, traceId=029823c5dc4b8f47c8ea3c38775a1945, spanId=50092d14bbacfc7a)
+2026-12-20T14:43:50.679+05:00  INFO 33192 --- [Parser] [acancy-parser-3] [traceId=029823c5dc4b8f47c8ea3c38775a1945,spanId=416164a124b23bb8] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=habr, result=success, total=599.844 мс (fetch=576.861 мс, html=8.087 мс, persist=2.452 мс), url=https://career.habr.com/vacancies/1000170300, traceId=029823c5dc4b8f47c8ea3c38775a1945, spanId=416164a124b23bb8
+
+====================================================================================================
+Асинхронный разбор Zarplata.ru: HTTP-ответ 202 и работа в пуле (traceId=78683d50d76fa3eac0fd39b69359ed91)
+====================================================================================================
+2026-12-20T14:43:51.175+05:00  INFO 33192 --- [Parser] [acancy-parser-4] [traceId=78683d50d76fa3eac0fd39b69359ed91,spanId=7a6b6021a23a5937] c.e.P.service.VacancyParsingService      : Этап fetch завершён за 480.696 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=78683d50d76fa3eac0fd39b69359ed91, spanId=7a6b6021a23a5937)
+2026-12-20T14:43:51.201+05:00  INFO 33192 --- [Parser] [acancy-parser-4] [traceId=78683d50d76fa3eac0fd39b69359ed91,spanId=70e079c25cdcc677] c.e.P.service.VacancyParsingService      : Этап html завершён за 13.116 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=78683d50d76fa3eac0fd39b69359ed91, spanId=70e079c25cdcc677)
+2026-12-20T14:43:51.203+05:00  INFO 33192 --- [Parser] [acancy-parser-4] [traceId=78683d50d76fa3eac0fd39b69359ed91,spanId=fe01f668ff6074c5] c.e.P.service.VacancyParsingService      : Этап persist завершён за 1.959 мс (parser=zarplata, url=https://zarplata.ru/vacancy/138963182, traceId=78683d50d76fa3eac0fd39b69359ed91, spanId=fe01f668ff6074c5)
+2026-12-20T14:43:51.203+05:00  INFO 33192 --- [Parser] [acancy-parser-4] [traceId=78683d50d76fa3eac0fd39b69359ed91,spanId=a4047644ae824baf] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=zarplata, result=success, total=508.533 мс (fetch=480.696 мс, html=13.116 мс, persist=1.959 мс), url=https://zarplata.ru/vacancy/138963182, traceId=78683d50d76fa3eac0fd39b69359ed91, spanId=a4047644ae824baf
+
+====================================================================================================
+Ошибка неподдерживаемого сайта (traceId=46a676512324303db4f46536956e0f65)
+====================================================================================================
+2026-12-20T14:43:50.793+05:00  INFO 33192 --- [Parser] [acancy-parser-1] [traceId=46a676512324303db4f46536956e0f65,spanId=f65b2c7f5f2d8e0b] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=unknown, result=error, total=1.303 мс (fetch=0.000 мс, html=0.000 мс, persist=0.000 мс), url=https://example.com/vacancy/1, traceId=46a676512324303db4f46536956e0f65, spanId=f65b2c7f5f2d8e0b
+2026-12-20T14:43:50.797+05:00  WARN 33192 --- [Parser] [acancy-parser-1] [traceId=46a676512324303db4f46536956e0f65,spanId=bef3950441c4fb93] c.e.Parser.service.ParseJobService       : Задача 04f6f72c-fd81-4e71-851d-50902ac784ef завершилась ошибкой: Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru
+
+====================================================================================================
+Планировщик повторяет упавшую задачу; контекст проброшен в рабочий поток (traceId=cc9af09e2cf343179ea30fe905152f7d)
+====================================================================================================
+2026-12-20T14:45:02.372+05:00  INFO 33192 --- [Parser] [   scheduling-1] [traceId=cc9af09e2cf343179ea30fe905152f7d,spanId=fa488aca3f9b1f08] c.e.Parser.service.ParseJobService       : Планировщик повторяет 1 неудачных задач
+2026-12-20T14:45:02.383+05:00  INFO 33192 --- [Parser] [acancy-parser-5] [traceId=cc9af09e2cf343179ea30fe905152f7d,spanId=34f05139d879e52c] c.e.P.service.VacancyParsingService      : Разбор завершён: parser=unknown, result=error, total=0.169 мс (fetch=0.000 мс, html=0.000 мс, persist=0.000 мс), url=https://example.com/vacancy/1, traceId=cc9af09e2cf343179ea30fe905152f7d, spanId=34f05139d879e52c
+2026-12-20T14:45:02.383+05:00  WARN 33192 --- [Parser] [acancy-parser-5] [traceId=cc9af09e2cf343179ea30fe905152f7d,spanId=fa488aca3f9b1f08] c.e.Parser.service.ParseJobService       : Задача 04f6f72c-fd81-4e71-851d-50902ac784ef завершилась ошибкой: Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru

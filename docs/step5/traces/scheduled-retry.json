@@ -1,0 +1,84 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "ab6459bd232cde289e4f2e53e913342e",
+                "spanId": "5e4e22590250a0df",
+                "flags": 259,
+                "name": "task parseJobService.retryFailedJobs",
+                "kind": 1,
+                "startTimeUnixNano": "1797759842368905700",
+                "endTimeUnixNano": "1797759842369939200",
+                "attributes": [
+                  {
+                    "key": "code.function",
+                    "value": {
+                      "stringValue": "retryFailedJobs"
+                    }
+                  },
+                  {
+                    "key": "code.namespace",
+                    "value": {
+                      "stringValue": "com.example.Parser.service.ParseJobService"
+                    }
+                  },
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

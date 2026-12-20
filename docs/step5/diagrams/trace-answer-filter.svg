@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="254" viewBox="0 0 1360 254" role="img" aria-label="Запрос /answer с фильтром по городу и сортировкой по зарплате">
+<defs>
+<style>
+text { font-family: 'Segoe UI', Arial, sans-serif; }
+.title { font-size: 20px; font-weight: 600; fill: #0f172a; }
+.subtitle { font-size: 12px; fill: #64748b; }
+.span-name { font-size: 13px; font-weight: 600; fill: #0f172a; }
+.span-tags { font-size: 10.5px; fill: #64748b; }
+.span-meta { font-size: 11px; fill: #475569; }
+.axis { font-size: 11px; fill: #64748b; }
+.bar-label { font-size: 11px; font-weight: 600; fill: #334155; }
+.footer { font-size: 11px; fill: #64748b; }
+</style>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="24" y="34" class="title">Запрос /answer с фильтром по городу и сортировкой по зарплате</text>
+<text x="24" y="56" class="subtitle">traceId=f023da2d1b56543fdbdebb5a1a159df3 · 5.33 мс · спанов: 2 · глубина: 2</text>
+<rect x="930" y="24" width="14" height="10" rx="2" fill="#2563eb"/>
+<text x="949" y="33" class="axis">SERVER</text>
+<rect x="1032" y="24" width="14" height="10" rx="2" fill="#0d9488"/>
+<text x="1051" y="33" class="axis">INTERNAL</text>
+<rect x="1134" y="24" width="14" height="10" rx="2" fill="#7c3aed"/>
+<text x="1153" y="33" class="axis">CLIENT</text>
+<line x1="24" y1="86" x2="1336" y2="86" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="500" y1="86" x2="500" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="500.0" y1="92" x2="500.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500.0" y="80" text-anchor="start" class="axis">0.00 мс</text>
+<line x1="642.0" y1="92" x2="642.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="642.0" y="80" text-anchor="middle" class="axis">1.07 мс</text>
+<line x1="784.0" y1="92" x2="784.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="784.0" y="80" text-anchor="middle" class="axis">2.13 мс</text>
+<line x1="926.0" y1="92" x2="926.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="926.0" y="80" text-anchor="middle" class="axis">3.20 мс</text>
+<line x1="1068.0" y1="92" x2="1068.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1068.0" y="80" text-anchor="middle" class="axis">4.27 мс</text>
+<line x1="1210.0" y1="92" x2="1210.0" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1210.0" y="80" text-anchor="end" class="axis">5.33 мс</text>
+<circle cx="11" cy="107" r="3" fill="#2563eb"/>
+<text x="22" y="111" class="span-name">http get /answer</text>
+<text x="22" y="127" class="span-tags">exception=none, http.url=/answer, method=GET, outcome=SUCCESS, status=200, uri=/answer</text>
+<rect x="500.00" y="101" width="710.00" height="20" rx="4" fill="#2563eb" opacity="0.92"/>
+<text x="508.00" y="115" class="bar-label" fill="#ffffff" style="fill:#ffffff">5.33 мс</text>
+<text x="1242" y="115" class="span-meta">SERVER</text>
+<rect x="24" y="138" width="1312" height="46" fill="#f1f5f9"/>
+<circle cx="29" cy="153" r="3" fill="#0d9488"/>
+<text x="40" y="157" class="span-name">vacancy.answer</text>
+<text x="40" y="173" class="span-tags">vacancy.answer.direction=desc, vacancy.answer.filter.city=Москва, vacancy.answer.page…</text>
+<rect x="609.70" y="147" width="369.73" height="20" rx="4" fill="#0d9488" opacity="0.92"/>
+<text x="617.70" y="161" class="bar-label" fill="#ffffff" style="fill:#ffffff">2.78 мс</text>
+<text x="1242" y="161" class="span-meta">INTERNAL</text>
+<text x="24" y="226" class="footer">Источник: Jaeger v2 (OTLP HTTP), сервис Parser. Длительности и вложенность спанов взяты из экспортированного JSON.</text>
+</svg>

@@ -4,6 +4,7 @@ import com.example.Parser.exception.VacancyParseException;
 import com.example.Parser.metrics.ParserMetrics;
 import com.example.Parser.model.Vacancy;
 import com.example.Parser.parser.VacancyParser;
+import com.example.Parser.tracing.ParserTracing;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -24,12 +25,14 @@ public class VacancyParsingService {
     private final HtmlFetchService htmlFetchService;
     private final VacancyService vacancyService;
     private final ParserMetrics parserMetrics;
+    private final ParserTracing parsingTracer;
 
     public VacancyParsingService(
             List<VacancyParser> parsers,
             HtmlFetchService htmlFetchService,
             VacancyService vacancyService,
-            ParserMetrics parserMetrics
+            ParserMetrics parserMetrics,
+            ParserTracing parsingTracer
     ) {
         this.parserBindings = parsers.stream()
                 .map(parser -> new ParserBinding(parser, parserName(parser)))
@@ -37,62 +40,182 @@ public class VacancyParsingService {
         this.htmlFetchService = htmlFetchService;
         this.vacancyService = vacancyService;
         this.parserMetrics = parserMetrics;
+        this.parsingTracer = parsingTracer;
     }
 
     /**
      * Полный цикл: проверить URL, получить HTML в память, выбрать парсер,
      * извлечь данные и сохранить/обновить вакансию в H2.
      * Метод выполняется в потоке кастомного ExecutorService.
+     *
+     * <p>Каждый этап создаёт дочерний спан OpenTelemetry и пишет в лог
+     * длительность этапа вместе с traceId/spanId. Родительский спан
+     * {@code vacancy.parse} связывает этапы в один трейс запроса.</p>
      */
     public Vacancy parseAndSave(String url) {
         long startedAt = System.nanoTime();
         String parserTag = "unknown";
         String result = "error";
+        long fetchNanos = 0L;
+        long htmlNanos = 0L;
+        long persistNanos = 0L;
         parserMetrics.parseStarted();
+
+        ParserTracing.SpanScope parseSpan = parsingTracer.startSpan("vacancy.parse");
+        parseSpan.tag("vacancy.url", url == null ? "" : url);
 
         try {
             String normalizedUrl = validateUrl(url);
+            parseSpan.tag("vacancy.url", normalizedUrl);
             ParserBinding binding = findParser(normalizedUrl);
             VacancyParser parser = binding.parser();
             parserTag = binding.tag();
+            parseSpan.tag("vacancy.parser", parserTag);
+            parseSpan.event("url-validated");
 
             log.debug("Начинаю разбор {} парсером {}", normalizedUrl, parser.getClass().getSimpleName());
 
             long stageStarted = System.nanoTime();
             String html;
 
-            try {
-                html = fetchHtml(normalizedUrl);
-            } finally {
-                parserMetrics.stageFinished(FETCH_STAGE, System.nanoTime() - stageStarted);
+            try (ParserTracing.SpanScope stageSpan = parsingTracer.startSpan("vacancy.fetch")) {
+                stageSpan.tag("vacancy.stage", FETCH_STAGE);
+                stageSpan.tag("vacancy.parser", parserTag);
+                stageSpan.tag("vacancy.url", normalizedUrl);
+
+                try {
+                    html = fetchHtml(normalizedUrl);
+                    stageSpan.tag("vacancy.html.size", html == null ? 0L : html.length());
+                } catch (RuntimeException exception) {
+                    stageSpan.error(exception);
+                    throw exception;
+                } finally {
+                    fetchNanos = System.nanoTime() - stageStarted;
+                    parserMetrics.stageFinished(FETCH_STAGE, fetchNanos);
+                    logStage(stageSpan, FETCH_STAGE, fetchNanos, parserTag, normalizedUrl);
+                }
             }
+            parseSpan.event("fetched");
+            parseSpan.tag("vacancy.html.size", html == null ? 0L : html.length());
 
             stageStarted = System.nanoTime();
             Vacancy vacancy;
 
-            try {
-                vacancy = parseHtml(parser, html, normalizedUrl);
-            } finally {
-                parserMetrics.stageFinished(HTML_STAGE, System.nanoTime() - stageStarted);
+            try (ParserTracing.SpanScope stageSpan = parsingTracer.startSpan("vacancy.html")) {
+                stageSpan.tag("vacancy.stage", HTML_STAGE);
+                stageSpan.tag("vacancy.parser", parserTag);
+                stageSpan.tag("vacancy.html.size", html == null ? 0L : html.length());
+
+                try {
+                    vacancy = parseHtml(parser, html, normalizedUrl);
+                    stageSpan.tag("vacancy.title", vacancy.getTitle() == null ? "" : vacancy.getTitle());
+                } catch (RuntimeException exception) {
+                    stageSpan.error(exception);
+                    throw exception;
+                } finally {
+                    htmlNanos = System.nanoTime() - stageStarted;
+                    parserMetrics.stageFinished(HTML_STAGE, htmlNanos);
+                    logStage(stageSpan, HTML_STAGE, htmlNanos, parserTag, normalizedUrl);
+                }
             }
+            parseSpan.event("parsed");
 
             validateVacancy(vacancy, normalizedUrl);
+            parseSpan.event("vacancy-validated");
 
             stageStarted = System.nanoTime();
             Vacancy saved;
 
-            try {
-                saved = vacancyService.upsert(vacancy);
-            } finally {
-                parserMetrics.stageFinished(PERSIST_STAGE, System.nanoTime() - stageStarted);
+            try (ParserTracing.SpanScope stageSpan = parsingTracer.startSpan("vacancy.persist")) {
+                stageSpan.tag("vacancy.stage", PERSIST_STAGE);
+                stageSpan.tag("vacancy.parser", parserTag);
+
+                try {
+                    saved = vacancyService.upsert(vacancy);
+                    if (saved.getId() != null) {
+                        stageSpan.tag("vacancy.id", saved.getId());
+                    }
+                } catch (RuntimeException exception) {
+                    stageSpan.error(exception);
+                    throw exception;
+                } finally {
+                    persistNanos = System.nanoTime() - stageStarted;
+                    parserMetrics.stageFinished(PERSIST_STAGE, persistNanos);
+                    logStage(stageSpan, PERSIST_STAGE, persistNanos, parserTag, normalizedUrl);
+                }
             }
+            parseSpan.event("persisted");
 
             result = "success";
+            if (saved.getId() != null) {
+                parseSpan.tag("vacancy.id", saved.getId());
+            }
+
             log.debug("Вакансия сохранена: id={}, title={}", saved.getId(), saved.getTitle());
             return saved;
+        } catch (RuntimeException exception) {
+            parseSpan.error(exception);
+            throw exception;
         } finally {
-            parserMetrics.parseFinished(parserTag, result, System.nanoTime() - startedAt);
+            long totalNanos = System.nanoTime() - startedAt;
+            parseSpan.tag("vacancy.result", result);
+            parseSpan.tag("vacancy.parser", parserTag);
+            logParseFinished(
+                    parseSpan,
+                    parserTag,
+                    result,
+                    totalNanos,
+                    fetchNanos,
+                    htmlNanos,
+                    persistNanos,
+                    url
+            );
+            parseSpan.close();
+            parserMetrics.parseFinished(parserTag, result, totalNanos);
         }
+    }
+
+    private void logStage(
+            ParserTracing.SpanScope span,
+            String stage,
+            long durationNanos,
+            String parser,
+            String url
+    ) {
+        log.info("Этап {} завершён за {} мс (parser={}, url={}, traceId={}, spanId={})",
+                stage,
+                formatMillis(durationNanos),
+                parser,
+                url,
+                span.traceId(),
+                span.spanId());
+    }
+
+    private void logParseFinished(
+            ParserTracing.SpanScope span,
+            String parser,
+            String result,
+            long totalNanos,
+            long fetchNanos,
+            long htmlNanos,
+            long persistNanos,
+            String url
+    ) {
+        log.info("Разбор завершён: parser={}, result={}, total={} мс "
+                        + "(fetch={} мс, html={} мс, persist={} мс), url={}, traceId={}, spanId={}",
+                parser,
+                result,
+                formatMillis(totalNanos),
+                formatMillis(fetchNanos),
+                formatMillis(htmlNanos),
+                formatMillis(persistNanos),
+                url,
+                span.traceId(),
+                span.spanId());
+    }
+
+    private String formatMillis(long durationNanos) {
+        return String.format(Locale.ROOT, "%.3f", Math.max(durationNanos, 0L) / 1_000_000.0);
     }
 
     private String parserName(VacancyParser parser) {

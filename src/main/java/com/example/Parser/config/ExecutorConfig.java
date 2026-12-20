@@ -1,5 +1,6 @@
 package com.example.Parser.config;
 
+import io.micrometer.context.ContextExecutorService;
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
@@ -19,6 +20,11 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Пул потоков для параллельной загрузки страниц и разбора вакансий.
  * Очередь ограничена, чтобы при большом количестве запросов не закончилась память.
  * Рабочие потоки — демоны с логированием необработанных ошибок.
+ *
+ * <p>Пул обёрнут в {@link ContextExecutorService}: при передаче задачи из
+ * HTTP-потока в рабочий поток пробрасывается контекст Micrometer Observation
+ * и OpenTelemetry, поэтому спаны разбора становятся дочерними к спану
+ * входящего HTTP-запроса, а traceId/spanId попадают в MDC логов.</p>
  */
 @Configuration
 public class ExecutorConfig {
@@ -48,10 +54,12 @@ public class ExecutorConfig {
         executor.allowCoreThreadTimeOut(true);
         registerExecutorMetrics(executor, meterRegistry);
 
-        log.info("Создан пул потоков: core={}, max={}, queue={}",
+        ExecutorService contextPropagatingExecutor = ContextExecutorService.wrap(executor);
+
+        log.info("Создан пул потоков: core={}, max={}, queue={}, context-propagation=on",
                 safeCoreSize, safeMaxSize, safeQueueCapacity);
 
-        return executor;
+        return contextPropagatingExecutor;
     }
 
     private void registerExecutorMetrics(ThreadPoolExecutor executor, MeterRegistry meterRegistry) {

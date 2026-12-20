@@ -1,0 +1,185 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "448c41f2f43193062b39518a01d7f94c",
+                "spanId": "06a09079c98f7fcc",
+                "flags": 259,
+                "name": "http get /answer",
+                "kind": 2,
+                "startTimeUnixNano": "1797759830707054800",
+                "endTimeUnixNano": "1797759830763313200",
+                "attributes": [
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "/answer"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "GET"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "200"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/answer"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "448c41f2f43193062b39518a01d7f94c",
+                "spanId": "8e1baf9c5e89994d",
+                "parentSpanId": "06a09079c98f7fcc",
+                "flags": 259,
+                "name": "vacancy.answer",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830711788500",
+                "endTimeUnixNano": "1797759830753056700",
+                "attributes": [
+                  {
+                    "key": "vacancy.answer.direction",
+                    "value": {
+                      "stringValue": "desc"
+                    }
+                  },
+                  {
+                    "key": "vacancy.answer.page",
+                    "value": {
+                      "intValue": "0"
+                    }
+                  },
+                  {
+                    "key": "vacancy.answer.returned",
+                    "value": {
+                      "intValue": "3"
+                    }
+                  },
+                  {
+                    "key": "vacancy.answer.size",
+                    "value": {
+                      "intValue": "10"
+                    }
+                  },
+                  {
+                    "key": "vacancy.answer.sort_by",
+                    "value": {
+                      "stringValue": "publicationDate"
+                    }
+                  },
+                  {
+                    "key": "vacancy.answer.total",
+                    "value": {
+                      "intValue": "3"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

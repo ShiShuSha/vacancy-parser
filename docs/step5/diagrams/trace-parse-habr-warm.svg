@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="438" viewBox="0 0 1360 438" role="img" aria-label="Синхронный разбор Habr Career (повторный запрос)">
+<defs>
+<style>
+text { font-family: 'Segoe UI', Arial, sans-serif; }
+.title { font-size: 20px; font-weight: 600; fill: #0f172a; }
+.subtitle { font-size: 12px; fill: #64748b; }
+.span-name { font-size: 13px; font-weight: 600; fill: #0f172a; }
+.span-tags { font-size: 10.5px; fill: #64748b; }
+.span-meta { font-size: 11px; fill: #475569; }
+.axis { font-size: 11px; fill: #64748b; }
+.bar-label { font-size: 11px; font-weight: 600; fill: #334155; }
+.footer { font-size: 11px; fill: #64748b; }
+</style>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="24" y="34" class="title">Синхронный разбор Habr Career (повторный запрос)</text>
+<text x="24" y="56" class="subtitle">traceId=029823c5dc4b8f47c8ea3c38775a1945 · 602.6 мс · спанов: 6 · глубина: 4</text>
+<rect x="930" y="24" width="14" height="10" rx="2" fill="#2563eb"/>
+<text x="949" y="33" class="axis">SERVER</text>
+<rect x="1032" y="24" width="14" height="10" rx="2" fill="#0d9488"/>
+<text x="1051" y="33" class="axis">INTERNAL</text>
+<rect x="1134" y="24" width="14" height="10" rx="2" fill="#7c3aed"/>
+<text x="1153" y="33" class="axis">CLIENT</text>
+<line x1="24" y1="86" x2="1336" y2="86" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="500" y1="86" x2="500" y2="384" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="500.0" y1="92" x2="500.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500.0" y="80" text-anchor="start" class="axis">0.00 мс</text>
+<line x1="642.0" y1="92" x2="642.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="642.0" y="80" text-anchor="middle" class="axis">120.5 мс</text>
+<line x1="784.0" y1="92" x2="784.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="784.0" y="80" text-anchor="middle" class="axis">241.0 мс</text>
+<line x1="926.0" y1="92" x2="926.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="926.0" y="80" text-anchor="middle" class="axis">361.5 мс</text>
+<line x1="1068.0" y1="92" x2="1068.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1068.0" y="80" text-anchor="middle" class="axis">482.1 мс</text>
+<line x1="1210.0" y1="92" x2="1210.0" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1210.0" y="80" text-anchor="end" class="axis">602.6 мс</text>
+<circle cx="11" cy="107" r="3" fill="#2563eb"/>
+<text x="22" y="111" class="span-name">http post /api/vacancies/parse</text>
+<text x="22" y="127" class="span-tags">exception=none, http.url=/api/vacancies/parse, method=POST, outcome=SUCCESS, status=2…</text>
+<rect x="500.00" y="101" width="710.00" height="20" rx="4" fill="#2563eb" opacity="0.92"/>
+<text x="508.00" y="115" class="bar-label" fill="#ffffff" style="fill:#ffffff">602.6 мс</text>
+<text x="1242" y="115" class="span-meta">SERVER</text>
+<rect x="24" y="138" width="1312" height="46" fill="#f1f5f9"/>
+<circle cx="29" cy="153" r="3" fill="#0d9488"/>
+<text x="40" y="157" class="span-name">vacancy.parse</text>
+<text x="40" y="173" class="span-tags">vacancy.html.size=87859, vacancy.id=3, vacancy.parser=habr, vacancy.result=success, v…</text>
+<rect x="501.76" y="147" width="707.09" height="20" rx="4" fill="#0d9488" opacity="0.92"/>
+<text x="509.76" y="161" class="bar-label" fill="#ffffff" style="fill:#ffffff">600.1 мс</text>
+<text x="1242" y="161" class="span-meta">INTERNAL</text>
+<circle cx="47" cy="199" r="3" fill="#0d9488"/>
+<text x="58" y="203" class="span-name">vacancy.fetch</text>
+<text x="58" y="219" class="span-tags">vacancy.html.size=87859, vacancy.parser=habr, vacancy.stage=fetch, vacancy.url=https:…</text>
+<rect x="501.82" y="193" width="693.22" height="20" rx="4" fill="#0d9488" opacity="0.92"/>
+<text x="509.82" y="207" class="bar-label" fill="#ffffff" style="fill:#ffffff">588.3 мс</text>
+<text x="1242" y="207" class="span-meta">INTERNAL</text>
+<rect x="24" y="230" width="1312" height="46" fill="#f1f5f9"/>
+<circle cx="65" cy="245" r="3" fill="#7c3aed"/>
+<text x="76" y="249" class="span-name">http get</text>
+<text x="76" y="265" class="span-tags">client.name=career.habr.com, exception=none, http.url=https://career.habr.com/vacanci…</text>
+<rect x="502.16" y="239" width="631.69" height="20" rx="4" fill="#7c3aed" opacity="0.92"/>
+<text x="510.16" y="253" class="bar-label" fill="#ffffff" style="fill:#ffffff">536.1 мс</text>
+<text x="1242" y="253" class="span-meta">CLIENT</text>
+<circle cx="47" cy="291" r="3" fill="#0d9488"/>
+<text x="58" y="295" class="span-name">vacancy.html</text>
+<text x="58" y="311" class="span-tags">vacancy.html.size=87859, vacancy.parser=habr, vacancy.stage=html, vacancy.title=Инжен…</text>
+<rect x="1195.10" y="285" width="10.10" height="20" rx="4" fill="#0d9488" opacity="0.92"/>
+<text x="1211.20" y="299" class="bar-label">8.57 мс</text>
+<text x="1242" y="299" class="span-meta">INTERNAL</text>
+<rect x="24" y="322" width="1312" height="46" fill="#f1f5f9"/>
+<circle cx="47" cy="337" r="3" fill="#0d9488"/>
+<text x="58" y="341" class="span-name">vacancy.persist</text>
+<text x="58" y="357" class="span-tags">vacancy.id=3, vacancy.parser=habr, vacancy.stage=persist</text>
+<rect x="1205.25" y="331" width="3.25" height="20" rx="4" fill="#0d9488" opacity="0.92"/>
+<text x="1214.50" y="345" class="bar-label">2.76 мс</text>
+<text x="1242" y="345" class="span-meta">INTERNAL</text>
+<text x="24" y="410" class="footer">Источник: Jaeger v2 (OTLP HTTP), сервис Parser. Длительности и вложенность спанов взяты из экспортированного JSON.</text>
+</svg>

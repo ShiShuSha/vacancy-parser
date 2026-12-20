@@ -32,6 +32,15 @@ services:
       - prometheus
     restart: unless-stopped
 
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    container_name: vacancy-jaeger
+    ports:
+      - "16686:16686" # веб-интерфейс Jaeger
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP (использует приложение)
+    restart: unless-stopped
+
 volumes:
   prometheus-data:
   grafana-data:

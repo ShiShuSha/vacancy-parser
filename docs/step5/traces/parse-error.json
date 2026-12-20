@@ -1,0 +1,194 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "46a676512324303db4f46536956e0f65",
+                "spanId": "bef3950441c4fb93",
+                "flags": 259,
+                "name": "http post /api/vacancies/parse",
+                "kind": 2,
+                "startTimeUnixNano": "1797759830793692600",
+                "endTimeUnixNano": "1797759830801766300",
+                "attributes": [
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "CLIENT_ERROR"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "400"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "46a676512324303db4f46536956e0f65",
+                "spanId": "f65b2c7f5f2d8e0b",
+                "parentSpanId": "bef3950441c4fb93",
+                "flags": 259,
+                "name": "vacancy.parse",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830794582900",
+                "endTimeUnixNano": "1797759830796425700",
+                "attributes": [
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "unknown"
+                    }
+                  },
+                  {
+                    "key": "vacancy.result",
+                    "value": {
+                      "stringValue": "error"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://example.com/vacancy/1"
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1797759830795476400",
+                    "name": "exception",
+                    "attributes": [
+                      {
+                        "key": "exception.message",
+                        "value": {
+                          "stringValue": "Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru"
+                        }
+                      },
+                      {
+                        "key": "exception.stacktrace",
+                        "value": {
+                          "stringValue": "java.lang.IllegalArgumentException: Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru\r\n\tat com.example.Parser.service.VacancyParsingService.findParser(VacancyParsingService.java:278)\r\n\tat com.example.Parser.service.VacancyParsingService.parseAndSave(VacancyParsingService.java:70)\r\n\tat com.example.Parser.service.ParseJobService.lambda$execute$2(ParseJobService.java:247)\r\n\tat java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)\r\n\tat io.micrometer.context.ContextSnapshot.lambda$wrap$0(ContextSnapshot.java:91)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\r\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\r\n"
+                        }
+                      },
+                      {
+                        "key": "exception.type",
+                        "value": {
+                          "stringValue": "java.lang.IllegalArgumentException"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "message": "Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.habr.com и zarplata.ru",
+                  "code": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

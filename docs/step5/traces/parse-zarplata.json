@@ -1,0 +1,529 @@
+{
+  "result": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "34f003c19d0227ec",
+                "parentSpanId": "780fba01fb0cfb4e",
+                "flags": 259,
+                "name": "vacancy.html",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830032117800",
+                "endTimeUnixNano": "1797759830056821000",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "599182"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "zarplata"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "html"
+                    }
+                  },
+                  {
+                    "key": "vacancy.title",
+                    "value": {
+                      "stringValue": "Бухгалтер В архиве с 28 ноября 2026"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "bbe9e02d77ee2579",
+                "parentSpanId": "780fba01fb0cfb4e",
+                "flags": 259,
+                "name": "vacancy.persist",
+                "kind": 1,
+                "startTimeUnixNano": "1797759830056868800",
+                "endTimeUnixNano": "1797759830060442000",
+                "attributes": [
+                  {
+                    "key": "vacancy.id",
+                    "value": {
+                      "intValue": "2"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "zarplata"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "persist"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "42620ad0e03e8f97",
+                "parentSpanId": "780fba01fb0cfb4e",
+                "flags": 259,
+                "name": "vacancy.fetch",
+                "kind": 1,
+                "startTimeUnixNano": "1797759829303459500",
+                "endTimeUnixNano": "1797759830032067800",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "599182"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "zarplata"
+                    }
+                  },
+                  {
+                    "key": "vacancy.stage",
+                    "value": {
+                      "stringValue": "fetch"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://zarplata.ru/vacancy/138963182"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "780fba01fb0cfb4e",
+                "parentSpanId": "7371f11f79c12faa",
+                "flags": 259,
+                "name": "vacancy.parse",
+                "kind": 1,
+                "startTimeUnixNano": "1797759829303318200",
+                "endTimeUnixNano": "1797759830060741400",
+                "attributes": [
+                  {
+                    "key": "vacancy.html.size",
+                    "value": {
+                      "intValue": "599182"
+                    }
+                  },
+                  {
+                    "key": "vacancy.id",
+                    "value": {
+                      "intValue": "2"
+                    }
+                  },
+                  {
+                    "key": "vacancy.parser",
+                    "value": {
+                      "stringValue": "zarplata"
+                    }
+                  },
+                  {
+                    "key": "vacancy.result",
+                    "value": {
+                      "stringValue": "success"
+                    }
+                  },
+                  {
+                    "key": "vacancy.url",
+                    "value": {
+                      "stringValue": "https://zarplata.ru/vacancy/138963182"
+                    }
+                  }
+                ],
+                "events": [
+                  {
+                    "timeUnixNano": "1797759830032080400",
+                    "name": "fetched"
+                  },
+                  {
+                    "timeUnixNano": "1797759830056835200",
+                    "name": "parsed"
+                  },
+                  {
+                    "timeUnixNano": "1797759830060448000",
+                    "name": "persisted"
+                  },
+                  {
+                    "timeUnixNano": "1797759829303432000",
+                    "name": "url-validated"
+                  },
+                  {
+                    "timeUnixNano": "1797759830056840700",
+                    "name": "vacancy-validated"
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "06b5806e8b908c94",
+                "parentSpanId": "42620ad0e03e8f97",
+                "flags": 259,
+                "name": "http get",
+                "kind": 3,
+                "startTimeUnixNano": "1797759829303821300",
+                "endTimeUnixNano": "1797759829866430300",
+                "attributes": [
+                  {
+                    "key": "client.name",
+                    "value": {
+                      "stringValue": "zarplata.ru"
+                    }
+                  },
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "https://zarplata.ru/vacancy/138963182"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "GET"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "200"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/vacancy/138963182"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "Parser"
+              }
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "value": {
+                "stringValue": "java"
+              }
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "value": {
+                "stringValue": "opentelemetry"
+              }
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "value": {
+                "stringValue": "1.62.0"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "org.springframework.boot",
+              "version": "4.1.1"
+            },
+            "spans": [
+              {
+                "traceId": "a3f80f78acb1f998f451fca4d0f4702b",
+                "spanId": "7371f11f79c12faa",
+                "flags": 259,
+                "name": "http post /api/vacancies/parse",
+                "kind": 2,
+                "startTimeUnixNano": "1797759829301971200",
+                "endTimeUnixNano": "1797759830062709600",
+                "attributes": [
+                  {
+                    "key": "exception",
+                    "value": {
+                      "stringValue": "none"
+                    }
+                  },
+                  {
+                    "key": "http.url",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  },
+                  {
+                    "key": "method",
+                    "value": {
+                      "stringValue": "POST"
+                    }
+                  },
+                  {
+                    "key": "outcome",
+                    "value": {
+                      "stringValue": "SUCCESS"
+                    }
+                  },
+                  {
+                    "key": "status",
+                    "value": {
+                      "stringValue": "200"
+                    }
+                  },
+                  {
+                    "key": "uri",
+                    "value": {
+                      "stringValue": "/api/vacancies/parse"
+                    }
+                  }
+                ],
+                "status": {}
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
