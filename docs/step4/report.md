@@ -230,7 +230,7 @@ JFR-сэмплы по классам (подробные таблицы и ст�
 .\mvnw.cmd test
 .\mvnw.cmd -q -DskipTests package
 
-# Полный прогон Шага 4 (нужны JMeter в tools/ и tools/stub_server.py;
+# Полный прогон Шага 4 (нужны JMeter в tools/ и load-tests/stub_server.py;
 # приложение и стаб скрипт запускает сам)
 python scripts\step4_performance_analysis.py --skip-build
 

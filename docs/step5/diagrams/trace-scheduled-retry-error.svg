@@ -48,7 +48,7 @@ text { font-family: 'Segoe UI', Arial, sans-serif; }
 <text x="40" y="157" class="span-name">vacancy.parse</text>
 <text x="40" y="173" class="span-tags">error: Неподдерживаемый сайт: https://example.com/vacancy/1. Поддерживаются career.ha…</text>
 <rect x="1180.65" y="147" width="29.35" height="20" rx="4" fill="#dc2626" opacity="0.92"/>
-<text x="1216.00" y="161" class="bar-label">0.53 мс</text>
+<text x="1174.65" y="161" text-anchor="end" class="bar-label">0.53 мс</text>
 <text x="1242" y="161" class="span-meta">ОШИБКА</text>
 <text x="24" y="226" class="footer">Источник: Jaeger v2 (OTLP HTTP), сервис Parser. Длительности и вложенность спанов взяты из экспортированного JSON.</text>
 </svg>

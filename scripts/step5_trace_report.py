@@ -348,11 +348,20 @@ def render_svg(name: str, spans: list[Span]) -> str:
         )
 
         duration_label = format_ms(span.duration_ms)
+        kind_label = "ОШИБКА" if span.is_error else span.kind
+        kind_x = width - 118
         if is_short:
-            parts.append(
-                f'<text x="{bar_x + bar_width + 6:.2f}" y="{row_y + 23}" '
-                f'class="bar-label">{escape(duration_label)}</text>'
-            )
+            label_width = len(duration_label) * 6.4 + 4
+            if bar_x + bar_width + 6 + label_width <= kind_x - 8:
+                parts.append(
+                    f'<text x="{bar_x + bar_width + 6:.2f}" y="{row_y + 23}" '
+                    f'class="bar-label">{escape(duration_label)}</text>'
+                )
+            else:
+                parts.append(
+                    f'<text x="{bar_x - 6:.2f}" y="{row_y + 23}" text-anchor="end" '
+                    f'class="bar-label">{escape(duration_label)}</text>'
+                )
         else:
             parts.append(
                 f'<text x="{bar_x + 8:.2f}" y="{row_y + 23}" '
@@ -360,8 +369,6 @@ def render_svg(name: str, spans: list[Span]) -> str:
                 f'{escape(duration_label)}</text>'
             )
 
-        kind_label = "ОШИБКА" if span.is_error else span.kind
-        kind_x = width - 118
         parts.append(
             f'<text x="{kind_x}" y="{row_y + 23}" class="span-meta">'
             f'{escape(kind_label)}</text>'
