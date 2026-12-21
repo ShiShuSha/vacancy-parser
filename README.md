@@ -1,3 +1,9 @@
+# Для проверяющего
+
+Вся проверка, информация и итоги производительности расписаны здесь в README
+
+Презентация - https://docs.google.com/presentation/d/1FX1cT4X6WoDO-6QXRqgN8Jli9rIUhZVc0PuxqjrJ458/edit?usp=sharing
+
 # Parser - парсер вакансий Habr Career и Zarplata.ru
 
 Spring Boot приложение, которое по ссылке на вакансию **напрямую запрашивает
